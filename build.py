@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "121"
+ASSET_V = "122"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -821,6 +821,14 @@ def build_home():
     <p>Okurlarımızın gönderdiği eski fotoğraflar. Tanıdığınız bir yüz, bir ev, bir yer varsa yazın.</p></header>
   <ol class="eski-serit">{"".join(f'<li><a href="/fotograflar/#eski-{x["no"]:02d}"><img src="{x["src"]}" alt="Eski Acıpayam fotoğrafı {x["no"]:02d}{(": " + E(x["aciklama"])) if x["aciklama"] else ""}" width="{x["w"]}" height="{x["h"]}" loading="lazy"><span>No. {x["no"]:02d}</span></a><p class="es-acik">{E(x["aciklama"]) if x["aciklama"] else "<i>Tanıyor musunuz?</i>"}</p></li>' for x in J("eski-fotograflar.json")["photos"])}</ol>
   <p class="blok-links"><a class="btn" href="/fotograflar/">Bütün fotoğraflar</a>{wa_btn("Fotoğraf gönderin", "Eski fotoğraf", "btn btn-line btn-wa")}</p>
+</section>
+
+<section class="blok ed-kitap" aria-labelledby="edk-b">
+  <a class="edk-kapak" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></a>
+  <div><p class="koy-k">Kardeş sitemiz Eski Denizli’den · Hazırlanıyor</p><h2 id="edk-b">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
+    <p class="koy-yazar"><span>Derleyen</span><b>Mustafa Ünal</b></p>
+    <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, Acıpayam ve öteki ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
+    <p class="blok-links"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Kitap hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div>
 </section>
 
 <section class="hikaye hikaye-tek" id="hikaye">

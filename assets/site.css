@@ -1379,3 +1379,11 @@ details.vid-daha[open] > summary { border-bottom-color: var(--cizgi); }
 .mh-ed { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .9rem; }
 .mh-ed a { display: grid; gap: .35rem; text-decoration: none; color: inherit; font-size: .85rem; line-height: 1.35; }
 .mh-ed img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #eee; }
+/* Eski Denizli kitabı tanıtımı */
+.ed-kitap { display: grid; gap: 1.2rem 2.5rem; align-items: center; }
+@media (min-width: 760px) { .ed-kitap { grid-template-columns: 220px 1fr; } }
+.edk-kapak { display: block; max-width: 220px; transform: rotate(-2deg); transition: transform .2s; }
+.edk-kapak:hover { transform: rotate(0); }
+.edk-kapak img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+.ed-kitap .koy-k { color: var(--vurgu); }
+@media (max-width: 759px) { .edk-kapak { max-width: 170px; margin: 0 auto; } }
