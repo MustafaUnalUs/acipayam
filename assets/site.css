@@ -1397,3 +1397,7 @@ details.vid-daha[open] > summary { border-bottom-color: var(--cizgi); }
 .ed-belge a { display: flex; gap: .8rem; align-items: center; padding: .6rem; border-radius: 12px; border: 1px solid rgba(0,0,0,.12); text-decoration: none; color: inherit; }
 .ed-belge img { width: 64px; height: 84px; object-fit: cover; border-radius: 6px; flex: none; background: #eee; }
 .ed-belge span { font-size: .92rem; line-height: 1.35; }
+.edk-kutu { max-width: 220px; text-align: center; }
+button.edk-kapak { all: unset; display: block; cursor: zoom-in; transform: rotate(-2deg); }
+button.edk-arka { margin-top: 1rem; padding: .35rem .9rem; border: 1px solid rgba(0,0,0,.2); border-radius: 999px; background: none; color: var(--vurgu); font: 600 .85rem inherit; cursor: zoom-in; }
+@media (max-width: 759px) { .edk-kutu { margin: 0 auto; max-width: 170px; } }

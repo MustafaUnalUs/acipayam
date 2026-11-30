@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "123"
+ASSET_V = "124"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -824,7 +824,7 @@ def build_home():
 </section>
 
 <section class="blok ed-kitap" aria-labelledby="edk-b">
-  <a class="edk-kapak" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"></a>
+  <div class="edk-kutu" data-zoom-group><button type="button" class="zoom edk-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"><span hidden>Ön kapak</span></button><button type="button" class="zoom edk-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></div>
   <div><p class="koy-k">Kardeş sitemiz Eski Denizli’den · Hazırlanıyor</p><h2 id="edk-b">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
     <p class="koy-yazar"><span>Derleyen</span><b>Mustafa Ünal</b></p>
     <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, Acıpayam ve öteki ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
