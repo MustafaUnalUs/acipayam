@@ -1,0 +1,940 @@
+{
+"kaynak": "eskidenizli.com (data/eskidenizli-acipayam.json; tools/eskidenizli_aktar.py ile güncellenir)",
+"album": [
+{
+"no": "1909",
+"id": "720347771383166",
+"a": "",
+"w": 720,
+"h": 429
+},
+{
+"no": "1910",
+"id": "720347894716487",
+"a": "",
+"w": 720,
+"h": 457
+},
+{
+"no": "1911",
+"id": "720347901383153",
+"a": "",
+"w": 720,
+"h": 439
+},
+{
+"no": "1912",
+"id": "720348334716443",
+"a": "",
+"w": 720,
+"h": 438
+},
+{
+"no": "1913",
+"id": "720348418049768",
+"a": "",
+"w": 720,
+"h": 520
+},
+{
+"no": "1914",
+"id": "720348521383091",
+"a": "",
+"w": 720,
+"h": 520
+},
+{
+"no": "1915",
+"id": "720348534716423",
+"a": "",
+"w": 720,
+"h": 520
+},
+{
+"no": "1916",
+"id": "720348621383081",
+"a": "",
+"w": 720,
+"h": 521
+},
+{
+"no": "1917",
+"id": "720349301383013",
+"a": "",
+"w": 624,
+"h": 530
+},
+{
+"no": "1918",
+"id": "720353611382582",
+"a": "",
+"w": 720,
+"h": 508
+},
+{
+"no": "1919",
+"id": "720355221382421",
+"a": "Acıpayam Salih Tanyeri parkı",
+"w": 720,
+"h": 497
+},
+{
+"no": "1920",
+"id": "720355234715753",
+"a": "",
+"w": 352,
+"h": 589
+},
+{
+"no": "1921",
+"id": "720361188048491",
+"a": "",
+"w": 403,
+"h": 600
+},
+{
+"no": "1922",
+"id": "720361191381824",
+"a": "",
+"w": 454,
+"h": 600
+},
+{
+"no": "1923",
+"id": "720361728048437",
+"a": "",
+"w": 600,
+"h": 455
+},
+{
+"no": "1924",
+"id": "720361741381769",
+"a": "",
+"w": 600,
+"h": 399
+},
+{
+"no": "1925",
+"id": "720362274715049",
+"a": "",
+"w": 600,
+"h": 438
+},
+{
+"no": "1926",
+"id": "720362311381712",
+"a": "",
+"w": 600,
+"h": 372
+},
+{
+"no": "1927",
+"id": "720362348048375",
+"a": "Acıpayam",
+"w": 600,
+"h": 365
+},
+{
+"no": "1928",
+"id": "720362411381702",
+"a": "",
+"w": 600,
+"h": 452
+},
+{
+"no": "1929",
+"id": "720711614680115",
+"a": "",
+"w": 530,
+"h": 360
+},
+{
+"no": "1931",
+"id": "720711628013447",
+"a": "",
+"w": 720,
+"h": 452
+},
+{
+"no": "1934",
+"id": "720711671346776",
+"a": "",
+"w": 720,
+"h": 515
+},
+{
+"no": "1936",
+"id": "720711714680105",
+"a": "",
+"w": 480,
+"h": 720
+},
+{
+"no": "1937",
+"id": "720711734680103",
+"a": "",
+"w": 720,
+"h": 445
+},
+{
+"no": "1938",
+"id": "720711741346769",
+"a": "",
+"w": 575,
+"h": 309
+},
+{
+"no": "1939",
+"id": "720711764680100",
+"a": "",
+"w": 720,
+"h": 558
+},
+{
+"no": "1940",
+"id": "720711784680098",
+"a": "",
+"w": 530,
+"h": 720
+},
+{
+"no": "1941",
+"id": "720711804680096",
+"a": "",
+"w": 700,
+"h": 442
+},
+{
+"no": "1942",
+"id": "720711828013427",
+"a": "",
+"w": 720,
+"h": 463
+},
+{
+"no": "1943",
+"id": "720711848013425",
+"a": "",
+"w": 483,
+"h": 720
+},
+{
+"no": "1944",
+"id": "720711874680089",
+"a": "",
+"w": 720,
+"h": 480
+},
+{
+"no": "1945",
+"id": "720711894680087",
+"a": "",
+"w": 720,
+"h": 486
+},
+{
+"no": "1946",
+"id": "720711961346747",
+"a": "",
+"w": 720,
+"h": 659
+},
+{
+"no": "1948",
+"id": "720711998013410",
+"a": "",
+"w": 430,
+"h": 720
+},
+{
+"no": "1949",
+"id": "720712014680075",
+"a": "",
+"w": 606,
+"h": 720
+},
+{
+"no": "1954",
+"id": "720712171346726",
+"a": "",
+"w": 720,
+"h": 483
+},
+{
+"no": "1955",
+"id": "720712264680050",
+"a": "",
+"w": 720,
+"h": 456
+},
+{
+"no": "1956",
+"id": "720712281346715",
+"a": "",
+"w": 720,
+"h": 490
+},
+{
+"no": "1957",
+"id": "720712291346714",
+"a": "",
+"w": 720,
+"h": 521
+},
+{
+"no": "1958",
+"id": "720712358013374",
+"a": "",
+"w": 720,
+"h": 519
+},
+{
+"no": "1960",
+"id": "740901992661077",
+"a": "Acıpayam 1930 halkevi önü",
+"w": 960,
+"h": 595
+},
+{
+"no": "1961",
+"id": "748086165275993",
+"a": "Acıpayam Kelekçi Dalaman çayı 1940'lar",
+"w": 720,
+"h": 477
+},
+{
+"no": "1962",
+"id": "763737787044164",
+"a": "Eski bir düğün\nAcıpayam Yassıhöyük",
+"w": 1200,
+"h": 762
+},
+{
+"no": "1963",
+"id": "768294373255172",
+"a": "1960'da Kızılhisar'da 23 Nisan bayramı\nHüseyin Korkmaz arşivi.",
+"w": 1000,
+"h": 611
+},
+{
+"no": "1964",
+"id": "777071899044086",
+"a": "1998 Acıpayam Hisar'lı yerel sanatçı Akkulak",
+"w": 710,
+"h": 569
+},
+{
+"no": "1965",
+"id": "827461764005099",
+"a": "Acıpayam Lisesi 1973",
+"w": 720,
+"h": 483
+},
+{
+"no": "1967",
+"id": "827462147338394",
+"a": "Acıpayam Lisesi",
+"w": 1280,
+"h": 931
+},
+{
+"no": "1968",
+"id": "827462440671698",
+"a": "İstiklal madalyalı Şaban Duran,İsmail Vural ve Babam Hüseyin Gök'ün ruhları şad olsun. Acıpayam Alaattin.",
+"w": 826,
+"h": 642
+},
+{
+"no": "1969",
+"id": "892627337488541",
+"a": "366 sayfalık bir şahaser 1331 yani 1915 deki Acıpayam'ı anlatıyor. 1951 de basılmış.",
+"w": 720,
+"h": 960
+},
+{
+"no": "1970",
+"id": "893377747413500",
+"a": "",
+"w": 604,
+"h": 431
+},
+{
+"no": "1971",
+"id": "893377760746832",
+"a": "",
+"w": 960,
+"h": 557
+},
+{
+"no": "1973",
+"id": "895462580538350",
+"a": "Acıpayam 1915 kitabının tanıtımı. (Denizli dergisinden )",
+"w": 549,
+"h": 515
+},
+{
+"no": "1974",
+"id": "898682636883011",
+"a": "Tarihi Karahöyük pazarı / Acıpayam\nYıl: ?",
+"w": 1203,
+"h": 448
+},
+{
+"no": "1975",
+"id": "900377303380211",
+"a": "Çameli ilçesinin eski adı Karaman'dır.\nAlıntı: Dr. Özcan Özçelik",
+"w": 692,
+"h": 444
+},
+{
+"no": "1976",
+"id": "900609640023644",
+"a": "Denizli /Serinhisar. 1975\nGönderen, Ramazan kumral",
+"w": 540,
+"h": 960
+},
+{
+"no": "1977",
+"id": "901453073272634",
+"a": "Acıpayam Kelekçi ortaokulu 1970'li yıllar",
+"w": 969,
+"h": 640
+},
+{
+"no": "1978",
+"id": "901453079939300",
+"a": "",
+"w": 984,
+"h": 614
+},
+{
+"no": "1979",
+"id": "901453086605966",
+"a": "",
+"w": 985,
+"h": 704
+},
+{
+"no": "1980",
+"id": "901453583272583",
+"a": "",
+"w": 1000,
+"h": 652
+},
+{
+"no": "1981",
+"id": "901453616605913",
+"a": "",
+"w": 1000,
+"h": 677
+},
+{
+"no": "1982",
+"id": "901453626605912",
+"a": "",
+"w": 1000,
+"h": 615
+},
+{
+"no": "1983",
+"id": "901453786605896",
+"a": "",
+"w": 504,
+"h": 686
+},
+{
+"no": "1984",
+"id": "901453789939229",
+"a": "",
+"w": 1000,
+"h": 636
+},
+{
+"no": "1985",
+"id": "901453983272543",
+"a": "",
+"w": 1000,
+"h": 568
+},
+{
+"no": "1986",
+"id": "901453996605875",
+"a": "",
+"w": 1000,
+"h": 733
+},
+{
+"no": "1987",
+"id": "1241028815981723",
+"a": "Denizli Müftüsü Garbikaraağaçlı Hasan Efendi",
+"w": 719,
+"h": 805
+},
+{
+"no": "1989",
+"id": "1253443298073608",
+"a": "Eski Acıpayam",
+"w": 1280,
+"h": 640
+},
+{
+"no": "1990",
+"id": "1279016162182988",
+"a": "Kelekçi \nAlıntı:Biz Keleçiliyiz sayfası",
+"w": 960,
+"h": 622
+},
+{
+"no": "1991",
+"id": "1279016208849650",
+"a": "Kelekçi \nAlıntı:Biz Keleçiliyiz sayfası",
+"w": 1200,
+"h": 787
+},
+{
+"no": "1992",
+"id": "1279016318849639",
+"a": "Kelekçi \nAlıntı:Biz Keleçiliyiz sayfası",
+"w": 1200,
+"h": 941
+},
+{
+"no": "1993",
+"id": "1279016462182958",
+"a": "Kelekçi \nAlıntı:Biz Keleçiliyiz sayfası",
+"w": 1200,
+"h": 777
+},
+{
+"no": "1994",
+"id": "1279016522182952",
+"a": "1979-1980 Kelekçi ilkokulu\nKelekçi \nAlıntı:Biz Keleçiliyiz sayfası",
+"w": 965,
+"h": 691
+},
+{
+"no": "1995",
+"id": "1336250179792919",
+"a": "",
+"w": 720,
+"h": 479
+},
+{
+"no": "1996",
+"id": "1336250356459568",
+"a": "",
+"w": 1280,
+"h": 853
+},
+{
+"no": "1997",
+"id": "1343937942357476",
+"a": "Tarih ve konum bilgisi yok",
+"w": 1094,
+"h": 705
+},
+{
+"no": "1998",
+"id": "1343938469024090",
+"a": "",
+"w": 1280,
+"h": 922
+},
+{
+"no": "1999",
+"id": "1343941255690478",
+"a": "",
+"w": 1044,
+"h": 696
+},
+{
+"no": "2000",
+"id": "1343943432356927",
+"a": "Acıpayam Alaattin ilkokulu- Tavuk görenler :)",
+"w": 1012,
+"h": 555
+},
+{
+"no": "2001",
+"id": "1541671755917426",
+"a": "Acıpayam yıl:1960",
+"w": 892,
+"h": 555
+},
+{
+"no": "2002",
+"id": "1543153172435951",
+"a": "Acıpayam hükümet binası",
+"w": 968,
+"h": 679
+},
+{
+"no": "2003",
+"id": "1543154832435785",
+"a": "Acıpayam Ortaokulu",
+"w": 961,
+"h": 623
+},
+{
+"no": "2004",
+"id": "1543156519102283",
+"a": "Acıpayam Cumhuriyet İlkokulu",
+"w": 954,
+"h": 618
+},
+{
+"no": "2005",
+"id": "1547907211960547",
+"a": "Acıpayam çarşı",
+"w": 691,
+"h": 433
+},
+{
+"no": "2006",
+"id": "1548179991933269",
+"a": "Acıpayam'ın bu halini hatırlayan kaldı mı?",
+"w": 1280,
+"h": 788
+},
+{
+"no": "2007",
+"id": "1591275694290365",
+"a": "Bir zamanlar iphone x yoktu belki ama bu havalı radyolar vardı.\nAcıpayam Kelekçi’den Halıtlı Ali, Hasan Ali Acar, Muharrem Ünal, Halıtlı Bekir, Ali Ünal (Kalaycı Ali), Asker Süleyman Ünal, Kitapçı Muhammet Ünal toplanmışlar ama Kelekçi’de değil Almanya’da, Yıl 1967. Mekanları cennet olsun.\n\nGönderen",
+"w": 704,
+"h": 928
+},
+{
+"no": "2008",
+"id": "1640275466057054",
+"a": "Acıpayam 1940'lar olabilir.\nAskerlik şubesi inşaat halindeymiş.",
+"w": 910,
+"h": 568
+},
+{
+"no": "2009",
+"id": "1951982441553020",
+"a": "Denizli, Serinhisar, Yatağan\nİman varsa imkan vardır",
+"w": 684,
+"h": 737
+},
+{
+"no": "2010",
+"id": "2002269836524280",
+"a": "Bir zamanlar Acıpayam ortaokulunda değerli sanatçılarımız Sayın Mansur Kaymak ve Şinasi Uslu'da var.\nAlıntı: Mansur Kaymak",
+"w": 1280,
+"h": 905
+},
+{
+"no": "2011",
+"id": "2002276513190279",
+"a": "Acıpayam Ortaokulu - Yıl: 1963\nAlıntı: Mansur Kaymak",
+"w": 1280,
+"h": 959
+},
+{
+"no": "2012",
+"id": "2070045536413376",
+"a": "30'lu yıllar Acıpayam",
+"w": 827,
+"h": 553
+},
+{
+"no": "2013",
+"id": "2088150814602848",
+"a": "Bir zamanlar Acıpayam",
+"w": 1201,
+"h": 775
+},
+{
+"no": "2014",
+"id": "2235896129828315",
+"a": "Acıpayam Olukbaşı (Abaz) köyünden güneydoğu gazisi Mustafa Dağ'ın ismini aldığı dedesi Kurtuluş savaşı gazisi Kınbıçak Mustafa. Allah gazi dedemize rahmet, gazi kardeşimize uzun ömürler versin.",
+"w": 1280,
+"h": 924
+},
+{
+"no": "2772",
+"id": "471138988353576",
+"a": "Ali Vehbi AYKOTA\nEğitimci, yazar (D. 1881, Karahöyük Köyü/Acıpayam – Ö. 20.12.1959, Denizli).\n\nİlk ve ortaokulu Acıpayam’da, liseyi Denizli’de tamamladı. Yatağan Köyü Medresesine girerek dinî eğitimine devam etti ve Acıpayam Medresesini de tamamlayarak icazet aldı. Çeşitli köy okullarında öğretmenli",
+"w": 479,
+"h": 663
+},
+{
+"no": "2016",
+"id": "3412143808870202",
+"a": "",
+"w": 720,
+"h": 569
+},
+{
+"no": "2017",
+"id": "3412143842203532",
+"a": "",
+"w": 1280,
+"h": 1026
+},
+{
+"no": "2018",
+"id": "3598412163576698",
+"a": "3 ekim 1981 \nAcıpayam ovası Ucarı yolundaki Harmayeri mevkiine Acıpayama inen uçak.\nNiye indiğini bilen varsa yorumlara yazabilir.",
+"w": 1280,
+"h": 822
+},
+{
+"no": "2019",
+"id": "4424105624340677",
+"a": "Kırlı yıllarda Acıpayamda İnönü heykeli varmış.",
+"w": 737,
+"h": 1280
+}
+],
+"ote": [
+{
+"no": "1988",
+"id": "1241033479314590",
+"a": "Acıpayam Karahöyük Pazarı Bazaar with tiled roof Denizli Karahöyük Bazaar",
+"w": 1280,
+"h": 886
+},
+{
+"no": "0416",
+"id": "1508472369237365",
+"a": "1973 Acıpayam Serinhisar arası demiştik ama galiba burası Tavas yolu gibi. Sizce ?",
+"w": 827,
+"h": 538
+},
+{
+"no": "0446",
+"id": "1542375532513715",
+"a": "Denizli Acıpayam yolu açılış töreni",
+"w": 816,
+"h": 606
+},
+{
+"no": "3378",
+"id": "yukle-20261129141630-0",
+"a": "Kelekçi Demirci Mustafa Gençoğlu ve ailesi",
+"w": 1280,
+"h": 934
+},
+{
+"no": "3368",
+"id": "1029646599169476",
+"a": "Hasan Yılmaz. Kelekçi Ortaokulu 1969’da açıldığında ilk müdürü; dünyaca ünlü atom bilgini Hüseyin Yılmaz’ın amcasının oğlu.",
+"w": 347,
+"h": 557
+},
+{
+"no": "0875",
+"id": "1963384690412795",
+"a": "Başta Başöğretmenimiz Gazi Mustafa Kemal ATATÜRK olmak üzere gelmiş geçmiş tüm öğretmenlerimizin öğretmenler gününü kutluyoruz.\nFotoğraf:Denizli endüstri meslek lisesi taş atölyeler bahçesinde bir fidan dikimi anısı, elinde fidan olan emekli öğretmen Acıpayam Alaattinli Osman CAN hocamızdır.. Fotoğr",
+"w": 720,
+"h": 459
+},
+{
+"no": "0827",
+"id": "900188723399069",
+"a": "Acıpayam Lisesi 1973 Pamukkale gezisinden",
+"w": 960,
+"h": 644
+},
+{
+"no": "0853",
+"id": "1513772558707346",
+"a": "1950 Acıpayam Halk eğitim aşçılık kursu kursiyerler.\nAlıntı: Ramazan Kavutçu",
+"w": 514,
+"h": 349
+},
+{
+"no": "0971",
+"id": "720350451382898",
+"a": "Denizli /Acıpayam, yumrutaş.",
+"w": 520,
+"h": 720
+},
+{
+"no": "2770",
+"id": "470688301731978",
+"a": "BAYRAM ŞİT\n1930 yılında Denizli'nin Acıpayam ilçesi, Akşar köyünde doğdu. 1951 Akdeniz Oyunları'nda ve 1952 Yaz Olimpiyatları'nda altın, 1954'te Japonya'nın Tokyo şehrinde düzenlenen Dünya Güreş Şampiyonası'nda gümüş madalya kazandı. 1956 Yaz Olimpiyatları'na katıldı ve dördüncü sırada tamamlayarak ",
+"w": 444,
+"h": 646
+},
+{
+"no": "1277",
+"id": "653395990127874",
+"a": "Acıpayam’ın ilk yastıklı otobüsü. Yıl 1982-1985 Ramazan İnceoğlu.\nGönderen: Sultan Yumanince",
+"w": 1280,
+"h": 926
+},
+{
+"no": "1714",
+"id": "1409415685809701",
+"a": "ANILARIMDAKİ BEYAZLIK\nBu kentte 45 yaşında benim gibi birisinin 25-30 yıllık Denizli ile ilgili geçmiş anıları günümüzde ilgi çekip iç çekiliyorsa bir şeyler yanlış gitmiş ve gidiyor demektir.\n\nPamukkale; ortaokul ve lise çağlarında hemen hemen her hafta sonu gittiğimiz, eğlendiğimiz, yüzdüğümüz ve ",
+"w": 1280,
+"h": 854
+},
+{
+"no": "1832",
+"id": "1535872036497398",
+"a": "117 yaşındaki Acıpayam Eskiköy'de yaşayan Şükür dede Şükrü Kızılhan Osmanlı İmparatorluğu’nun son 3 padişahının zamanında yaşamış, 10 çocuk, 146 torun ve 24 de torununun torunu sahibi ve hala sağ ve yalnız yaşıyor, hiç bir geliri de yok. Allah ona uzun ömür ve sağlık vermiş, Allah bizlere hidayet ve",
+"w": 960,
+"h": 640
+},
+{
+"no": "2461",
+"id": "892624624155479",
+"a": "1915 Yılında Çanakkale cephesinden Denizli / Acıpayam (Tavas)* /Kelekçi'ye yazılan mektubun yeni türkçeye nakli",
+"w": 685,
+"h": 804
+},
+{
+"no": "2462",
+"id": "892624627488812",
+"a": "1915 Yılında Çanakkale cephesinden Denizli / Acıpayam (Tavas)* /Kelekçi'ye yazılan mektubun yeni türkçeye nakli",
+"w": 960,
+"h": 812
+},
+{
+"no": "2463",
+"id": "892624660822142",
+"a": "1915 Yılında Çanakkale cephesinden Denizli / Acıpayam (Tavas)* /Kelekçi'ye yazılan mektupların orjinali",
+"w": 1280,
+"h": 1075
+},
+{
+"no": "2763",
+"id": "470002345133907",
+"a": "OSMAN SINAV\nOsman Sınav (d. 1956, Denizli) Türk yapımcı ve yönetmenidir. Denizli Acıpayam ilçesine bağlı Yeşilyuva Kasabası'nda doğmuş daha sonra ailesiyle birlikte Denizli`ye göç etmiştir. 1975 tarihinde İstanbul Devlet Güzel Sanatlar Akademisinde önce resim ve tekstil tasarımı, ardından sinema ve ",
+"w": 300,
+"h": 400
+},
+{
+"no": "2764",
+"id": "470004595133682",
+"a": "SILA GENÇOĞLU\nSıla Gençoğlu, 17 Haziran 1980'de Acıpayam’da doğdu. İzmirli bir annenin ve Acıpayam Kelekçi’li bir babanın tek çocuğu olarak dünyaya geldi. Annesi Ömür Gençoğlu (eski soyadı Balaban) eczacıyken babası Şükrü Gençoğlu siyasetçi ve kimyagerdi; ikili 1973'te nişanlanmış ve 1975'te evlenmi",
+"w": 554,
+"h": 554
+},
+{
+"no": "2766",
+"id": "470519108415564",
+"a": "TALİP ÖZKAN\nTalip Özkan, 1939 yılında Acıpayam’da doğdu. Lise yıllarındayken Acıpayam'da Muzaffer Sarısözen'le tanıştı. 1957'de yüksek öğrenimi için geldiği Ankara Radyosu'nda Yurttan Sesler Korosu programlarında yer aldı ve ardından sınavları kazanarak kadrolu sanatçı oldu. 1960 yılında İstanbul Ra",
+"w": 281,
+"h": 418
+},
+{
+"no": "2768",
+"id": "470672235066918",
+"a": "HÜSEYİN YILMAZ \nDenizli’ nin Acıpayam İlçesi, Yumrutaş Kasabası’ nda 1924 yılında doğan Hüseyin YILMAZ, İstanbul Teknik Üniversitesi Elektrik Fakültesi’ ni bitirmiş, Amerika Boston Mit Üniversitesi Fizik Profesörlüğüiçin Amerika’ ya davet edilmiştir. Amerika başta olmak üzere, birkaç ülkenin ünivers",
+"w": 1125,
+"h": 1225
+},
+{
+"no": "2771",
+"id": "470690508398424",
+"a": "HASAN GÜNGÖR\nDenizli'nin Acıpayam ilçesi Akşar köyünden , 5 Temmuz 1934'te doğan, evli ve üç çocuk babası Hasan Güngör, 1960 Roma Olimpiyatları'nda 79 kilo serbest stilde olimpiyat şampiyonu olmuştu. Güngör, 1964 Tokyo Olimpiyatları'nda da serbest stilde 87 kiloda ikinci olarak gümüş madalya kazanmı",
+"w": 715,
+"h": 429
+},
+{
+"no": "2777",
+"id": "763454699122002",
+"a": "Acıpayam Garbi Karaağaç Kazası'nda Hayriye Karyesi. (Şu anki Çardak Hayriye köyü)\n2. Abdülhamit’in fotoğraf arşivinden.",
+"w": 1280,
+"h": 1130
+},
+{
+"no": "2778",
+"id": "763456812455124",
+"a": "Acıpayam Garbi Karaağaç Kazası'nda ORHANİYE Karyesi. (Sizce şimdi neresi ?)\n2. Abdülhamit’in fotoğraf arşivinden.",
+"w": 1280,
+"h": 1110
+},
+{
+"no": "2779",
+"id": "763458249121647",
+"a": "Acıpayam Garbi Karaağaç Kazası'nda Mahmudiye Karyesi. (Şu anki Bozkurt ilçesi )\n2. Abdülhamit’in fotoğraf arşivinden.",
+"w": 1280,
+"h": 1117
+},
+{
+"no": "3207",
+"id": "3473392612745321",
+"a": "1) \nBu fotoğraf ilk defa yayınlanıyor\nACIPAYAM CUMHURİYET İLKMEKTEBİ \nFotoğrafın arkasında \"Acıpayam yıllık toplantı hatırası 1942 - 1943 Kızılhisar baş öğ. V. -imza- A. Ali Özdeniz -veya Özdenir, yazıyor. \nAcıpayam ve civarındaki öğretmenler Acıpayam'da yılda bir defa genel toplantı yapıyor olmalıl",
+"w": 1280,
+"h": 850
+},
+{
+"no": "3208",
+"id": "3473524189398830",
+"a": "2)\nBu fotoğraf ilk defa yayınlanıyor.\nFotoğrafta yer ve zaman\nbelirtilmemiş... Muhtemelen ya Acıpayam, ya da Kızılhisar(Serinhisar) ; 1942-43 ler... -Muallim Zehra hanım fotoğrafın sağında-.\n \nGönderen: Ziya Yazıcı",
+"w": 1280,
+"h": 850
+},
+{
+"no": "3213",
+"id": "3475334909217758",
+"a": "Öğretmenlerin yıllık toplantısı. Yer ve zaman belirtilmemiş. Muhtemelen 1940 yılları...\nSerinhisar, Çivril veya Acıpayam olabilir.\nGönderen Ziya Yazıcı",
+"w": 1280,
+"h": 878
+},
+{
+"no": "3214",
+"id": "3475341655883750",
+"a": "Fotoğrafta yer ve zaman belirtilmemiş... Muhtemelen ya Çivril, ya da Acıpayam, Kızılhisar... 1935 veya 40 lar...\nGönderen: Ziya Yazıcı",
+"w": 1280,
+"h": 806
+},
+{
+"no": "3239",
+"id": "3537528729665042",
+"a": "1)\nMuallim Zehra -Yetimalar- (1899-1987)\nCumhuriyet'in ilk yıllarında Denizli'nin ilk öğretmenlerinden.\nVarlıklı bir ailenin kızı olarak ailesi tarafından Denizli'den İzmir Kız Öğretmen Okulu'na gönderilmiş; 15 Mayıs 1919 da İzmir'in Yunan işgali ile -çeşitli zorluklarla- Denizli'ye dönmüş; Cumhuriy",
+"w": 852,
+"h": 1280
+},
+{
+"no": "3240",
+"id": "3537530492998199",
+"a": "2)\nMuallim Zehra -Yetimalar- (1899-1987)\nCumhuriyet'in ilk yıllarında Denizli'nin ilk öğretmenlerinden.\nVarlıklı bir ailenin kızı olarak ailesi tarafından Denizli'den İzmir Kız Öğretmen Okulu'na gönderilmiş; 15 Mayıs 1919 da İzmir'in Yunan işgali ile -çeşitli zorluklarla- Denizli'ye dönmüş; Cumhuriy",
+"w": 850,
+"h": 1280
+},
+{
+"no": "3342",
+"id": "2264779316939996",
+"a": "Dünyaca ünlü Acıpayamlı bilim adamı Prof. Hüseyin Yılmaz ve Kadir, Cemile,Yaşar Kaşıkcı\nGönderen: Nilgün Kaşıkçı",
+"w": 372,
+"h": 566
+}
+],
+"belge": [
+{
+"no": "3503",
+"id": "arsiv-20261130151500-09-01",
+"a": "Çameli’ye bağlı Eskiköy’ün Acıpayam’a bağlanması, 1955.",
+"w": 831,
+"h": 1195
+},
+{
+"no": "3507",
+"id": "arsiv-20261130151500-10-01",
+"a": "Çameli’ye bağlı beş köyün Acıpayam’a bağlanması, 1954.",
+"w": 922,
+"h": 1280
+},
+{
+"no": "3512",
+"id": "arsiv-20261130151500-12-01",
+"a": "Acıpayam’ın Kelekçi köyünde belediye kurulması, 1971.",
+"w": 774,
+"h": 1075
+},
+{
+"no": "3518",
+"id": "arsiv-20261130151500-14-01",
+"a": "Garbikaraağaç (Acıpayam) Kaymakamı Eşref Bey hakkında şikâyet, 1893.",
+"w": 775,
+"h": 1280
+}
+]
+}

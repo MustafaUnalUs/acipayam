@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "122"
+ASSET_V = "123"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -820,7 +820,7 @@ def build_home():
   <header class="blok-head"><p class="koy-k">Fotoğraf albümü</p><h2 id="eski-ana-b">Eski Acıpayam</h2>
     <p>Okurlarımızın gönderdiği eski fotoğraflar. Tanıdığınız bir yüz, bir ev, bir yer varsa yazın.</p></header>
   <ol class="eski-serit">{"".join(f'<li><a href="/fotograflar/#eski-{x["no"]:02d}"><img src="{x["src"]}" alt="Eski Acıpayam fotoğrafı {x["no"]:02d}{(": " + E(x["aciklama"])) if x["aciklama"] else ""}" width="{x["w"]}" height="{x["h"]}" loading="lazy"><span>No. {x["no"]:02d}</span></a><p class="es-acik">{E(x["aciklama"]) if x["aciklama"] else "<i>Tanıyor musunuz?</i>"}</p></li>' for x in J("eski-fotograflar.json")["photos"])}</ol>
-  <p class="blok-links"><a class="btn" href="/fotograflar/">Bütün fotoğraflar</a>{wa_btn("Fotoğraf gönderin", "Eski fotoğraf", "btn btn-line btn-wa")}</p>
+  <p class="blok-links"><a class="btn" href="/fotograflar/">Bütün fotoğraflar</a><a class="btn btn-line" href="/fotograflar/#eski-denizli">Eski Denizli arşivinden {sum(len(J("eskidenizli-acipayam.json")[k]) for k in ("album", "ote"))} fotoğraf</a>{wa_btn("Fotoğraf gönderin", "Eski fotoğraf", "btn btn-line btn-wa")}</p>
 </section>
 
 <section class="blok ed-kitap" aria-labelledby="edk-b">
@@ -1315,8 +1315,23 @@ def build_foto():
                 f'<p class="eski-tani"><button type="button" data-foto="{no}">{"Bu fotoğrafı tanıyor musunuz?" if not x["aciklama"] else "Ekleyeceğiniz bir bilgi var mı?"}</button></p></li>')
     eski_html = (f'<section class="eski-album" aria-labelledby="eski-b"><h2 id="eski-b">{E(ek["title"])}</h2><p class="eski-lead">{E(ek["lead"])}</p>'
                  f'<ol class="eski-grid" data-zoom-group>{"".join(eski(x) for x in ek["photos"])}</ol></section>')
+    ed = J("eskidenizli-acipayam.json") if (DATA / "eskidenizli-acipayam.json").exists() else None
+    ED_URL = "https://eskidenizli.com"
+    def edli(x):
+        acik = E(" ".join(x["a"].split())) if x["a"] else "<i>Açıklama bekleniyor</i>"
+        return (f'<li><button type="button" class="zoom" data-full="{ED_URL}/medya/b/{x["id"]}.jpg" data-label="Eski Denizli No. {x["no"]}{(" · " + E(x["a"][:140])) if x["a"] else ""}" aria-label="Fotoğraf {x["no"]}: büyüt">'
+                f'<img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="{E(x["a"][:140]) or "Eski Acıpayam fotoğrafı"}" loading="lazy"><span class="eski-no">No. {x["no"]}</span></button>'
+                f'<p class="eski-acik">{acik}</p><p class="ed-git"><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener">eskidenizli.com’da aç →</a></p></li>')
+    ed_html = ""
+    if ed:
+        ed_html = (f'<section class="eski-album ed-album" id="eski-denizli" aria-labelledby="ed-b"><h2 id="ed-b">Eski Denizli arşivinden Acıpayam <small>({len(ed["album"]) + len(ed["ote"])})</small></h2>'
+                   f'<p class="eski-lead">Kardeş sitemiz <a href="{ED_URL}/" rel="noopener">eskidenizli.com</a> arşivindeki “Acıpayam ve Çameli” albümü ve arşivin öteki albümlerinde Acıpayam’ın geçtiği fotoğraflar. Bir fotoğrafa dokunun, büyüsün; tanıdığınız bir şey varsa eskidenizli.com’daki sayfasına yazın.</p>'
+                   f'<h3 class="ed-alt">Acıpayam ve Çameli albümü</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in ed["album"])}</ol>'
+                   f'<h3 class="ed-alt">Arşivin öteki albümlerinden</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in ed["ote"])}</ol>'
+                   f'<h3 class="ed-alt">Devlet arşivinden Acıpayam belgeleri</h3><ul class="ed-belge">{"".join(f"""<li><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener"><img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="" loading="lazy"><span>{E(x["a"])}</span></a></li>""" for x in ed["belge"])}</ul></section>')
     body = page_hero(f["kicker"], f["title"], f["lead"]) + f"""<div class="page-body">
   {eski_html}
+  {ed_html}
   <h2 class="foto-alt-b">Bugünün Acıpayam’ı</h2>
   <ul class="foto-grid" data-zoom-group>{items}</ul>
   <div class="foto-cta"><h2>Albüme fotoğraf ekleyin</h2>
