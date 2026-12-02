@@ -75,6 +75,23 @@
     await layout(); go(cur);
   }));
   box.querySelector("[data-start]")?.addEventListener("click", () => go(1));
-  let t;
-  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(async () => { if (pdf) { const cur = Number((info.textContent.match(/\d+/) || [1])[0]); await layout(); go(cur); } }, 300); });
+  // Telefonda adres çubuğu açılıp kapanınca (özellikle Facebook/Instagram içinden açılınca) "resize" gelir;
+  // yalnız yükseklik değiştiğinde sayfalar yeniden çizilmez, yoksa okuyucu başa kayar.
+  let t, lastW = pagesEl.clientWidth;
+  addEventListener("resize", () => {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      const w = pagesEl.clientWidth;
+      if (!pdf || Math.abs(w - lastW) < 2) return;
+      lastW = w;
+      // bulunulan sayfa ve sayfa içindeki konum korunur
+      const els = [...pagesEl.children];
+      const at = els.find((el) => el.getBoundingClientRect().bottom > 0) || els[0];
+      const n = Number(at?.dataset.n || 1), r = at ? at.getBoundingClientRect() : null;
+      const frac = r && r.height ? Math.min(1, Math.max(0, -r.top / r.height)) : 0;
+      await layout();
+      const el = pagesEl.querySelector(`[data-n="${n}"]`);
+      if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY + frac * el.getBoundingClientRect().height);
+    }, 300);
+  });
 })();
