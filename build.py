@@ -736,7 +736,7 @@ def build_home():
         sign("#koyler", "koy", "Köyler (Mahalleler)", f"56 mahalle, {len(SABIT['interviews'])} görüşme, harita"),
         sign("/acipayam-dunu-bugunu/", "soylesi", "Söyleşiler", f"Acıpayam Dünü Bugünü, {len(dunu['episodes'])} bölüm"),
         sign("/sehit-bilgi-kapisi/", "sehit", "Denizli Şehitleri", f"{mem['stat']} kayıt, {ACP_SEHIT}'i Acıpayam'dan"),
-        sign("/radyo-arsivi/", "radyo", "Radyo ACIPAYAM.com", f"{len(radyo['records'])} eski yayın kaydı"),
+        sign("/radyo-arsivi/", "radyo", "Radyo ACIPAYAM.com", f"{len(radyo['records'])} kayıt, {radyo_sure(radyo)}"),
         sign("#videolar", "video", "Videolar", "Eski videolar ve etkinlikler"),
     ])
     pins = map_pins()
@@ -760,7 +760,7 @@ def build_home():
                 f'<p>{E(x["person"])}</p><audio controls preload="none" src="{E(x["file"])}"></audio></li>')
     recs = radyo["records"]
     radyo_html = f"""<details class="acil radyo" id="radyo">
-      <summary><span class="acil-b">Radyo ACIPAYAM.com</span><span class="acil-s">{len(recs)} eski yayın kaydı</span></summary>
+      <summary><span class="acil-b">Radyo ACIPAYAM.com</span><span class="acil-s">{len(recs)} kayıt, {radyo_sure(radyo)}</span></summary>
       <p>Sitenin ilk yıllarında radyomuz da vardı. “Toprağın Sesi” gibi programlarda şiirler, türküler ve köşe yazıları okundu; memleketin sesi gurbete taşındı. O yayınlardan {len(recs)} kayıt bugün hâlâ dinlenebiliyor.</p>
       <ol class="radyo-list">{"".join(_rec(x) for x in recs[:3])}</ol>
       <details class="radyo-more"><summary>Bütün kayıtlar ({len(recs)})</summary><ol class="radyo-list" start="4">{"".join(_rec(x) for x in recs[3:])}</ol></details>
@@ -798,7 +798,7 @@ def build_home():
 <section class="blok radyo-ana" id="radyo-ana" aria-labelledby="radyo-ana-b">
   <div class="ra-izgara"><div class="ra-sol">
     <header class="blok-head"><p class="koy-k">2000’li yıllardan sesli hatıralar</p><h2 id="radyo-ana-b">Radyo ACIPAYAM.com</h2>
-      <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Muharrem Karaoğlan, Sabit Kızılhan, Mustafa Ünal, Hayri Dev, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Resme dokunun, radyo gibi dinleyin.</p></header>
+      <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt, toplam {radyo_sure(radyo)}: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Muharrem Karaoğlan, Sabit Kızılhan, Mustafa Ünal, Hayri Dev, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Resme dokunun, radyo gibi dinleyin.</p></header>
     {radyo_afis(radyo, gorsel=False)}
     <p class="blok-links"><a class="btn btn-ghost" href="/radyo-arsivi/">{len(radyo["records"])} kaydın listesi</a></p>
   </div><div class="ra-sag">{radyo_gorsel()}</div></div>
@@ -1303,7 +1303,17 @@ def radyo_calar(r, pencere=False, otomatik=False):
             f'<button type="button" class="btn rc-ac" data-rc="ac">► Radyoyu aç</button>'
             f'<div class="rc-panel" hidden><p class="rc-durum"><span class="rc-k">Şimdi çalıyor</span><b class="rc-t"></b><span class="rc-p"></span></p>'
             f'<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ►►</button></p></div>'
-            f'<p class="rc-not">{len(liste)} kayıt karışık sırayla, art arda çalar.</p>{"" if pencere else radyo_paylas(len(liste))}</div>')
+            f'<p class="rc-not">{len(liste)} kayıt, toplam {radyo_sure(r)}; karışık sırayla, art arda çalar.</p>{"" if pencere else radyo_paylas(len(liste))}</div>')
+
+
+def radyo_sure(r):
+    """Kayıtların toplam süresi: '9 saat 43 dakika'."""
+    t = 0
+    for x in r["records"]:
+        p = [int(v) for v in x["duration"].split(":")]
+        t += p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
+    sa, dk = t // 3600, (t % 3600) // 60
+    return f"{sa} saat {dk} dakika" if sa else f"{dk} dakika"
 
 
 def radyo_gorsel():
@@ -1315,7 +1325,7 @@ def radyo_gorsel():
 
 def radyo_afis(r, gorsel=True):
     return ((radyo_gorsel() if gorsel else "") +
-            f'<p class="ra-not">{len(r["records"])} eski yayın kaydı ayrı bir pencerede, radyo gibi art arda çalar. Siteyi gezerken de dinlemeye devam edebilirsiniz.</p>'
+            f'<p class="ra-not">{len(r["records"])} eski yayın kaydı ({radyo_sure(r)}) ayrı bir pencerede, radyo gibi art arda çalar. Siteyi gezerken de dinlemeye devam edebilirsiniz.</p>'
             f'{radyo_paylas(len(r["records"]))}')
 
 
@@ -1373,7 +1383,7 @@ def build_radyo():
     ads = r.get("ads") or []
     reklam = (f'<section class="radyo-reklam" aria-labelledby="reklam-b"><h2 id="reklam-b">Yayın aralarından: reklamlar</h2>'
               f'<ol class="records">{"".join(kayit(i, x) for i, x in enumerate(ads))}</ol></section>') if ads else ""
-    intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"])))
+    intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"]))).replace("ses kaydı", f"ses kaydı (toplam {radyo_sure(r)})", 1)
     body = page_hero(r["eyebrow"], r["title"], intro) + f"""<div class="page-body narrow">
   {radyo_afis(r)}
   <label class="search"><span>Kayıtlarda ara</span><input type="search" data-filter-list="#kayitlar" placeholder="Şiir, türkü, isim…"></label>
