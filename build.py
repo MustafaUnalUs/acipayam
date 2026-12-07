@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "128"
+ASSET_V = "132"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -797,6 +797,7 @@ def build_home():
   <header class="blok-head"><p class="koy-k">2000’li yıllardan sesli hatıralar</p><h2 id="radyo-ana-b">Radyo ACIPAYAM.com</h2>
     <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Muharrem Karaoğlan, Sabit Kızılhan, Mustafa Ünal, Hayri Dev, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Düğmeye basın, radyo gibi dinleyin.</p></header>
   {radyo_calar(radyo)}
+  {radyo_pencere(radyo)}
   <ol class="radyo-list radyo-one">{"".join(_rec(x) for x in [y for y in radyo["records"] if y["file"].startswith("/radyo-ses/")][:3])}</ol>
   <p class="blok-links"><a class="btn" href="/radyo-arsivi/">{len(radyo["records"])} kaydın hepsini dinle</a></p>
 </section>
@@ -1292,7 +1293,7 @@ def build_dunu():
     write("/acipayam-dunu-bugunu/", layout("/acipayam-dunu-bugunu/", d["title"], body, style="--book:#4f1f75"))
 
 
-def radyo_calar(r):
+def radyo_calar(r, pencere=False):
     """Radyo gibi dinleme: önce cıngıl, sonra kayıtlar karışık sırayla art arda."""
     liste = [{"t": x["title"], "p": x["person"], "f": x["file"]} for x in r["records"]]
     cin = r.get("jingle", {}).get("file", "")
@@ -1300,7 +1301,26 @@ def radyo_calar(r):
             f'<button type="button" class="btn rc-ac" data-rc="ac">▶ Radyoyu aç</button>'
             f'<div class="rc-panel" hidden><p class="rc-durum"><span class="rc-k">Şimdi çalıyor</span><b class="rc-t"></b><span class="rc-p"></span></p>'
             f'<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ▶▶</button></p></div>'
-            f'<p class="rc-not">{len(liste)} kayıt karışık sırayla, art arda çalar.</p>{radyo_paylas(len(liste))}</div>')
+            f'<p class="rc-not">{len(liste)} kayıt karışık sırayla, art arda çalar.</p>{"" if pencere else radyo_paylas(len(liste))}</div>')
+
+
+ESKI_RADYO_IC = (  # eski ahşap radyo (düğme görseli)
+    '<svg class="er-ic" viewBox="0 0 120 90" aria-hidden="true">'
+    '<rect x="4" y="10" width="112" height="74" rx="14" fill="#4f1f75" stroke="#2a1240" stroke-width="3"/>'
+    '<rect x="12" y="18" width="62" height="58" rx="8" fill="#e6d9f3" stroke="#2a1240" stroke-width="2"/>'
+    + "".join(f'<line x1="18" y1="{26 + i * 7}" x2="68" y2="{26 + i * 7}" stroke="#4f1f75" stroke-width="2.4"/>' for i in range(7)) +
+    '<rect x="82" y="20" width="26" height="14" rx="3" fill="#f3ecf8" stroke="#2a1240" stroke-width="2"/>'
+    '<line x1="95" y1="22" x2="95" y2="32" stroke="#b3261e" stroke-width="2"/>'
+    '<circle cx="88" cy="56" r="7" fill="#e7c46e" stroke="#2a1240" stroke-width="2"/><circle cx="104" cy="56" r="7" fill="#e7c46e" stroke="#2a1240" stroke-width="2"/>'
+    '<path d="M40 10 L28 2 M80 10 L92 2" stroke="#2a1240" stroke-width="3" stroke-linecap="round"/></svg>')
+
+def radyo_pencere(r):
+    """Eski ACIPAYAM.com radyosunu andıran pencere: güvercin çalarken kanat çırpar."""
+    return (f'<button type="button" class="eski-radyo-ac" data-eski-radyo>{ESKI_RADYO_IC}<span>Eski radyomuzu açın</span></button>'
+            f'<dialog class="radyo-pencere" aria-label="Radyo ACIPAYAM.com"><form method="dialog" class="rp-form"><button class="rp-kapat" aria-label="Kapat">✕</button></form>'
+            f'<div class="rp-sahne"><img class="rp-durgun" src="/img/radyo/radyo-guvercin.webp" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi: zeytin dallı güvercin ve eski mikrofon" width="553" height="309">'
+            f'<img class="rp-hareket" data-src="/img/radyo/radyo-guvercin.gif" alt="" width="553" height="309"></div>'
+            f'{radyo_calar(r, pencere=True)}</dialog>')
 
 
 def radyo_paylas(n):
@@ -1342,6 +1362,7 @@ def build_radyo():
     intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"])))
     body = page_hero(r["eyebrow"], r["title"], intro) + f"""<div class="page-body narrow">
   {radyo_calar(r)}
+  {radyo_pencere(r)}
   {cingil}
   <label class="search"><span>Kayıtlarda ara</span><input type="search" data-filter-list="#kayitlar" placeholder="Şiir, türkü, isim…"></label>
   <ol class="records" id="kayitlar">{items}</ol>

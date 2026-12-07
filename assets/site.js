@@ -715,7 +715,11 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
     };
     ses.addEventListener("ended", sonraki);
     ses.addEventListener("error", () => setTimeout(sonraki, 500));
-    ses.addEventListener("play", () => $$("audio").forEach((a) => a.pause()));
+    const sahne = kutu.closest(".radyo-pencere") || kutu;
+    ses.addEventListener("play", () => { $$("audio").forEach((a) => a.pause()); sahne.classList.add("caliyor"); });
+    ses.addEventListener("pause", () => sahne.classList.remove("caliyor"));
+    const dlg = kutu.closest("dialog");
+    if (dlg) dlg.addEventListener("close", () => { ses.pause(); panel.hidden = true; ac.hidden = false; });
     document.addEventListener("play", (e) => { if (e.target !== ses && e.target.tagName === "AUDIO") ses.pause(); }, true);
     kutu.addEventListener("click", (e) => {
       const b = e.target.closest("[data-rc]"); if (!b) return;
@@ -729,3 +733,13 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
     });
   });
 })();
+
+/* eski radyo penceresi: aç ve hemen çalmaya başla */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-eski-radyo]"); if (!b) return;
+  const d = b.nextElementSibling; if (!d || !d.showModal) return;
+  const h = d.querySelector(".rp-hareket[data-src]"); if (h) { h.src = h.dataset.src; h.removeAttribute("data-src"); }
+  d.showModal();
+  const ac = d.querySelector(".rc-ac"); if (ac && !ac.hidden) ac.click();
+});
+document.querySelectorAll(".radyo-pencere").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
