@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "125"
+ASSET_V = "126"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -1284,15 +1284,32 @@ def build_dunu():
 def build_radyo():
     from urllib.parse import quote
     r = J("radyo.json")
-    items = "".join(
-        f'<li class="rec" id="{slugify(x["title"])}"><span class="rec-n">{i + 1:02d}</span><div><h2>{E(x["title"])}</h2><p>{E(x["person"])}</p>'
-        f'<audio controls preload="none" src="{E(x["file"])}"></audio>'
-        f'<p class="rec-pay"><a href="https://wa.me/?text={quote(x["title"] + " · Radyo ACIPAYAM.com arşivi " + ORIGIN + "/radyo-arsivi/#" + slugify(x["title"]))}" target="_blank" rel="noopener">WhatsApp’ta paylaş</a>'
-        f'<button type="button" data-kopya="{ORIGIN}/radyo-arsivi/#{slugify(x["title"])}">Bağlantıyı kopyala</button></p></div><time>{E(x["duration"])}</time></li>'
-        for i, x in enumerate(r["records"]))
-    body = page_hero(r["eyebrow"], r["title"], " ".join(r["intro"])) + f"""<div class="page-body narrow">
+    ids = set()
+    def kimlik(t):
+        b, k, i = slugify(t), slugify(t), 2
+        while k in ids: k, i = f"{b}-{i}", i + 1
+        ids.add(k)
+        return k
+    def kayit(i, x):
+        k = kimlik(x["title"])
+        kim = f'<p>{E(x["person"])}</p>' if x["person"] else ""
+        return (f'<li class="rec" id="{k}"><span class="rec-n">{i + 1:02d}</span><div><h2>{E(x["title"])}</h2>{kim}'
+                f'<audio controls preload="none" src="{E(x["file"])}"></audio>'
+                f'<p class="rec-pay"><a href="https://wa.me/?text={quote(x["title"] + " · Radyo ACIPAYAM.com arşivi " + ORIGIN + "/radyo-arsivi/#" + k)}" target="_blank" rel="noopener">WhatsApp’ta paylaş</a>'
+                f'<button type="button" data-kopya="{ORIGIN}/radyo-arsivi/#{k}">Bağlantıyı kopyala</button></p></div><time>{E(x["duration"])}</time></li>')
+    items = "".join(kayit(i, x) for i, x in enumerate(r["records"]))
+    cin = r.get("jingle")
+    cingil = (f'<div class="cingil"><p><b>Radyonun cıngılı</b> · {E(cin["duration"])}</p>'
+              f'<audio controls preload="none" src="{E(cin["file"])}"></audio></div>') if cin else ""
+    ads = r.get("ads") or []
+    reklam = (f'<section class="radyo-reklam" aria-labelledby="reklam-b"><h2 id="reklam-b">Yayın aralarından: reklamlar</h2>'
+              f'<ol class="records">{"".join(kayit(i, x) for i, x in enumerate(ads))}</ol></section>') if ads else ""
+    intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"])))
+    body = page_hero(r["eyebrow"], r["title"], intro) + f"""<div class="page-body narrow">
+  {cingil}
   <label class="search"><span>Kayıtlarda ara</span><input type="search" data-filter-list="#kayitlar" placeholder="Şiir, türkü, isim…"></label>
-  <ol class="records" id="kayitlar">{items}</ol></div>"""
+  <ol class="records" id="kayitlar">{items}</ol>
+  {reklam}</div>"""
     write("/radyo-arsivi/", layout("/radyo-arsivi/", r["title"], body, style="--book:#3d1760"))
 
 

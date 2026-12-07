@@ -2,8 +2,8 @@
  "title": "Radyo ACIPAYAM.com",
  "eyebrow": "2000’li yıllardan sesli hatıralar",
  "intro": [
-  "Eski yayınlardan seçilen 12 ses kaydı, özgün dosyalara dokunulmadan bu arşivde bir araya getirildi.",
-  "Program, eser ve seslendiren bilgileri Mustafa Ünal'ın verdiği arşiv künyelerine göre düzenlenmiştir."
+  "Eski yayınlardan {n} ses kaydı bu arşivde bir araya getirildi.",
+  "Künyeler Mustafa Ünal’ın verdiği bilgilere ve dosya adlarına göre yazıldı; bilinmeyen yerler boş bırakıldı. Bildiğiniz bir eksik varsa bize yazın."
  ],
  "records": [
   {
@@ -89,6 +89,610 @@
    "duration": "03:13",
    "source": "pes etmedim.mp3",
    "file": "https://acipayam.com/radyo-arsivi/media/pes-etmedim.mp3"
+  },
+  {
+   "title": "Bekleyende Bizdik",
+   "person": "Nuri Gökgöz",
+   "duration": "02:16",
+   "source": "A-03_Bekleyende_Bizdik-Nuri_G_kg_z.mp3",
+   "file": "/radyo-ses/bekleyende-bizdik-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Acıktın mı Gardaş",
+   "person": "",
+   "duration": "02:06",
+   "source": "ac_kt_nm__garda_.mp3",
+   "file": "/radyo-ses/aciktin-mi-gardas.mp3"
+  },
+  {
+   "title": "Acıpayam Değerleri",
+   "person": "",
+   "duration": "11:10",
+   "source": "AC_PAYAM_DEGERLER_.mp3",
+   "file": "/radyo-ses/acipayam-degerleri.mp3"
+  },
+  {
+   "title": "Acıpayam",
+   "person": "",
+   "duration": "04:35",
+   "source": "ACIPAYAM.mp3",
+   "file": "/radyo-ses/acipayam.mp3"
+  },
+  {
+   "title": "Acıpayam’ın Gülleri",
+   "person": "",
+   "duration": "06:15",
+   "source": "ac_payam_n_g_lleri_.mp3",
+   "file": "/radyo-ses/acipayam-in-gulleri.mp3"
+  },
+  {
+   "title": "Acıpayam",
+   "person": "Nuri Gökgöz",
+   "duration": "04:06",
+   "source": "AC_PAYAM-NUR_.mp3",
+   "file": "/radyo-ses/acipayam-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Ağlamak İstiyorum",
+   "person": "",
+   "duration": "02:48",
+   "source": "a_lamak_istiyorum.mp3",
+   "file": "/radyo-ses/aglamak-istiyorum.mp3"
+  },
+  {
+   "title": "Akşamı Bekliyorum",
+   "person": "",
+   "duration": "01:45",
+   "source": "ak_am__bekliyorum.mp3",
+   "file": "/radyo-ses/aksami-bekliyorum.mp3"
+  },
+  {
+   "title": "Annem",
+   "person": "",
+   "duration": "02:28",
+   "source": "annem.mp3",
+   "file": "/radyo-ses/annem.mp3"
+  },
+  {
+   "title": "Araklı",
+   "person": "",
+   "duration": "12:46",
+   "source": "ARAKLI_01.mp3",
+   "file": "/radyo-ses/arakli.mp3"
+  },
+  {
+   "title": "Bilir misin",
+   "person": "",
+   "duration": "05:07",
+   "source": "B_L_RM_S_N.mp3",
+   "file": "/radyo-ses/bilir-misin.mp3"
+  },
+  {
+   "title": "Bir Keze Özel",
+   "person": "",
+   "duration": "03:52",
+   "source": "B_R_KEZE__ZEL.mp3",
+   "file": "/radyo-ses/bir-keze-ozel.mp3"
+  },
+  {
+   "title": "Cemre",
+   "person": "Muko",
+   "duration": "02:55",
+   "source": "CEMRE-MUKO.mp3",
+   "file": "/radyo-ses/cemre-muko.mp3"
+  },
+  {
+   "title": "Çınar, İğde, Dut",
+   "person": "Program: Toprağın Sesi",
+   "duration": "12:19",
+   "source": "CINAR_IGDE_DUT_VE_TOPRAGIN_SESI_MP_3.mp3",
+   "file": "/radyo-ses/cinar-igde-dut-topragin-sesi.mp3"
+  },
+  {
+   "title": "Çanakkale",
+   "person": "Nuri Gökgöz",
+   "duration": "08:09",
+   "source": "_anakkale-Nuri.mp3",
+   "file": "/radyo-ses/canakkale-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Çanakkale’yi Anlamak",
+   "person": "",
+   "duration": "04:04",
+   "source": "_ANAKKALEY__ANLAMAK.mp3",
+   "file": "/radyo-ses/canakkale-yi-anlamak.mp3"
+  },
+  {
+   "title": "Dedikoducu Elti",
+   "person": "",
+   "duration": "02:44",
+   "source": "DED_KODUCU_ELT_.mp3",
+   "file": "/radyo-ses/dedikoducu-elti.mp3"
+  },
+  {
+   "title": "Dün Gece",
+   "person": "",
+   "duration": "03:58",
+   "source": "D_N_GECE.mp3",
+   "file": "/radyo-ses/dun-gece.mp3"
+  },
+  {
+   "title": "Dua",
+   "person": "",
+   "duration": "01:00",
+   "source": "dua.mp3",
+   "file": "/radyo-ses/dua.mp3"
+  },
+  {
+   "title": "Eskici",
+   "person": "",
+   "duration": "03:52",
+   "source": "eskici.mp3",
+   "file": "/radyo-ses/eskici.mp3"
+  },
+  {
+   "title": "Evlada Nasihat",
+   "person": "",
+   "duration": "02:10",
+   "source": "evlada_nasihat.mp3",
+   "file": "/radyo-ses/evlada-nasihat.mp3"
+  },
+  {
+   "title": "Ey Gönül",
+   "person": "Nuri Gökgöz",
+   "duration": "04:27",
+   "source": "EY_G_N_L-NUR__G_KG_Z.mp3",
+   "file": "/radyo-ses/ey-gonul-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Yalnız Seni",
+   "person": "Yorum: Nuri Gökgöz · Finike Halk Eğitim",
+   "duration": "06:15",
+   "source": "finiki_halk_egitimYALNIZ_SEN__nuri_gokgoz_yorumulu.mp3",
+   "file": "/radyo-ses/yalniz-seni-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Gönüller Sofrası",
+   "person": "",
+   "duration": "03:56",
+   "source": "G_N_LLER_SOFRASI.mp3",
+   "file": "/radyo-ses/gonuller-sofrasi.mp3"
+  },
+  {
+   "title": "Gelemedim Gelemedim",
+   "person": "",
+   "duration": "02:55",
+   "source": "GELEMED_M_GELEMED_M.mp3",
+   "file": "/radyo-ses/gelemedim-gelemedim.mp3"
+  },
+  {
+   "title": "Gelmedin",
+   "person": "Hüzün · Yorum: Nuri Gökgöz",
+   "duration": "16:49",
+   "source": "GELMED_N_HUZUN_NUR__GOKGOZ_YORUM_mp_3.mp3",
+   "file": "/radyo-ses/gelmedin-huzun.mp3"
+  },
+  {
+   "title": "Gelmedin",
+   "person": "",
+   "duration": "05:39",
+   "source": "GELMED_N.mp3",
+   "file": "/radyo-ses/gelmedin.mp3"
+  },
+  {
+   "title": "Gerisi Hikâye",
+   "person": "",
+   "duration": "02:16",
+   "source": "GER_S__H_KAYE.mp3",
+   "file": "/radyo-ses/gerisi-hikaye.mp3"
+  },
+  {
+   "title": "Gönül Türküsü",
+   "person": "",
+   "duration": "03:19",
+   "source": "g_n_l_t_rk_s_.mp3",
+   "file": "/radyo-ses/gonul-turkusu.mp3"
+  },
+  {
+   "title": "Hasat",
+   "person": "",
+   "duration": "04:17",
+   "source": "HASAT.mp3",
+   "file": "/radyo-ses/hasat.mp3"
+  },
+  {
+   "title": "Hayat Acımasız",
+   "person": "",
+   "duration": "03:31",
+   "source": "hayat_ac_mas_z.mp3",
+   "file": "/radyo-ses/hayat-acimasiz.mp3"
+  },
+  {
+   "title": "Hiç Öylesine",
+   "person": "",
+   "duration": "03:22",
+   "source": "hi___ylesine.mp3",
+   "file": "/radyo-ses/hic-oylesine.mp3"
+  },
+  {
+   "title": "Sen Benim Gibi Sevme Dostum",
+   "person": "Şiir: Hüzün",
+   "duration": "04:19",
+   "source": "HUZUN_S__R__sen_benim_gibi_sevme_dostum_MP3.mp3",
+   "file": "/radyo-ses/sen-benim-gibi-sevme-dostum-huzun.mp3"
+  },
+  {
+   "title": "İğdeler Masum",
+   "person": "Muharrem",
+   "duration": "03:21",
+   "source": "__DELER_MASUM_muharrem.mp3",
+   "file": "/radyo-ses/igdeler-masum-muharrem.mp3"
+  },
+  {
+   "title": "İşte Bu Yüzden",
+   "person": "",
+   "duration": "02:24",
+   "source": "i_te_bu_y_zden.mp3",
+   "file": "/radyo-ses/iste-bu-yuzden.mp3"
+  },
+  {
+   "title": "Kaç Bayram Oldu",
+   "person": "",
+   "duration": "02:56",
+   "source": "ka__bayram_oldu.mp3",
+   "file": "/radyo-ses/kac-bayram-oldu.mp3"
+  },
+  {
+   "title": "Kalbimi Sakladım",
+   "person": "",
+   "duration": "02:44",
+   "source": "kalbimi_saklad_m.mp3",
+   "file": "/radyo-ses/kalbimi-sakladim.mp3"
+  },
+  {
+   "title": "Kim Bilir",
+   "person": "",
+   "duration": "05:13",
+   "source": "K_MB_L_R.mp3",
+   "file": "/radyo-ses/kim-bilir.mp3"
+  },
+  {
+   "title": "Köyümü Özledim",
+   "person": "",
+   "duration": "01:27",
+   "source": "k_y_m___zledim.mp3",
+   "file": "/radyo-ses/koyumu-ozledim.mp3"
+  },
+  {
+   "title": "Leyla",
+   "person": "",
+   "duration": "03:07",
+   "source": "LEYLA.mp3",
+   "file": "/radyo-ses/leyla.mp3"
+  },
+  {
+   "title": "Ne Yazar",
+   "person": "",
+   "duration": "02:05",
+   "source": "ne_yazar.mp3",
+   "file": "/radyo-ses/ne-yazar.mp3"
+  },
+  {
+   "title": "İğdeler",
+   "person": "Nuri Gökgöz",
+   "duration": "11:23",
+   "source": "NUR__GOKGOZ__GDELER.mp3",
+   "file": "/radyo-ses/igdeler-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Yürek Ağlıyor",
+   "person": "Nuri Gökgöz",
+   "duration": "01:49",
+   "source": "NUR__GOKGOZ_YUREK_AGL_YOR_OZEL_Y_REK_A_LIYOR.mp3",
+   "file": "/radyo-ses/yurek-agliyor-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Nuri Gökgöz’den bir kayıt",
+   "person": "Nuri Gökgöz",
+   "duration": "03:23",
+   "source": "NUR__G_KG_Z.mp3",
+   "file": "/radyo-ses/nuri-gokgoz-den-bir-kayit.mp3"
+  },
+  {
+   "title": "Öz Olur Türküler",
+   "person": "Şiir: Nuri Gökgöz",
+   "duration": "10:20",
+   "source": "OZ_OLUR_TURKULER_NUR__GOKGOZ_S__R_.mp3",
+   "file": "/radyo-ses/oz-olur-turkuler-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Ömür Treni",
+   "person": "",
+   "duration": "03:13",
+   "source": "_M_R_TREN_.mp3",
+   "file": "/radyo-ses/omur-treni.mp3"
+  },
+  {
+   "title": "Pazar Ağlıyor",
+   "person": "Muharrem",
+   "duration": "02:31",
+   "source": "PAZAR_A_LIYOR_MUHARREM.mp3",
+   "file": "/radyo-ses/pazar-agliyor-muharrem.mp3"
+  },
+  {
+   "title": "Perde Kapandı",
+   "person": "",
+   "duration": "05:03",
+   "source": "PERDE_KAPANDI.mp3",
+   "file": "/radyo-ses/perde-kapandi.mp3"
+  },
+  {
+   "title": "Resulullah’a Yakarış",
+   "person": "",
+   "duration": "04:39",
+   "source": "RESULULLAHA_YAKARI_.mp3",
+   "file": "/radyo-ses/resulullah-a-yakaris.mp3"
+  },
+  {
+   "title": "Sabahçı Kahvesi",
+   "person": "",
+   "duration": "04:40",
+   "source": "SABAH_I_KAHVES_.mp3",
+   "file": "/radyo-ses/sabahci-kahvesi.mp3"
+  },
+  {
+   "title": "Cemre",
+   "person": "Selma Nas",
+   "duration": "06:32",
+   "source": "SELMA_NAS_CEMRE_mp_3.mp3",
+   "file": "/radyo-ses/cemre-selma-nas.mp3"
+  },
+  {
+   "title": "Benden Bahsettiniz mi",
+   "person": "Şiir: Selma Nas · Yorum: Gülenay Gökgöz",
+   "duration": "03:11",
+   "source": "SELMA_NAS_SIIRI_G_LENAY_YORUM__benden_bahsettinizmi_mp_3.mp3",
+   "file": "/radyo-ses/benden-bahsettiniz-mi-selma-nas.mp3"
+  },
+  {
+   "title": "Sesleniş 2",
+   "person": "",
+   "duration": "03:54",
+   "source": "SESLEN__2.mp3",
+   "file": "/radyo-ses/seslenis-2.mp3"
+  },
+  {
+   "title": "Sevgileri Tüketmeyelim",
+   "person": "",
+   "duration": "03:28",
+   "source": "sevgileri_t_ketmeyelim.mp3",
+   "file": "/radyo-ses/sevgileri-tuketmeyelim.mp3"
+  },
+  {
+   "title": "Sevgi Cemre’den",
+   "person": "Nuri Gökgöz",
+   "duration": "03:42",
+   "source": "SEVGI_CEMREDEN_NURI_GOKGOZ.mp3",
+   "file": "/radyo-ses/sevgi-cemre-den-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Çakıl Taşları",
+   "person": "Şiir: Seyfi Aktaş · Yorum: Nuri Gökgöz",
+   "duration": "10:16",
+   "source": "SEYFI_AKTAS_NURI_GOKGOZ_YORUM_CAKIL_TASLARI.mp3",
+   "file": "/radyo-ses/cakil-taslari-seyfi-aktas.mp3"
+  },
+  {
+   "title": "Sıla Bülbülleri",
+   "person": "Şiirler: Selma Nas · Yorum: Gülenay Gökgöz",
+   "duration": "12:36",
+   "source": "SILA_B_LB_LLER__gulenayYORUM_SELMA_NAS_S__RLER_.mp3",
+   "file": "/radyo-ses/sila-bulbulleri-selma-nas.mp3"
+  },
+  {
+   "title": "Sıladan Gurbete",
+   "person": "",
+   "duration": "06:59",
+   "source": "SILADAN_GURBETE.mp3",
+   "file": "/radyo-ses/siladan-gurbete.mp3"
+  },
+  {
+   "title": "Şeyh Edebali Nasihati",
+   "person": "",
+   "duration": "05:46",
+   "source": "_EYH_EDEBAL__NAS_HAT_.mp3",
+   "file": "/radyo-ses/seyh-edebali-nasihati.mp3"
+  },
+  {
+   "title": "Tren",
+   "person": "Nuri Gökgöz",
+   "duration": "08:04",
+   "source": "tren_nuri_g_kg_z.mp3",
+   "file": "/radyo-ses/tren-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Türküler ve Sen",
+   "person": "",
+   "duration": "01:38",
+   "source": "t_rk_ler_ve_sen.mp3",
+   "file": "/radyo-ses/turkuler-ve-sen.mp3"
+  },
+  {
+   "title": "Vakit Kalmadı",
+   "person": "",
+   "duration": "03:04",
+   "source": "vakit_kalmad_.mp3",
+   "file": "/radyo-ses/vakit-kalmadi.mp3"
+  },
+  {
+   "title": "Vasiyet",
+   "person": "",
+   "duration": "02:28",
+   "source": "vasiyet.mp3",
+   "file": "/radyo-ses/vasiyet.mp3"
+  },
+  {
+   "title": "Vazgeçtim",
+   "person": "",
+   "duration": "01:51",
+   "source": "vazgectim.mp3",
+   "file": "/radyo-ses/vazgectim.mp3"
+  },
+  {
+   "title": "Veysel’in Gözleri",
+   "person": "",
+   "duration": "02:59",
+   "source": "VEYSEL_N_G_ZLER_.mp3",
+   "file": "/radyo-ses/veysel-in-gozleri.mp3"
+  },
+  {
+   "title": "Yapamadım",
+   "person": "Nursel",
+   "duration": "05:04",
+   "source": "YAPAMADIM-NURSEL.mp3",
+   "file": "/radyo-ses/yapamadim-nursel.mp3"
+  },
+  {
+   "title": "Yitik Sevgiler",
+   "person": "",
+   "duration": "02:27",
+   "source": "yitik_sevgiler.mp3",
+   "file": "/radyo-ses/yitik-sevgiler.mp3"
+  },
+  {
+   "title": "Yörük Kızı",
+   "person": "",
+   "duration": "04:13",
+   "source": "Y_R_K_KIZI-T-2.mp3",
+   "file": "/radyo-ses/yoruk-kizi.mp3"
+  },
+  {
+   "title": "Zincir",
+   "person": "Şiir: Nuri Gökgöz · Yorum: Muko",
+   "duration": "02:25",
+   "source": "z_NC_R_NUR__GOGOZ_S__R__MUKO_YORUMLU.mp3",
+   "file": "/radyo-ses/zincir-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Zincir",
+   "person": "Muko",
+   "duration": "02:59",
+   "source": "Z_NC_R-MUKO.mp3",
+   "file": "/radyo-ses/zincir-muko.mp3"
+  },
+  {
+   "title": "Zor Olanı Sevmek",
+   "person": "Nursel",
+   "duration": "03:26",
+   "source": "ZOR_OLANI_SEVMEK-NURSEL.mp3",
+   "file": "/radyo-ses/zor-olani-sevmek-nursel.mp3"
+  },
+  {
+   "title": "Aşık Ramazan Ünay (1)",
+   "person": "Aşık Ramazan Ünay",
+   "duration": "19:28",
+   "source": "FIL21511.MP3",
+   "file": "/radyo-ses/asik-ramazan-unay-1.mp3"
+  },
+  {
+   "title": "Aşık Ramazan Ünay (2)",
+   "person": "Aşık Ramazan Ünay",
+   "duration": "33:00",
+   "source": "FIL69130.MP3",
+   "file": "/radyo-ses/asik-ramazan-unay-2.mp3"
+  },
+  {
+   "title": "Yaz Diyor Gönül",
+   "person": "Ozan Nihat",
+   "duration": "05:18",
+   "source": "yazdiyorgonul.mp3",
+   "file": "/radyo-ses/yaz-diyor-gonul-ozan-nihat.mp3"
+  },
+  {
+   "title": "Kapıkule’de",
+   "person": "Ozan Nihat",
+   "duration": "04:45",
+   "source": "kapikulede.mp3",
+   "file": "/radyo-ses/kapikule-de-ozan-nihat.mp3"
+  },
+  {
+   "title": "Nineme Mektup",
+   "person": "Ozan Nihat",
+   "duration": "03:59",
+   "source": "ninememektup.mp3",
+   "file": "/radyo-ses/nineme-mektup-ozan-nihat.mp3"
+  },
+  {
+   "title": "Ninemden Yeni Mektup",
+   "person": "Ozan Nihat",
+   "duration": "05:08",
+   "source": "ninemdenyenimektup.mp3",
+   "file": "/radyo-ses/ninemden-yeni-mektup-ozan-nihat.mp3"
+  },
+  {
+   "title": "Nineme Cilli Mektup",
+   "person": "Ozan Nihat",
+   "duration": "06:30",
+   "source": "ninemecillimektup.mp3",
+   "file": "/radyo-ses/nineme-cilli-mektup-ozan-nihat.mp3"
+  },
+  {
+   "title": "Yâr Olmayınca",
+   "person": "Ozan Nihat",
+   "duration": "08:32",
+   "source": "yarolmayinca.mp3",
+   "file": "/radyo-ses/yar-olmayinca-ozan-nihat.mp3"
+  },
+  {
+   "title": "Ozan Nihat’tan bir kayıt",
+   "person": "Ozan Nihat",
+   "duration": "11:59",
+   "source": "FIL68601.MP3",
+   "file": "/radyo-ses/ozan-nihat-tan-bir-kayit.mp3"
+  },
+  {
+   "title": "Adı bilinmeyen kayıt",
+   "person": "Bu kaydı tanıyorsanız bize yazın.",
+   "duration": "11:59",
+   "source": "FIL15404.MP3",
+   "file": "/radyo-ses/adi-bilinmeyen-kayit.mp3"
   }
- ]
+ ],
+ "ads": [
+  {
+   "title": "ACIPAYAM.com radyo reklamı",
+   "person": "Ömer Gülenay",
+   "duration": "00:25",
+   "source": "AC_PAYAMCOM_RADYO_REKLAM__OMER_GULENAY.mp3",
+   "file": "/radyo-ses/acipayam-com-radyo-reklami-omer-gulenay.mp3"
+  },
+  {
+   "title": "Güner reklamı",
+   "person": "",
+   "duration": "00:56",
+   "source": "GUNER_REKLAM.mp3",
+   "file": "/radyo-ses/guner-reklami.mp3"
+  },
+  {
+   "title": "Kanuni reklamı",
+   "person": "",
+   "duration": "00:15",
+   "source": "KANUNI_REKLAM_1.WAV",
+   "file": "/radyo-ses/kanuni-reklami.mp3"
+  },
+  {
+   "title": "Kanuni reklamı: Lokman",
+   "person": "",
+   "duration": "00:11",
+   "source": "KANUNI_LOKMAN_2.WAV",
+   "file": "/radyo-ses/kanuni-reklami-lokman.mp3"
+  }
+ ],
+ "jingle": {
+  "title": "Radyo ACIPAYAM.com cıngılı",
+  "person": "",
+  "duration": "00:12",
+  "source": "ranyo_c_ng_l.wma",
+  "file": "/radyo-ses/radyo-acipayam-com-cingili.mp3"
+ }
 }

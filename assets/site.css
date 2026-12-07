@@ -1401,3 +1401,8 @@ details.vid-daha[open] > summary { border-bottom-color: var(--cizgi); }
 button.edk-kapak { all: unset; display: block; cursor: zoom-in; transform: rotate(-2deg); }
 button.edk-arka { margin-top: 1rem; padding: .35rem .9rem; border: 1px solid rgba(0,0,0,.2); border-radius: 999px; background: none; color: var(--vurgu); font: 600 .85rem inherit; cursor: zoom-in; }
 @media (max-width: 759px) { .edk-kutu { margin: 0 auto; max-width: 170px; } }
+.cingil { margin: 1.5rem 0 1rem; padding: 1rem 1.2rem; border: 1px solid var(--cizgi); border-radius: 12px; }
+.cingil p { margin: 0 0 .6rem; font: 600 .95rem var(--sans); color: var(--soluk); }
+.cingil audio { width: 100%; }
+.radyo-reklam { margin-top: 3rem; }
+.radyo-reklam > h2 { font-size: 1.3rem; }
