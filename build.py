@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "127"
+ASSET_V = "128"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -1297,7 +1297,20 @@ def radyo_calar(r):
             f'<button type="button" class="btn rc-ac" data-rc="ac">▶ Radyoyu aç</button>'
             f'<div class="rc-panel" hidden><p class="rc-durum"><span class="rc-k">Şimdi çalıyor</span><b class="rc-t"></b><span class="rc-p"></span></p>'
             f'<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ▶▶</button></p></div>'
-            f'<p class="rc-not">{len(liste)} kayıt karışık sırayla, art arda çalar.</p></div>')
+            f'<p class="rc-not">{len(liste)} kayıt karışık sırayla, art arda çalar.</p>{radyo_paylas(len(liste))}</div>')
+
+
+def radyo_paylas(n):
+    """Radyo bölümünü paylaş: her zaman radyo arşivi adresini paylaşır."""
+    from urllib.parse import quote
+    url = ORIGIN + "/radyo-arsivi/"
+    t = quote(f"Radyo ACIPAYAM.com: 2000’li yıllardan {n} eski radyo kaydı. Radyo gibi dinleyin:")
+    u = quote(url, safe="")
+    return (f'<p class="rc-paylas"><span>Radyoyu paylaşın:</span>'
+            f'<a href="https://wa.me/?text={t}%20{u}" target="_blank" rel="noopener">WhatsApp</a>'
+            f'<a href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener">Facebook</a>'
+            f'<a href="https://x.com/intent/post?text={t}&url={u}" target="_blank" rel="noopener">X</a>'
+            f'<button type="button" data-kopya="{url}">Bağlantıyı kopyala</button></p>')
 
 
 def build_radyo():
@@ -1330,7 +1343,7 @@ def build_radyo():
   <label class="search"><span>Kayıtlarda ara</span><input type="search" data-filter-list="#kayitlar" placeholder="Şiir, türkü, isim…"></label>
   <ol class="records" id="kayitlar">{items}</ol>
   {reklam}</div>"""
-    write("/radyo-arsivi/", layout("/radyo-arsivi/", r["title"], body, style="--book:#3d1760"))
+    write("/radyo-arsivi/", layout("/radyo-arsivi/", r["title"], body, desc=f"Radyo ACIPAYAM.com: 2000’li yıllardan {len(r['records'])} eski radyo kaydı. Şiirler, türküler, Toprağın Sesi. Radyo gibi art arda dinleyin.", style="--book:#3d1760"))
 
 
 def build_foto():
