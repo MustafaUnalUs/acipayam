@@ -781,7 +781,7 @@ def build_home():
     body = f"""
 <section class="afis-ust">
   <h1 class="sr-only">ACIPAYAM.com · Memleketimin Kokusu · 2004’ten beri</h1>
-  <img src="{h['banner']}" srcset="{h['banner']} 1600w, /img/acipayam-mor-altin-afis-2172.webp 2172w" sizes="100vw" alt="ACIPAYAM.com, Memleketimin Kokusu, 2004’ten beri: yöresel kıyafetli kız çocuğu, çiçekler, zeytin dallı güvercin, gün batımında Acıpayam ovası, Türk bayrağı ve Atatürk" width="1600" height="533" fetchpriority="high">
+  <img src="{h['banner']}" alt="ACIPAYAM.com, Memleketimin Kokusu, 2004’ten beri: yöresel kıyafetli kız çocuğu, çiçekler, eski Acıpayam ovası, Türk bayrağı ve Atatürk" width="1600" height="671" fetchpriority="high">
   <div class="afis-paylas">{share_mini()}</div>
 </section>
 <div class="afis-alt">
