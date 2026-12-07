@@ -690,4 +690,42 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
   a.innerHTML = `<span class="devam-k">Okumaya devam edin${son.f ? " · %" + Math.max(1, Math.round(son.f * 100)) : ""}</span><b></b><span class="devam-go">Devam et <span aria-hidden="true">→</span></span>`;
   a.querySelector("b").textContent = (kitap ? kitap.trim() + " · " : "") + (son.n ? son.n + ". " : "") + (son.t || "");
   yer.appendChild(a);
+
+})();
+
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // Radyo gibi dinleme: cıngıl, sonra kayıtlar karışık sırayla art arda
+  $$(".radyo-canli").forEach((kutu) => {
+    let liste = []; try { liste = JSON.parse(kutu.dataset.liste || "[]"); } catch { return; }
+    if (!liste.length) return;
+    const cin = kutu.dataset.cingil, ses = new Audio(), panel = $(".rc-panel", kutu), ac = $(".rc-ac", kutu);
+    ses.preload = "auto";
+    let sira = [], kac = 0;
+    const karistir = () => { sira = liste.map((_, i) => i); for (let i = sira.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sira[i], sira[j]] = [sira[j], sira[i]]; } };
+    const yaz = (t, p) => { $(".rc-t", kutu).textContent = t; $(".rc-p", kutu).textContent = p || ""; };
+    const cal = (src) => { ses.src = src; ses.play().catch(() => {}); };
+    const sonraki = () => {
+      if (cin && kac > 0 && kac % 4 === 0) { kac++; yaz("Radyo ACIPAYAM.com", "cıngıl"); cal(cin); return; }
+      if (!sira.length) karistir();
+      const x = liste[sira.shift()]; kac++;
+      yaz(x.t, x.p); cal(x.f);
+    };
+    ses.addEventListener("ended", sonraki);
+    ses.addEventListener("error", () => setTimeout(sonraki, 500));
+    ses.addEventListener("play", () => $$("audio").forEach((a) => a.pause()));
+    document.addEventListener("play", (e) => { if (e.target !== ses && e.target.tagName === "AUDIO") ses.pause(); }, true);
+    kutu.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rc]"); if (!b) return;
+      if (b.dataset.rc === "ac") {
+        ac.hidden = true; panel.hidden = false;
+        if (ses.src && ses.paused && ses.currentTime) { ses.play().catch(() => {}); return; }
+        kac = 0; karistir();
+        if (cin) { yaz("Radyo ACIPAYAM.com", "cıngıl"); cal(cin); kac = 0; } else sonraki();
+      } else if (b.dataset.rc === "dur") { ses.pause(); panel.hidden = true; ac.hidden = false; ac.textContent = "▶ Kaldığı yerden devam et"; }
+      else if (b.dataset.rc === "sonraki") sonraki();
+    });
+  });
 })();

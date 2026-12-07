@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "126"
+ASSET_V = "127"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -166,10 +166,10 @@ def mb(n):
 # ------------------------------------------------------------------ iskelet
 NAV = [
     ("/#kitaplar", "Kitaplarımız"),
+    ("/radyo-arsivi/", "Radyo"),
     ("/sabit/", "Köyler"),
     ("/acipayam-dunu-bugunu/", "Söyleşiler"),
     ("/sehit-bilgi-kapisi/", "Şehitler"),
-    ("/radyo-arsivi/", "Radyo"),
     ("/fotograflar/", "Fotoğraflar"),
     ("/#hikaye", "Hikâyemiz"),
 ]
@@ -734,7 +734,7 @@ def build_home():
         sign("#koyler", "koy", "Köyler (Mahalleler)", f"56 mahalle, {len(SABIT['interviews'])} görüşme, harita"),
         sign("/acipayam-dunu-bugunu/", "soylesi", "Söyleşiler", f"Acıpayam Dünü Bugünü, {len(dunu['episodes'])} bölüm"),
         sign("/sehit-bilgi-kapisi/", "sehit", "Denizli Şehitleri", f"{mem['stat']} kayıt, {ACP_SEHIT}'i Acıpayam'dan"),
-        sign("/#radyo", "radyo", "Radyo ACIPAYAM.com", f"{len(radyo['records'])} eski yayın kaydı"),
+        sign("/radyo-arsivi/", "radyo", "Radyo ACIPAYAM.com", f"{len(radyo['records'])} eski yayın kaydı"),
         sign("#videolar", "video", "Videolar", "Eski videolar ve etkinlikler"),
     ])
     pins = map_pins()
@@ -798,6 +798,14 @@ def build_home():
     <nav aria-label="Bölümler"><ul class="signs">{signs}</ul></nav>
   </div>
 </div>
+
+<section class="blok radyo-ana" id="radyo-ana" aria-labelledby="radyo-ana-b">
+  <header class="blok-head"><p class="koy-k">2000’li yıllardan sesli hatıralar</p><h2 id="radyo-ana-b">Radyo ACIPAYAM.com</h2>
+    <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Düğmeye basın, radyo gibi dinleyin.</p></header>
+  {radyo_calar(radyo)}
+  <ol class="radyo-list radyo-one">{"".join(_rec(x) for x in [y for y in radyo["records"] if y["file"].startswith("/radyo-ses/")][:3])}</ol>
+  <p class="blok-links"><a class="btn" href="/radyo-arsivi/">{len(radyo["records"])} kaydın hepsini dinle</a></p>
+</section>
 
 <section class="blok" id="kitaplar" aria-labelledby="kitaplar-b">
   <header class="blok-head"><h2 id="kitaplar-b">Kitaplarımız <small class="blok-alt-b">Acıpayam Kültür Yayınları</small></h2>
@@ -1281,6 +1289,17 @@ def build_dunu():
     write("/acipayam-dunu-bugunu/", layout("/acipayam-dunu-bugunu/", d["title"], body, style="--book:#4f1f75"))
 
 
+def radyo_calar(r):
+    """Radyo gibi dinleme: önce cıngıl, sonra kayıtlar karışık sırayla art arda."""
+    liste = [{"t": x["title"], "p": x["person"], "f": x["file"]} for x in r["records"]]
+    cin = r.get("jingle", {}).get("file", "")
+    return (f'<div class="radyo-canli" data-cingil="{E(cin)}" data-liste="{E(json.dumps(liste, ensure_ascii=False))}">'
+            f'<button type="button" class="btn rc-ac" data-rc="ac">▶ Radyoyu aç</button>'
+            f'<div class="rc-panel" hidden><p class="rc-durum"><span class="rc-k">Şimdi çalıyor</span><b class="rc-t"></b><span class="rc-p"></span></p>'
+            f'<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ▶▶</button></p></div>'
+            f'<p class="rc-not">{len(liste)} kayıt karışık sırayla, art arda çalar.</p></div>')
+
+
 def build_radyo():
     from urllib.parse import quote
     r = J("radyo.json")
@@ -1306,6 +1325,7 @@ def build_radyo():
               f'<ol class="records">{"".join(kayit(i, x) for i, x in enumerate(ads))}</ol></section>') if ads else ""
     intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"])))
     body = page_hero(r["eyebrow"], r["title"], intro) + f"""<div class="page-body narrow">
+  {radyo_calar(r)}
   {cingil}
   <label class="search"><span>Kayıtlarda ara</span><input type="search" data-filter-list="#kayitlar" placeholder="Şiir, türkü, isim…"></label>
   <ol class="records" id="kayitlar">{items}</ol>

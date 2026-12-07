@@ -1406,3 +1406,21 @@ button.edk-arka { margin-top: 1rem; padding: .35rem .9rem; border: 1px solid rgb
 .cingil audio { width: 100%; }
 .radyo-reklam { margin-top: 3rem; }
 .radyo-reklam > h2 { font-size: 1.3rem; }
+.radyo-ana { background: #2a1240; color: #f3ecf8; max-width: none; padding-left: max(var(--gutter), calc((100% - var(--wide)) / 2)); padding-right: max(var(--gutter), calc((100% - var(--wide)) / 2)); }
+.radyo-ana h2, .radyo-ana .blok-head p { color: #f3ecf8; }
+.radyo-ana .koy-k { color: #e7c46e; }
+.radyo-ana .radyo-list p, .radyo-ana .radyo-list time { color: #cdbfdc; }
+.radyo-ana .radyo-list b { color: #fff; }
+.radyo-ana .radyo-one { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1.5rem 0; }
+.radyo-ana .radyo-one audio { width: 100%; }
+.radyo-ana .r-head { display: flex; justify-content: space-between; gap: .5rem; }
+.radyo-canli { margin: 1.2rem 0 1.6rem; padding: 1.2rem 1.3rem; border-radius: 14px; background: #3d1760; color: #fff; }
+.radyo-canli .rc-ac { font-size: 1.15rem; padding: 1.05rem 1.6rem; background: #e7c46e; border-color: #e7c46e; color: #2a1240; }
+.radyo-canli .rc-durum { margin: 0 0 .8rem; display: grid; gap: .2rem; }
+.radyo-canli .rc-k { font: 700 .75rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #e7c46e; }
+.radyo-canli .rc-t { font: 800 1.3rem var(--sans); }
+.radyo-canli .rc-p { color: #d8cbe6; font-size: .95rem; }
+.radyo-canli .rc-dugme { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.radyo-canli .rc-dugme .btn.btn-line { color: #fff; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+.radyo-canli .rc-dugme .btn.btn-line:hover { background: rgba(255,255,255,.12); color: #fff; }
+.radyo-canli .rc-not { margin: .8rem 0 0; font: 600 .85rem var(--sans); color: #d8cbe6; }
