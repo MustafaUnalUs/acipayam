@@ -1448,3 +1448,24 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 .radyo-popup .radyo-canli { margin: 0; border-radius: 0; background: #3d1760; border-top: 2px solid #e7c46e; }
 .rp-alt { margin: 0; padding: .8rem 1.3rem 1.2rem; font: 700 .9rem var(--sans); }
 .rp-alt a { color: #e7c46e; }
+
+.radyo-ana { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+.ra-izgara { display: grid; gap: 1.2rem 2.5rem; align-items: center; }
+.ra-izgara .blok-head { margin-bottom: .6rem; }
+.ra-izgara .blok-links { margin: .6rem 0 0; }
+.ra-sag .radyo-afis { max-width: 480px; margin: 0 auto; }
+.page-body .radyo-afis { max-width: 520px; margin: 0 auto; }
+.radyo-afis .ra-dugme { font-size: 1rem; padding: .6rem 1.2rem; }
+@media (min-width: 900px) { .ra-izgara { grid-template-columns: 1fr 1fr; } .ra-sag .radyo-afis { margin: 0 0 0 auto; } }
+@media (max-width: 899px) { .ra-sag .radyo-afis { max-width: 420px; } }
+.radyo-ana .rc-paylas { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: .4rem 0 .8rem; font: 700 .9rem var(--sans); }
+.radyo-ana .ra-not { margin-top: .2rem; }
+@media (max-width: 899px) {
+  .ra-izgara { display: flex; flex-direction: column; align-items: stretch; }
+  .ra-sol { display: contents; }
+  .ra-sol .blok-head { order: 1; margin-bottom: 0; }
+  .ra-sag { order: 2; }
+  .ra-sol .ra-not { display: none; }
+  .ra-sol .rc-paylas { order: 3; margin: 0; }
+  .ra-sol .blok-links { order: 4; margin: 0; }
+}
