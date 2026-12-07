@@ -796,7 +796,7 @@ def build_home():
 
 <section class="blok radyo-ana" id="radyo-ana" aria-labelledby="radyo-ana-b">
   <header class="blok-head"><p class="koy-k">2000’li yıllardan sesli hatıralar</p><h2 id="radyo-ana-b">Radyo ACIPAYAM.com</h2>
-    <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Muharrem Karaoğlan, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Düğmeye basın, radyo gibi dinleyin.</p></header>
+    <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Muharrem Karaoğlan, Sabit Kızılhan, Mustafa Ünal, Hayri Dev, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Düğmeye basın, radyo gibi dinleyin.</p></header>
   {radyo_calar(radyo)}
   <ol class="radyo-list radyo-one">{"".join(_rec(x) for x in [y for y in radyo["records"] if y["file"].startswith("/radyo-ses/")][:3])}</ol>
   <p class="blok-links"><a class="btn" href="/radyo-arsivi/">{len(radyo["records"])} kaydın hepsini dinle</a></p>
