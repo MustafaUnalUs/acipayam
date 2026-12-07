@@ -784,7 +784,6 @@ def build_home():
 </section>
 <div class="afis-alt">
   <p class="payda">Eskiyi Arşivliyoruz, <em>Yeniyi Eskitiyoruz.</em></p>
-  <p class="z-giris">ACIPAYAM.com, Acıpayam’ın ortak hafızası.</p>
 </div>
 
 <div class="signs-wrap">
@@ -866,6 +865,7 @@ def build_home():
 </section>
 
 <div class="afis-alt zaman-alt">
+  <p class="z-giris">ACIPAYAM.com, Acıpayam’ın ortak hafızası.</p>
   <ol class="zaman">
     <li><span class="z-k">2004–2014</span><b>Bir araya geldik</b><span>39.000 üyeli memleket sitesi olarak Acıpayamlıları buluşturduk.</span></li>
     <li><span class="z-k">Bugün</span><b>Hafızamızı topluyoruz</b><span>Köy görüşmeleri, eski radyo yayınları, fotoğraflar ve kitaplarımız burada. Hepsi ücretsiz.</span></li>
