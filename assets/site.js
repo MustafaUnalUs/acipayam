@@ -662,7 +662,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
 (() => {
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-kopya]"); if (!b) return;
-    const ok = () => { const t = b.textContent; b.textContent = "Kopyalandı ✓"; setTimeout(() => (b.textContent = t), 1800); };
+    const ok = () => { const t = b.textContent; b.textContent = "Kopyalandı ✓︎"; setTimeout(() => (b.textContent = t), 1800); };
     (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.kopya) : Promise.reject()).then(ok).catch(() => prompt("Bağlantı:", b.dataset.kopya));
   });
   const h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -706,7 +706,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
     let sira = [], kac = 0;
     const karistir = () => { sira = liste.map((_, i) => i); for (let i = sira.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sira[i], sira[j]] = [sira[j], sira[i]]; } };
     const yaz = (t, p) => { $(".rc-t", kutu).textContent = t; $(".rc-p", kutu).textContent = p || ""; };
-    const cal = (src) => { ses.src = src; ses.play().catch(() => {}); };
+    const cal = (src) => { ses.src = src; ses.play().catch((err) => { if (err && err.name === "NotAllowedError") geri(); }); };
     const sonraki = () => {
       if (cin && kac > 0 && kac % 4 === 0) { kac++; yaz("Radyo ACIPAYAM.com", "cıngıl"); cal(cin); return; }
       if (!sira.length) karistir();
@@ -714,32 +714,31 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
       yaz(x.t, x.p); cal(x.f);
     };
     ses.addEventListener("ended", sonraki);
+    if ("otomatik" in kutu.dataset) setTimeout(() => ac.click(), 50);
     ses.addEventListener("error", () => setTimeout(sonraki, 500));
-    const sahne = kutu.closest(".radyo-pencere") || kutu;
+    const sahne = kutu.closest(".rp-govde") || kutu;
     ses.addEventListener("play", () => { $$("audio").forEach((a) => a.pause()); sahne.classList.add("caliyor"); });
     ses.addEventListener("pause", () => sahne.classList.remove("caliyor"));
-    const dlg = kutu.closest("dialog");
-    if (dlg) dlg.addEventListener("close", () => { ses.pause(); panel.hidden = true; ac.hidden = false; });
+    const geri = () => { panel.hidden = true; ac.hidden = false; ac.textContent = "► Dinlemeye başla"; };
     document.addEventListener("play", (e) => { if (e.target !== ses && e.target.tagName === "AUDIO") ses.pause(); }, true);
     kutu.addEventListener("click", (e) => {
       const b = e.target.closest("[data-rc]"); if (!b) return;
       if (b.dataset.rc === "ac") {
         ac.hidden = true; panel.hidden = false;
-        if (ses.src && ses.paused && ses.currentTime) { ses.play().catch(() => {}); return; }
+        if (ses.src && ses.paused) { ses.play().catch(() => {}); return; }
         kac = 0; karistir();
         if (cin) { yaz("Radyo ACIPAYAM.com", "cıngıl"); cal(cin); kac = 0; } else sonraki();
-      } else if (b.dataset.rc === "dur") { ses.pause(); panel.hidden = true; ac.hidden = false; ac.textContent = "▶ Kaldığı yerden devam et"; }
+      } else if (b.dataset.rc === "dur") { ses.pause(); panel.hidden = true; ac.hidden = false; ac.textContent = "► Kaldığı yerden devam et"; }
       else if (b.dataset.rc === "sonraki") sonraki();
     });
   });
 })();
 
-/* eski radyo penceresi: aç ve hemen çalmaya başla */
+/* radyo: görsele tıklayınca ayrı küçük pencere (popup); engellenirse aynı sekmede açılır */
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-eski-radyo]"); if (!b) return;
-  const d = b.nextElementSibling; if (!d || !d.showModal) return;
-  const h = d.querySelector(".rp-hareket[data-src]"); if (h) { h.src = h.dataset.src; h.removeAttribute("data-src"); }
-  d.showModal();
-  const ac = d.querySelector(".rc-ac"); if (ac && !ac.hidden) ac.click();
+  const a = e.target.closest("[data-radyo-popup]"); if (!a) return;
+  e.preventDefault();
+  const w = Math.min(600, screen.availWidth), h = Math.min(600, screen.availHeight);
+  const p = window.open(a.href, "acipayam-radyo", `width=${w},height=${h},left=${Math.max(0, screen.availWidth - w - 40)},top=60,resizable=yes,scrollbars=yes`);
+  if (p) p.focus(); else location.href = a.href;
 });
-document.querySelectorAll(".radyo-pencere").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
