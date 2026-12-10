@@ -1469,3 +1469,11 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
   .ra-sol .rc-paylas { order: 3; margin: 0; }
   .ra-sol .blok-links { order: 4; margin: 0; }
 }
+/* Plaktaki Acıpayam: ticari albümlerin künyesi, ses çalınmaz */
+.radyo-plak { margin-top: 3rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line, #ccc); border-radius: 14px; }
+.radyo-plak > h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+.radyo-plak > p { margin: 0 0 1rem; }
+.radyo-plak ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.radyo-plak li { display: grid; gap: .15rem; }
+.radyo-plak li span { opacity: .85; }
+.radyo-plak li small { opacity: .75; }

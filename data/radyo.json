@@ -855,5 +855,32 @@
   "duration": "00:12",
   "source": "ranyo_c_ng_l.wma",
   "file": "/radyo-ses/radyo-acipayam-com-cingili.mp3"
+ },
+ "plak": {
+  "baslik": "Plaktaki Acıpayam",
+  "giris": "Yöremizin ustaları Fransız Radyosu'nun plak şirketi Ocora'nın albümlerine girdi, kayıtları Paris'teki CNRS arşivinde saklanıyor. Bu kayıtların yayın hakkı albüm sahiplerinde olduğu için sesleri burada çalmıyoruz; aşağıda nerede dinlenebileceklerini yazdık.",
+  "liste": [
+   {
+    "ad": "Violin of the Yayla",
+    "kim": "Hisarlı Mehmet Şakir (Akkulak) ve Hayri Dev",
+    "bilgi": "Ocora / Radio France, 1998. İçinde: Uzun Hava, Dans havaları, Ümmü Kız Türküsü."
+   },
+   {
+    "ad": "Turkey: Sipsi of Yayla",
+    "kim": "Hayri Dev, Zafer Dev, Hasan Yıldırım, Ahmet Akyol",
+    "bilgi": "Ocora / Radio France, 1998. İçinde: Gizli Düdük ve öteki sipsi havaları."
+   },
+   {
+    "ad": "Saklı Türküler",
+    "kim": "Gül Emekçi",
+    "bilgi": "İçinde: Girenizin çayları."
+   },
+   {
+    "ad": "Jérôme Cler'in saha kayıtları (1991-2018)",
+    "kim": "Hayri Dev, Hasan Yıldırım ve Acıpayam, Çameli yöresi çalgıcıları",
+    "bilgi": "Fransız ulusal araştırma merkezi CNRS'in ses arşivinde, internetten serbestçe dinlenebiliyor.",
+    "link": "https://archives.crem-cnrs.fr/archives/items/CNRSMH_I_2024_002_003_21"
+   }
+  ]
  }
 }

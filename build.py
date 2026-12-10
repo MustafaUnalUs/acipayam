@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "134"
+ASSET_V = "135"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -1383,11 +1383,17 @@ def build_radyo():
     ads = r.get("ads") or []
     reklam = (f'<section class="radyo-reklam" aria-labelledby="reklam-b"><h2 id="reklam-b">Yayın aralarından: reklamlar</h2>'
               f'<ol class="records">{"".join(kayit(i, x) for i, x in enumerate(ads))}</ol></section>') if ads else ""
+    pk = r.get("plak")
+    plak = (f'<section class="radyo-plak" aria-labelledby="plak-b"><h2 id="plak-b">{E(pk["baslik"])}</h2><p>{E(pk["giris"])}</p><ul>'
+            + "".join(f'<li><b>{E(x["ad"])}</b><span>{E(x["kim"])}</span><small>{E(x["bilgi"])}'
+                      + (f' <a href="{E(x["link"])}" rel="noopener" target="_blank">Arşivde dinleyin →</a>' if x.get("link") else "") + '</small></li>'
+                      for x in pk["liste"]) + '</ul></section>') if pk else ""
     intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"]))).replace("ses kaydı", f"ses kaydı (toplam {radyo_sure(r)})", 1)
     body = page_hero(r["eyebrow"], r["title"], intro) + f"""<div class="page-body narrow">
   {radyo_afis(r)}
   <label class="search"><span>Kayıtlarda ara</span><input type="search" data-filter-list="#kayitlar" placeholder="Şiir, türkü, isim…"></label>
   <ol class="records" id="kayitlar">{items}</ol>
+  {plak}
   {reklam}</div>"""
     write("/radyo-arsivi/", layout("/radyo-arsivi/", r["title"], body, desc=f"Radyo ACIPAYAM.com: 2000’li yıllardan {len(r['records'])} eski radyo kaydı. Şiirler, türküler, Toprağın Sesi. Radyo gibi art arda dinleyin.", style="--book:#3d1760"))
 
