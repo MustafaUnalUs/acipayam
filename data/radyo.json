@@ -7,6 +7,146 @@
  ],
  "records": [
   {
+   "title": "Dr. Oktar Öner’i anlatıyor",
+   "person": "Program: Nuri Gökgöz",
+   "duration": "03:40",
+   "source": "oktar_öner.mp4",
+   "file": "/radyo-ses/oktar-oner-nuri-gokgoz.mp3"
+  },
+  {
+   "title": "Hayri Dev’den bir kayıt",
+   "person": "Hayri Dev",
+   "duration": "38:24",
+   "source": "hayri_dev_-2.mp3",
+   "file": "/radyo-ses/hayri-dev-kayit-2.mp3"
+  },
+  {
+   "title": "Mehmet Dev’den bir kayıt",
+   "person": "Mehmet Dev",
+   "duration": "18:17",
+   "source": "MEHMET_DEV.wav",
+   "file": "/radyo-ses/mehmet-dev-kayit.mp3"
+  },
+  {
+   "title": "Kabardıç, Çoban havası, Akşamda uyamadım",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "07:55",
+   "source": "kabard____obanhavas_-ak_amdauyamad_m-.mp3",
+   "file": "/radyo-ses/kabardic-coban-havasi-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Kaya zeybeği",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "01:40",
+   "source": "kaya_zeybegi.mp3",
+   "file": "/radyo-ses/kaya-zeybegi-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Kırmızı gül ve karışık",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "07:55",
+   "source": "k_rm_z__g_l_ve_kar___k.mp3",
+   "file": "/radyo-ses/kirmizi-gul-ve-karisik-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Masıt zeybeği",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "01:51",
+   "source": "mas_t_zeybegi.mp3",
+   "file": "/radyo-ses/masit-zeybegi-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Sarı yayla, Al götür beni",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "07:05",
+   "source": "sari_yayla-al_gotur_beni.mp3",
+   "file": "/radyo-ses/sari-yayla-al-gotur-beni-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Zeybek",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "02:58",
+   "source": "zeybek.mp3",
+   "file": "/radyo-ses/zeybek-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Akşam gelmiş uyuda kalmış",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "03:15",
+   "source": "ak_am_gelmi__uyuda_kalm__.mp3",
+   "file": "/radyo-ses/aksam-gelmis-uyuda-kalmis-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Boğaz havası",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "01:31",
+   "source": "Bogaz_Havasi.mp3",
+   "file": "/radyo-ses/bogaz-havasi-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Boğaz, Masıt kırığı",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "02:27",
+   "source": "bogaz-masit_kirigi.mp3",
+   "file": "/radyo-ses/bogaz-masit-kirigi-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Deve zili ve karışık",
+   "person": "Hayri Dev ve Akkulak (Hisarlı Mehmet Şakir) · Yayla albümü",
+   "duration": "14:56",
+   "source": "deve_zili_ve_kar___k.mp3",
+   "file": "/radyo-ses/deve-zili-ve-karisik-hayri-dev-akkulak.mp3"
+  },
+  {
+   "title": "Dumanlı dağların başı boş değil (Gurbet havası)",
+   "person": "Talip Özkan",
+   "duration": "07:14",
+   "source": "Dumanl__da_lar_n_ba___bo__de_ilgurbet_havas_.mp3",
+   "file": "/radyo-ses/dumanli-daglarin-basi-talip-ozkan.mp3"
+  },
+  {
+   "title": "Nerelerden sökün edip gelirsin (Çel gaydası, Narlıdere)",
+   "person": "Talip Özkan",
+   "duration": "03:45",
+   "source": "Nerelerden_s_k_n_edip_gelirsini_el_gaydas_-narl_dere.mp3",
+   "file": "/radyo-ses/nerelerden-sokun-edip-talip-ozkan.mp3"
+  },
+  {
+   "title": "Yağmur yağar her dereler sel alır (Kütahya)",
+   "person": "Talip Özkan",
+   "duration": "06:45",
+   "source": "Ya_mur_ya_ar_her_dereler_sel_al_r-k_tahya.mp3",
+   "file": "/radyo-ses/yagmur-yagar-talip-ozkan.mp3"
+  },
+  {
+   "title": "Bir gemim var salıverdim engine",
+   "person": "Talip Özkan",
+   "duration": "02:24",
+   "source": "Bir_gemim_var_sal_verdim_engine.mp3",
+   "file": "/radyo-ses/bir-gemim-var-talip-ozkan.mp3"
+  },
+  {
+   "title": "Topal Ramazan’dan bir türkü (1)",
+   "person": "Topal Ramazan",
+   "duration": "02:41",
+   "source": "01_Par_a_1.mp3",
+   "file": "/radyo-ses/topal-ramazan-1.mp3"
+  },
+  {
+   "title": "Topal Ramazan’dan bir türkü (2)",
+   "person": "Topal Ramazan",
+   "duration": "01:30",
+   "source": "04_Par_a_4.mp3",
+   "file": "/radyo-ses/topal-ramazan-2.mp3"
+  },
+  {
+   "title": "Topal Ramazan’dan bir türkü (3)",
+   "person": "Topal Ramazan",
+   "duration": "02:17",
+   "source": "09_Par_a_9.mp3",
+   "file": "/radyo-ses/topal-ramazan-3.mp3"
+  },
+  {
    "title": "Ben Sana Mecburum",
    "person": "Okuyan: Mustafa Ünal",
    "duration": "03:30",
