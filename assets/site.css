@@ -1477,3 +1477,5 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 .radyo-plak li { display: grid; gap: .15rem; }
 .radyo-plak li span { opacity: .85; }
 .radyo-plak li small { opacity: .75; }
+.radyo-plak h3 { font-size: 1.05rem; margin: 1.4rem 0 .6rem; }
+.plak-cnrs li { gap: 0; }
