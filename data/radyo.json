@@ -867,8 +867,21 @@
    },
    {
     "ad": "Turkey: Sipsi of Yayla",
-    "kim": "Hayri Dev, Zafer Dev, Hasan Yıldırım, Ahmet Akyol",
-    "bilgi": "Ocora / Radio France, 1998. İçinde: Gizli Düdük ve öteki sipsi havaları."
+    "kim": "Hayri Dev, Zafer Dev, Hasan Yıldırım, Ahmet Akyol, Ali Tekin, Servet Tekin, Mehmet Ali Kayabaş",
+    "bilgi": "Ocora / Radio France, 1998. 11 parça, 1 saat 16 dakika.",
+    "parcalar": [
+     "Gizli Düdük · Hasan Yıldırım, Hayri Dev, Zafer Dev",
+     "İkili çalış · Ali Tekin, Servet Tekin",
+     "Aydın Zeybeği, ardından hızlı oyun havaları ve boğaz havası · Ali Tekin",
+     "Söz ve oyun havaları dizisi · Ali Tekin, Servet Tekin",
+     "Gizli Düdük · Ahmet Akyol, Hayri Dev, Zafer Dev",
+     "Sipsi ikilisi · Ali Tekin, Mehmet Ali Kayabaş",
+     "Türkü · Ali Tekin, Mehmet Ali Kayabaş, Servet Tekin",
+     "Türkü · Ali Tekin, Mehmet Ali Kayabaş, Servet Tekin",
+     "Türkü · Ali Tekin, Mehmet Ali Kayabaş, Servet Tekin",
+     "Oyun havaları dizisi · Ali Tekin, Hayri Dev, Mehmet Ali Kayabaş, Servet Tekin",
+     "Üçlü Gizli Düdük · Hasan Yıldırım, Hayri Dev, Zafer Dev"
+    ]
    },
    {
     "ad": "Saklı Türküler",

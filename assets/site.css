@@ -1479,3 +1479,7 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 .radyo-plak li small { opacity: .75; }
 .radyo-plak h3 { font-size: 1.05rem; margin: 1.4rem 0 .6rem; }
 .plak-cnrs li { gap: 0; }
+.plak-parca { margin-top: .4rem; }
+.plak-parca summary { cursor: pointer; font-weight: 600; }
+.plak-parca ol { margin: .5rem 0 0; padding-left: 1.4rem; display: grid; gap: .25rem; font-size: .95rem; }
+.radyo-plak .plak-parca li { display: list-item; }
