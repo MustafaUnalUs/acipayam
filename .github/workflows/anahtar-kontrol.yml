@@ -1,0 +1,22 @@
+name: Anahtar kontrolü
+
+# Elle çalıştırılır. Facebook sayfa anahtarının hangi sayfaya ait olduğunu ve Instagram hesabına erişip erişmediğini gösterir.
+# Anahtarın kendisi yazdırılmaz.
+on:
+  workflow_dispatch:
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kontrol et
+        env:
+          A: ${{ secrets.FB_SAYFA_ANAHTARI }}
+          IG: ${{ vars.IG_HESAP }}
+        run: |
+          echo "Facebook anahtarı kime ait:"
+          curl -s "https://graph.facebook.com/v21.0/me?fields=id,name&access_token=$A"; echo
+          if [ -n "$IG" ]; then
+            echo "Instagram hesabı:"
+            curl -s "https://graph.facebook.com/v21.0/$IG?fields=username,name&access_token=$A"; echo
+          fi
