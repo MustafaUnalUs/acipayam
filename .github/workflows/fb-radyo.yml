@@ -1,0 +1,44 @@
+name: Günün radyo kaydı Facebook'ta
+
+on:
+  schedule:
+    - cron: "13 5 * * *"   # her gün 08.13 (Türkiye saati)
+  workflow_dispatch:
+    inputs:
+      dene:
+        description: "Deneme (Facebook'a gönderme, yalnız videoyu hazırla)"
+        type: boolean
+        default: true
+
+concurrency: fb-radyo
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Araçlar ve yazı tipleri
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow
+          mkdir -p .fontlar && cd .fontlar
+          curl -sSfL -o "Overpass[wght].ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/overpass/Overpass%5Bwght%5D.ttf"
+          curl -sSfL -o "Newsreader[opsz,wght].ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/Newsreader%5Bopsz,wght%5D.ttf"
+          curl -sSfL -o "Newsreader-Italic[opsz,wght].ttf" "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/Newsreader-Italic%5Bopsz,wght%5D.ttf"
+      - name: Videoyu hazırla ve paylaş
+        env:
+          FB_SAYFA_ANAHTARI: ${{ secrets.FB_SAYFA_ANAHTARI }}
+          DENE: ${{ github.event_name == 'workflow_dispatch' && inputs.dene && '1' || '0' }}
+        run: python tools/fb_radyo_paylas.py
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.dene }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: radyo-deneme
+          path: |
+            radyo.mp4
+            radyo-kapak.png
+            radyo.txt
