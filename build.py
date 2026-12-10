@@ -1389,7 +1389,7 @@ def build_radyo():
                       + (f' <a href="{E(x["link"])}" rel="noopener" target="_blank">{E(x.get("linkyazi", "Arşivde dinleyin →"))}</a>' if x.get("link") else "") + '</small>'
                       + ((f'<details class="plak-parca"><summary>Parça listesi ({len(x["parcalar"])})</summary><ol>' + "".join(f'<li>{E(t)}</li>' for t in x["parcalar"]) + '</ol></details>') if x.get("parcalar") else "") + '</li>'
                       for x in pk["liste"]) + '</ul>'
-            + ((f'<h3>CNRS arşivinde dinlenebilecek kayıtlar</h3><ul class="plak-cnrs">' + "".join(
+            + ((f'<h3>Fransa’daki ses arşivinde dinlenebilecek kayıtlar</h3><ul class="plak-cnrs">' + "".join(
                 f'<li><a href="{E(x["link"])}" rel="noopener" target="_blank">{E(x["ad"])}</a><small>{E(x["yil"])}</small></li>' for x in pk["cnrs"]) + '</ul>') if pk.get("cnrs") else "")
             + '</section>') if pk else ""
     intro = " ".join(r["intro"]).replace("{n}", str(len(r["records"]))).replace("ses kaydı", f"ses kaydı (toplam {radyo_sure(r)})", 1)
