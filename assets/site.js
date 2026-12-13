@@ -391,6 +391,7 @@ document.querySelectorAll(".zm").forEach((zm) => {
   mq.addEventListener?.("change", (e) => {
     let saved = null;
     try { saved = localStorage.getItem("tema"); } catch { /* yok say */ }
+    if (saved !== "light" && saved !== "dark") root.setAttribute("data-theme", e.matches ? "dark" : "light");
   });
   if (meta) meta.content = "#0f1924";
 })();
