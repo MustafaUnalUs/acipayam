@@ -1626,3 +1626,21 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 @media (max-width: 430px) { .radyo-ikon { width: 2.6rem; } .radyo-ikon svg { width: 2.3rem; height: 2.1rem; } }
 @media (max-width: 370px) { .radyo-ikon { width: 2.3rem; } .radyo-ikon svg { width: 2.05rem; height: 1.9rem; } }
 @media (max-width: 480px) { .rc-bar { max-width: calc(100% - 5.4rem); gap: .35rem; padding-left: .65rem; font-size: .8rem; } .rc-bar-t { display: none; } .rc-bar-b { padding: .32rem .55rem; font-size: .76rem; } }
+
+/* Radyo simgesi v3: geniş klasik ahşap radyo, örgü hoparlör, yeşil düğmeler ve kadran */
+.radyo-ikon { width: 3.3rem; height: 2.7rem; }
+.radyo-ikon svg { width: 3rem; height: 2.15rem; stroke-width: 1; }
+.radyo-ikon .ri-kasa { fill: #7a3b16; stroke: #2e1406; stroke-width: 1.2; }
+.radyo-ikon .ri-ic { fill: #b97a3c; stroke: none; }
+.radyo-ikon .ri-izgara { fill: #ecd29a; stroke: #6b3b14; stroke-width: 1; }
+.radyo-ikon .ri-cizgi { fill: #3a1f10; stroke: none; }
+.radyo-ikon .ri-alt { fill: #3a1f10; stroke: none; }
+.radyo-ikon .ri-kadran { fill: #2bd46a; stroke: #0f3d1f; stroke-width: .6; animation: ri-kadran 1.8s ease-in-out infinite; }
+.radyo-ikon .ri-ibre { stroke: #0f3d1f; stroke-width: 1; animation: ri-ibre2 6s ease-in-out infinite; }
+.radyo-ikon .ri-dugme { fill: #1fb85a; stroke: #e7c46e; stroke-width: 1; }
+.radyo-ikon .ri-dugme-ic { fill: #0f5a2c; stroke: none; }
+.radyo-ikon .ri-tus { stroke: #f3e4c2; stroke-width: 1.3; stroke-linecap: round; }
+.radyo-ikon .ri-ayak { stroke: #2e1406; stroke-width: 2.2; stroke-linecap: round; }
+@keyframes ri-ibre2 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+@media (max-width: 430px) { .radyo-ikon { width: 2.95rem; } .radyo-ikon svg { width: 2.7rem; height: 1.95rem; } }
+@media (max-width: 370px) { .radyo-ikon { width: 2.55rem; } .radyo-ikon svg { width: 2.35rem; height: 1.7rem; } }
