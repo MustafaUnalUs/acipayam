@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "162"
+ASSET_V = "164"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -801,15 +801,6 @@ def build_home():
   </div>
 </div>
 
-<section class="blok radyo-ana" id="radyo-ana" aria-labelledby="radyo-ana-b">
-  <div class="ra-izgara"><div class="ra-sol">
-    <header class="blok-head"><p class="koy-k">2000’li yıllardan sesli hatıralar</p><h2 id="radyo-ana-b">Radyo ACIPAYAM.com</h2>
-      <p>Sitenin ilk yıllarındaki radyo yayınlarından {len(radyo["records"])} kayıt, toplam {radyo_sure(radyo)}: şiirler, türküler, Toprağın Sesi programı, Nuri Gökgöz, Muharrem Karaoğlan, Sabit Kızılhan, Mustafa Ünal, Hayri Dev, Aşık Ramazan Ünay, Ozan Nihat ve daha niceleri. Resme dokunun, radyo gibi dinleyin.</p></header>
-    {radyo_afis(radyo, gorsel=False)}
-    <p class="blok-links"><a class="btn btn-ghost" href="/radyo-arsivi/">{len(radyo["records"])} kaydın listesi</a></p>
-  </div><div class="ra-sag">{radyo_gorsel()}</div></div>
-</section>
-
 <section class="blok" id="kitaplar" aria-labelledby="kitaplar-b">
   <header class="blok-head"><h2 id="kitaplar-b">Kitaplarımız <small class="blok-alt-b">Acıpayam Kültür Yayınları</small></h2>
     <p>İnternette bölüm bölüm okunur, PDF olarak indirilir, kimi sesli dinlenir. US’lu Anlatılar altı kitaplık bir seridir.</p></header>
@@ -920,6 +911,15 @@ def build_home():
     <span class="kart-body"><span class="kart-k">1853–1928 · Kalıcı anma arşivi</span><b>Denizli Şehit Bilgi Kapısı</b>
       <span>Denizli'nin bütün ilçelerinden {mem['stat']} kayıt; {ACP_SEHIT}'i Acıpayam'dan. İsim, köy ya da savaşa göre aranabilir.</span></span>
   </a>
+</section>
+
+<section class="radyo-serit" id="radyo-ana" aria-label="Radyo ACIPAYAM.com">
+  <a class="rs-ana" href="/radyo-calar/" target="acipayam-radyo" data-radyo-popup>
+    <img src="/img/radyo/radyo-guvercin.webp?v=2" alt="" width="553" height="304" loading="lazy">
+    <span class="rs-y"><b>Radyo ACIPAYAM.com</b><span>{len(radyo["records"])} eski yayın kaydı · {radyo_sure(radyo)} · radyo gibi art arda çalar</span></span>
+    <span class="rs-d" aria-hidden="true">► Dinle</span>
+  </a>
+  <a class="rs-liste" href="/radyo-arsivi/">Kayıt listesi</a>
 </section>
 """
     write("/", layout("/", "ACIPAYAM.com — Memleket Kokusu", body, cls="page-home"))
