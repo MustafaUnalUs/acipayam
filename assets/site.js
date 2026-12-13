@@ -837,12 +837,16 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
   const kanal = new BroadcastChannel("acipayam-radyo");
   if (radyoSayfasi) {
     // radyo sayfasında: siteye dön düğmesi (radyo bu sekmede çalmaya devam eder)
+    // Bu sekme siteyle aynı adı taşıyorsa (radyo aynı sekmede açıldıysa) adını değiştir; yoksa bağlantı radyoyu kapatır.
+    try { if (window.name !== "acipayam-radyo") window.name = "acipayam-radyo"; } catch {}
     const don = document.getElementById("rp-don"); if (!don) return;
     don.addEventListener("click", (e) => {
-      e.preventDefault();
-      let adres = "/";
-      try { if (window.opener && !window.opener.closed) { adres = window.opener.location.href; window.opener.focus(); } } catch {}
-      setTimeout(() => { if (document.visibilityState === "visible") window.open(adres, "acipayam-site"); }, 350);
+      let acan = null;
+      try { if (window.opener && !window.opener.closed && window.opener.location.origin === location.origin) acan = window.opener; } catch {}
+      if (acan) { try { don.href = acan.location.href; } catch {} }
+      // Masaüstünde açan pencereyi öne getir; telefonda bağlantı kendi çalışır (sitenin sekmesine geçer ya da yeni sekme açar).
+      const dokunmatik = matchMedia("(pointer: coarse)").matches;
+      if (acan && !dokunmatik) { e.preventDefault(); acan.focus(); }
     });
     return;
   }
