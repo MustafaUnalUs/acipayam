@@ -878,7 +878,16 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
       let acan = null;
       try { if (window.opener && !window.opener.closed && window.opener.location.origin === location.origin) acan = window.opener; } catch {}
       // Masaüstünde radyo ayrı küçük pencerede: açan pencereyi öne getir. Telefonda site radyonun içinde açılır.
-      if (acan && !matchMedia("(pointer: coarse)").matches) { acan.focus(); return; }
+      if (!matchMedia("(pointer: coarse)").matches) {
+        // Masaüstü: sitenin açık penceresini adıyla bul ve öne getir (sayfası yenilenmez); yoksa yeni sekmede aç.
+        let w = null;
+        try { w = window.open("", "acipayam-site"); } catch {}
+        if (w) {
+          try { if (w.location.href === "about:blank") w.location.href = acan ? acan.location.href : "/"; } catch {}
+          w.focus(); return;
+        }
+        if (acan) { acan.focus(); return; }
+      }
       let adres = "/"; try { if (acan) adres = acan.location.pathname + acan.location.search + acan.location.hash; } catch {}
       siteyiGoster(adres);
     });
