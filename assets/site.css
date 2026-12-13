@@ -1697,3 +1697,12 @@ body.rp-sitede { overflow: hidden; }
 :root[data-theme="dark"] .afis-alt > p.payda::after { background: #9cc3e6; }
 :root[data-theme="dark"] .ba { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); }
 :root[data-theme="dark"] .ba:hover { background: rgba(156,195,230,.14); }
+/* Okumaya devam: açık temada okunur renkler */
+.signs-wrap .devam-ana { background: #ffffff; border-color: #c9d6e3 !important; }
+.signs-wrap .devam-ana b { color: #14243c !important; }
+.signs-wrap .devam-ana .devam-k { color: #2f6b4f !important; }
+.signs-wrap .devam-ana .devam-go { background: #1f3557 !important; color: #fff !important; }
+:root[data-theme="dark"] .signs-wrap .devam-ana { background: rgba(255,255,255,.06); border-color: rgba(156,195,230,.4) !important; }
+:root[data-theme="dark"] .signs-wrap .devam-ana b { color: #e8eef5 !important; }
+:root[data-theme="dark"] .signs-wrap .devam-ana .devam-k { color: #9cc3e6 !important; }
+:root[data-theme="dark"] .signs-wrap .devam-ana .devam-go { background: #9cc3e6 !important; color: #14243c !important; }
