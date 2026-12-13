@@ -1587,3 +1587,8 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 @keyframes ri-salla { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-9deg); } 76% { transform: rotate(8deg); } 84% { transform: rotate(-5deg); } 92% { transform: rotate(3deg); } }
 /* telefonda "hareketi azalt" açıksa bile simge hafifçe parlasın (yer değiştirmeden) */
 @media (prefers-reduced-motion: reduce) { .radyo-ikon { animation: ri-nabiz 2.2s ease-out infinite !important; } .radyo-ikon svg { animation: none !important; } }
+/* Radyo simgesi: yeşil */
+.radyo-ikon { background: #1fb85a; color: #fff; animation-name: ri-nabiz-y; }
+.radyo-ikon:hover, .radyo-ikon:focus-visible { background: #27cc67; }
+@keyframes ri-nabiz-y { 0% { box-shadow: 0 0 0 0 rgba(39,204,103,.85); } 70% { box-shadow: 0 0 0 11px rgba(39,204,103,0); } 100% { box-shadow: 0 0 0 0 rgba(39,204,103,0); } }
+@media (prefers-reduced-motion: reduce) { .radyo-ikon { animation: ri-nabiz-y 2.2s ease-out infinite !important; } }
