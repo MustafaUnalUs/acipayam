@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "168"
+ASSET_V = "170"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -780,19 +780,18 @@ def build_home():
         + story_new[cut:] + "</details>")
     hist = h["history"]
     body = f"""
-<section class="afis-ust">
-  <h1 class="sr-only">ACIPAYAM.com · Memleketimin Kokusu · 2004’ten beri</h1>
-  <div class="dunbugun" style="--kes:50%">
-    <img class="db-bugun" src="/img/acipayam-bugun-genis.webp" alt="Bugünkü Acıpayam: karlı çatılar, camiler ve ova" width="1600" height="800" fetchpriority="high">
-    <img class="db-dun" src="/img/acipayam-dun-genis.webp" alt="Eski Acıpayam: okul binası, çam ağacı, evler, ova ve karlı dağlar" width="1600" height="800" fetchpriority="high">
-    <span class="db-tutamak" aria-hidden="true"></span>
-    <input class="db-kay" type="range" min="0" max="100" value="50" aria-label="Dünkü ve bugünkü Acıpayam: sağa sola kaydırarak karşılaştırın">
+<section class="gece-giris" aria-labelledby="giris-b">
+  <svg class="gg-gok" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff"><circle cx="483" cy="42" r="0.8" opacity="0.8"/><circle cx="811" cy="65" r="0.8" opacity="0.35"/><circle cx="136" cy="6" r="1" opacity="0.8"/><circle cx="592" cy="11" r="0.8" opacity="0.8"/><circle cx="1099" cy="50" r="1" opacity="0.35"/><circle cx="217" cy="37" r="0.8" opacity="0.35"/><circle cx="533" cy="38" r="0.8" opacity="0.35"/><circle cx="634" cy="41" r="1.3" opacity="0.8"/><circle cx="762" cy="15" r="1.3" opacity="0.55"/><circle cx="794" cy="68" r="0.8" opacity="0.35"/><circle cx="506" cy="64" r="1" opacity="0.35"/><circle cx="1121" cy="42" r="0.8" opacity="0.55"/><circle cx="1172" cy="43" r="1.3" opacity="0.35"/><circle cx="847" cy="58" r="1.3" opacity="0.55"/><circle cx="882" cy="61" r="0.8" opacity="0.35"/><circle cx="624" cy="37" r="0.8" opacity="0.35"/><circle cx="94" cy="63" r="1.3" opacity="0.55"/><circle cx="1062" cy="72" r="1.3" opacity="0.55"/><circle cx="702" cy="22" r="1.3" opacity="0.35"/><circle cx="136" cy="56" r="0.8" opacity="0.8"/><circle cx="903" cy="39" r="0.8" opacity="0.55"/><circle cx="892" cy="45" r="1.3" opacity="0.8"/><circle cx="406" cy="45" r="0.8" opacity="0.35"/><circle cx="468" cy="39" r="1.3" opacity="0.8"/><circle cx="486" cy="19" r="1" opacity="0.35"/><circle cx="595" cy="62" r="0.8" opacity="0.35"/><circle cx="731" cy="14" r="1" opacity="0.8"/><circle cx="669" cy="6" r="1" opacity="0.55"/><circle cx="658" cy="23" r="1.3" opacity="0.55"/><circle cx="159" cy="41" r="1.3" opacity="0.35"/><circle cx="909" cy="41" r="0.8" opacity="0.55"/><circle cx="781" cy="24" r="1" opacity="0.8"/><circle cx="19" cy="50" r="0.8" opacity="0.55"/><circle cx="347" cy="50" r="1" opacity="0.55"/><circle cx="1170" cy="16" r="1" opacity="0.35"/><circle cx="868" cy="30" r="0.8" opacity="0.35"/><circle cx="127" cy="11" r="1.3" opacity="0.35"/><circle cx="306" cy="9" r="1.3" opacity="0.55"/><circle cx="1193" cy="35" r="1" opacity="0.35"/><circle cx="250" cy="71" r="1" opacity="0.55"/><circle cx="410" cy="65" r="0.8" opacity="0.35"/><circle cx="898" cy="56" r="1" opacity="0.35"/><circle cx="448" cy="57" r="1" opacity="0.35"/><circle cx="876" cy="31" r="1" opacity="0.35"/><circle cx="64" cy="8" r="1" opacity="0.55"/><circle cx="496" cy="71" r="0.8" opacity="0.35"/><circle cx="854" cy="37" r="0.8" opacity="0.55"/><circle cx="105" cy="44" r="1.3" opacity="0.35"/></g></svg>
+  <span class="gg-ay" aria-hidden="true"></span>
+  <div class="gg-ic">
+    <span class="gg-cicek">{MARK_LOGO}</span>
+    <h1 id="giris-b" class="gg-ad">ACIPAYAM<span>.com</span></h1>
+    <p class="gg-mk">Memleketimin Kokusu · 2004’ten beri</p>
+    <p class="gg-payda">Eskiyi Arşivliyoruz, <em>Yeniyi Eskitiyoruz.</em></p>
+    <div class="gg-paylas">{share_mini()}</div>
   </div>
-  <div class="afis-paylas">{share_mini()}</div>
+  <svg class="gg-dag" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 118 L60 108 L130 112 L210 92 L280 98 L350 74 L410 80 L470 52 L520 60 L560 38 L600 46 L640 30 L690 44 L740 40 L790 58 L850 54 L910 72 L980 68 L1050 88 L1120 84 L1200 100 L1200 160Z" fill="#1b2c42"/><path d="M520 60 L560 38 L600 46 L640 30 L690 44 L740 40 L760 47 L720 49 L690 52 L655 41 L630 46 L600 54 L570 47 L540 62Z" fill="rgba(232,238,245,.6)"/><path d="M0 160 L0 136 L140 124 L260 132 L380 116 L500 126 L620 112 L760 124 L880 110 L1010 126 L1120 118 L1200 128 L1200 160Z" fill="#14202e"/></svg>
 </section>
-<div class="afis-alt">
-  <p class="payda">Eskiyi Arşivliyoruz, <em>Yeniyi Eskitiyoruz.</em></p>
-</div>
 
 <div class="signs-wrap">
   <div class="signs-in">

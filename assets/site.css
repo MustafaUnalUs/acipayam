@@ -1834,3 +1834,30 @@ body.radyo-popup { display: flex; flex-direction: column; height: 100vh; height:
   .sign .sign-t, .signs-in .sign .sign-t { font-size: .85rem !important; line-height: 1.15; }
   .sign .sign-s, .sign .sign-arrow { display: none !important; }
 }
+
+/* ===== Ana sayfa girişi: Gece · yıldızlı gök, karlı Bozdağ ===== */
+.gece-giris { position: relative; overflow: hidden; text-align: center; padding: 2.4rem var(--gutter) 4.6rem; background: linear-gradient(180deg, #070d16 0%, #0f1b2b 70%, #14202e 100%); color: #fff; }
+.gg-gok { position: absolute; left: 0; top: 0; width: 100%; height: 70%; }
+.gg-dag { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
+.gg-ic { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; }
+.gg-cicek svg { display: block; width: 3rem; height: 3rem; margin: 0 auto .55rem; }
+.gg-ad { margin: 0; font: 800 clamp(1.9rem, 5vw, 3.2rem)/1 var(--sans); color: #fff; letter-spacing: .01em; }
+.gg-ad span { color: #9cc3e6; }
+.gg-mk { margin: .5rem 0 .9rem; font: italic 400 clamp(1.05rem, 2.4vw, 1.45rem) var(--serif); color: #c9d6e3; }
+.gg-payda { margin: 0; font: 700 clamp(1rem, 2vw, 1.2rem) var(--sans); color: #e8eef5; }
+.gg-payda em { font-style: normal; color: #9cc3e6; }
+.gg-paylas { display: flex; justify-content: center; margin-top: .9rem; }
+.gg-paylas .share-mini { margin: 0; padding: .3rem .5rem .3rem .8rem; border-radius: 999px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.gg-paylas .share-mini > span { color: #c9d6e3; }
+:root[data-theme="light"] .gece-giris + .signs-wrap, .gece-giris + .signs-wrap { padding-top: 1.2rem; }
+@media (max-width: 640px) {
+  .gece-giris { padding: 1.8rem var(--gutter) 3.4rem; }
+  .gg-dag { height: 30%; }
+  .gg-paylas .share-mini > span { display: none; }
+}
+
+.gg-ay { position: absolute; top: 1.6rem; right: max(1.5rem, calc((100% - var(--wide)) / 2 + 2rem)); width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: inset -.42rem .3rem 0 0 #e8eef5; opacity: .9; transform: rotate(-15deg); }
+.gece-giris { padding-bottom: 6.2rem; }
+.gg-dag { height: 40%; }
+@media (max-width: 640px) { .gece-giris { padding-bottom: 4.4rem; } .gg-dag { height: 26%; } .gg-ay { top: 1rem; width: 1.2rem; height: 1.2rem; box-shadow: inset -.32rem .22rem 0 0 #e8eef5; } }
+@media (min-width: 641px) { .gg-dag { height: 30%; } .gece-giris { padding-bottom: 5.4rem; } }
