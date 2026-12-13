@@ -23,8 +23,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scroll-behavior: smooth; }
-body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 400 1.15rem/1.65 var(--serif); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 400 1.15rem/1.65 var(--serif); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-color: var(--bugday); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { color: var(--tabela); }
@@ -1744,3 +1744,7 @@ html.rp-sitede body { position: fixed; inset: 0; width: 100%; }
 .rp-site { width: 1px; min-width: 100%; max-width: 100%; }
 html.cerceve-ici, html.cerceve-ici body { overflow-x: hidden !important; max-width: 100%; overscroll-behavior: none; }
 html.cerceve-ici body { position: relative; }
+
+/* Sayfa hiçbir zaman yana kaymasın: harita etiketleri gibi taşan öğeler kırpılır (eski Safari için yedek) */
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+#koyler, .mh-harita, .koy-harita { overflow-x: clip; }
