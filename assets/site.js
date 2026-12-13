@@ -392,7 +392,7 @@ document.querySelectorAll(".zm").forEach((zm) => {
     let saved = null;
     try { saved = localStorage.getItem("tema"); } catch { /* yok say */ }
   });
-  if (meta) meta.content = "#6b4a3a";
+  if (meta) meta.content = "#1f3557";
 })();
 
 /* bölümler arası kolay geçiş: klavye okları, telefonda kaydırma, alttaki küçük çubuk */

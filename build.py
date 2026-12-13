@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "153"
+ASSET_V = "154"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -228,7 +228,7 @@ def layout(path, title, body, desc="", cls="", style=""):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#6b4a3a">
+<meta name="theme-color" content="#1f3557">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}})()</script>
 <link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
@@ -1265,7 +1265,7 @@ def build_kunye():
   <h2>Kullanım</h2>
   <p>Metinlerden ve fotoğraflardan kısa alıntılar, kaynak olarak ACIPAYAM.com ve yazar adı belirtilerek paylaşılabilir. Kitapların tamamının çoğaltılması ve ticari kullanımı için izin alınız.</p>
 </div>"""
-    write("/kunye/", layout("/kunye/", "Künye ve kaynaklar · ACIPAYAM.com", body, desc="ACIPAYAM.com’u kim, neden ve hangi kaynaklarla hazırlıyor.", style="--book:#6b4a3a"))
+    write("/kunye/", layout("/kunye/", "Künye ve kaynaklar · ACIPAYAM.com", body, desc="ACIPAYAM.com’u kim, neden ve hangi kaynaklarla hazırlıyor.", style="--book:#1f3557"))
 
 
 def okurlardan(slug):
@@ -1293,7 +1293,7 @@ def build_dunu():
     note = f'<p class="note-box">{E(d["editor_note"])}</p>' if d["editor_note"] else ""
     body = page_hero(f"Video söyleşi · {len(d['episodes'])} bölüm", d["title"], d["intro"][0] if d["intro"] else "", d["image"]) + \
         f'<div class="page-body narrow">{note}{eps}</div>'
-    write("/acipayam-dunu-bugunu/", layout("/acipayam-dunu-bugunu/", d["title"], body, style="--book:#6b4a3a"))
+    write("/acipayam-dunu-bugunu/", layout("/acipayam-dunu-bugunu/", d["title"], body, style="--book:#1f3557"))
 
 
 def radyo_calar(r, pencere=False, otomatik=False):
@@ -1417,7 +1417,7 @@ def build_radyo():
   <ol class="records" id="kayitlar">{items}</ol>
   {plak}
   {reklam}</div>"""
-    write("/radyo-arsivi/", layout("/radyo-arsivi/", r["title"], body, desc=f"Radyo ACIPAYAM.com: 2000’li yıllardan {len(r['records'])} eski radyo kaydı. Şiirler, türküler, Toprağın Sesi. Radyo gibi art arda dinleyin.", style="--book:#4e3427"))
+    write("/radyo-arsivi/", layout("/radyo-arsivi/", r["title"], body, desc=f"Radyo ACIPAYAM.com: 2000’li yıllardan {len(r['records'])} eski radyo kaydı. Şiirler, türküler, Toprağın Sesi. Radyo gibi art arda dinleyin.", style="--book:#172a45"))
 
 
 def build_foto():
@@ -1462,7 +1462,7 @@ def build_foto():
     <p>Elinizde Acıpayam’a dair eski ya da yeni bir fotoğraf varsa gönderin. Nerede, hangi yıl ve kimin çektiğini de yazarsanız altına ekleriz.</p>
     <p class="actions">{wa_btn("WhatsApp’tan gönderin", "Fotoğraf albümü")}</p></div>
 </div>"""
-    write("/fotograflar/", layout("/fotograflar/", f["title"], body, desc=f["lead"], style="--book:#6b4a3a"))
+    write("/fotograflar/", layout("/fotograflar/", f["title"], body, desc=f["lead"], style="--book:#1f3557"))
 
 
 def build_sehit():
@@ -1484,7 +1484,7 @@ def build_sehit():
   <p class="muted">Kaynak: <a href="{m['source']['href']}" rel="noopener">{E(m['source']['label'])}</a>. Tarihî kayıtlar özgün yazımıyla korunmuştur.</p>
 </div>"""
     write("/sehit-bilgi-kapisi/", layout("/sehit-bilgi-kapisi/", "Denizli Şehit Bilgi Kapısı", body,
-                                         desc=m["lead"], cls="page-martyrs", style="--book:#3b2a20"))
+                                         desc=m["lead"], cls="page-martyrs", style="--book:#14243c"))
 
 
 def build_soon():
