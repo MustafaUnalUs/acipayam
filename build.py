@@ -1320,7 +1320,7 @@ def radyo_sure(r):
 def radyo_gorsel():
     """Radyo görseli: tıklayınca eski sitedeki gibi ayrı küçük pencerede (popup) radyo açılır."""
     return (f'<a class="radyo-afis" href="/radyo-calar/" target="acipayam-radyo" data-radyo-popup>'
-            f'<img src="/img/radyo/radyo-guvercin.webp" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304" loading="lazy">'
+            f'<img src="/img/radyo/radyo-guvercin.webp?v=2" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304" loading="lazy">'
             f'<span class="ra-dugme">► Radyoyu dinle</span></a>')
 
 
@@ -1340,8 +1340,8 @@ def build_radyo_calar():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}"></head>
 <body class="radyo-popup"><a class="rp-don" id="rp-don" href="/" target="acipayam-site"><span aria-hidden="true">‹</span> Siteye dön <small>Radyo çalmaya devam eder</small></a><main class="rp-govde">
-<div class="rp-sahne"><img src="/img/radyo/radyo-guvercin.webp" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304">
-<img class="rp-hareket" src="/img/radyo/radyo-guvercin.gif" alt="" width="553" height="304"></div>
+<div class="rp-sahne"><img src="/img/radyo/radyo-guvercin.webp?v=2" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304">
+<img class="rp-hareket" src="/img/radyo/radyo-guvercin.gif?v=2" alt="" width="553" height="304"></div>
 {radyo_calar(r, pencere=True, otomatik=True)}
 <section class="rp-sohbet ms" aria-labelledby="rps-b">
 <div class="ms-ust"><h2 id="rps-b">Mini Sohbet <small id="ms-sayi">Dinleyenlerden selamlar</small></h2>
