@@ -31,7 +31,15 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      # GitHub Pages ~640 MB'lık (ses dosyaları) yüklemede zaman zaman "Deployment failed, try again later" veriyor.
+      # İlk deneme başarısız olursa 90 sn bekleyip bir kez daha dener.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 90
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
