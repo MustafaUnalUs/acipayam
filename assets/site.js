@@ -811,7 +811,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
       else if (m.tur === "sor") bildir();
     };
     // Telefonun kilit ekranında ve bildirim alanında radyo kontrolleri
-    const medya = (t, p) => { try { if ("mediaSession" in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: t, artist: p || "Radyo ACIPAYAM.com", album: "Radyo ACIPAYAM.com · Memleket Kokusu", artwork: [{ src: "/img/radyo/radyo-guvercin.webp", sizes: "553x304", type: "image/webp" }] }); } } catch {} };
+    const medya = (t, p) => { try { if ("mediaSession" in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: t, artist: p || "Radyo ACIPAYAM.com", album: "Radyo ACIPAYAM.com · Memleket Kokusu", artwork: [{ src: "/img/uygulama3-512.png", sizes: "512x512", type: "image/png" }] }); } } catch {} };
     ses.addEventListener("play", () => medya($(".rc-t", kutu).textContent, $(".rc-p", kutu).textContent));
     try { if ("mediaSession" in navigator) {
       navigator.mediaSession.setActionHandler("play", () => ac.click());
