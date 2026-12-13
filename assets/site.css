@@ -1441,11 +1441,12 @@ button.edk-arka { margin-top: 1rem; padding: .35rem .9rem; border: 1px solid rgb
 .radyo-ana .rc-paylas span { color: #d8cbe6; }
 body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 100vh; }
 .rp-govde { max-width: 600px; margin: 0 auto; }
-.rp-sahne { position: relative; background: #efe6d2; }
+.rp-sahne { position: relative; background: #efe6d2; max-width: 340px; margin: 1rem auto .2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
 .rp-sahne img { display: block; width: 100%; height: auto; }
 .rp-sahne .rp-hareket { position: absolute; inset: 0; opacity: 0; transition: opacity .2s; }
 .caliyor .rp-sahne .rp-hareket, body.caliyor .rp-hareket { opacity: 1; }
-.radyo-popup .radyo-canli { margin: 0; border-radius: 0; background: #3d1760; border-top: 2px solid #e7c46e; }
+.radyo-popup .radyo-canli { margin: .8rem 0 0; border-radius: 0; background: #3d1760; border-top: 2px solid #e7c46e; text-align: center; }
+.radyo-popup .radyo-canli p { text-align: center; }
 .rp-alt { margin: 0; padding: .8rem 1.3rem 1.2rem; font: 700 .9rem var(--sans); }
 .rp-alt a { color: #e7c46e; }
 
