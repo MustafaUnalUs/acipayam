@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "165"
+ASSET_V = "166"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -1305,7 +1305,7 @@ def radyo_calar(r, pencere=False, otomatik=False):
     """Radyo gibi dinleme: önce cıngıl, sonra kayıtlar karışık sırayla art arda."""
     liste = [{"t": x["title"], "p": x["person"], "f": x["file"]} for x in r["records"]]
     cin = r.get("jingle", {}).get("file", "")
-    dugme = ('<p class="rc-dugme"><button type="button" class="btn rc-yuv" data-rc="dur" aria-label="Durdur" title="Durdur">❚❚</button><button type="button" class="btn btn-line rc-yuv" data-rc="sonraki" aria-label="Sonraki kayıt" title="Sonraki kayıt">►►</button></p></div>' if pencere else
+    dugme = ('<p class="rc-dugme"><button type="button" class="btn rc-yuv" data-rc="dur" aria-label="Durdur" title="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="btn btn-line rc-yuv" data-rc="sonraki" aria-label="Sonraki kayıt" title="Sonraki kayıt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></svg></button></p></div>' if pencere else
              '<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ►►</button></p></div>')
     return (f'<div class="radyo-canli"{" data-otomatik" if otomatik else ""} data-cingil="{E(cin)}" data-liste="{E(json.dumps(liste, ensure_ascii=False))}">'
             f'<button type="button" class="btn rc-ac" data-rc="ac">► Radyoyu aç</button>'
@@ -1358,7 +1358,7 @@ def build_radyo_calar():
   <div class="ms-kim" id="ms-kim" hidden><span id="ms-kim-ad"></span><button type="button" id="ms-degis">Değiştir</button></div>
   <div class="ms-kimlik" id="ms-kimlik">
     <input name="name" maxlength="32" required autocomplete="nickname" placeholder="Adınız veya rumuz" aria-label="Adınız veya rumuz">
-    <input name="hometown" maxlength="40" placeholder="Köy / memleket (isteğe bağlı)" aria-label="Köy veya memleket">
+    <input name="hometown" maxlength="40" placeholder="Köy / memleket" aria-label="Köy veya memleket">
   </div>
   <div class="ms-satir">
     <textarea name="message" maxlength="250" required rows="1" placeholder="Bir selam yazın…" aria-label="Mesajınız"></textarea>
@@ -1367,7 +1367,6 @@ def build_radyo_calar():
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="ms-alt"><span id="chat-status" role="status"></span><span class="ms-not">Herkese açık görünür; telefon ve kişisel bilgi yazmayın.</span></p>
 </form></section>
-<p class="rp-alt"><a href="/radyo-arsivi/" target="_blank">Bütün kayıtların listesi</a></p>
 </main><script src="/assets/site.js?v={ASSET_V}" defer></script></body></html>"""
     write("/radyo-calar/", html)
 
