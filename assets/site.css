@@ -1592,3 +1592,37 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 .radyo-ikon:hover, .radyo-ikon:focus-visible { background: #27cc67; }
 @keyframes ri-nabiz-y { 0% { box-shadow: 0 0 0 0 rgba(39,204,103,.85); } 70% { box-shadow: 0 0 0 11px rgba(39,204,103,0); } 100% { box-shadow: 0 0 0 0 rgba(39,204,103,0); } }
 @media (prefers-reduced-motion: reduce) { .radyo-ikon { animation: ri-nabiz-y 2.2s ease-out infinite !important; } }
+
+/* Radyo penceresi: siteye dönüş çubuğu */
+.rp-don { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem; background: #1fb85a; color: #fff; font: 800 1rem var(--sans); text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.rp-don span { font-size: 1.6rem; line-height: .8; }
+.rp-don small { margin-left: auto; font-weight: 600; font-size: .78rem; opacity: .9; }
+/* Site sayfalarında: radyo çalıyor çubuğu */
+.rc-bar { position: fixed; left: .75rem; bottom: .75rem; z-index: 60; max-width: calc(100% - 6.5rem); display: flex; align-items: center; gap: .5rem; padding: .45rem .5rem .45rem .8rem; border-radius: 999px; background: #2a1240; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.35); border: 1.5px solid #1fb85a; font: 600 .85rem var(--sans); }
+.rc-bar[hidden] { display: none; }
+.rc-bar-nok { flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #27cc67; animation: ri-isik 1.4s ease-in-out infinite; }
+.rc-bar-dur .rc-bar-nok { background: #a996bf; animation: none; }
+.rc-bar-y { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-bar-t { color: #cdbfe0; font-weight: 500; }
+.rc-bar-b { flex: none; border: 0; border-radius: 999px; padding: .35rem .7rem; background: rgba(255,255,255,.14); color: #fff; font: 700 .8rem var(--sans); cursor: pointer; }
+.rc-bar-git { background: #1fb85a; }
+
+/* Radyo simgesi: klasik ahşap lambalı radyo, yeşil kadran ışığı */
+.radyo-ikon { background: transparent !important; color: inherit; width: 3rem; height: 2.7rem; border-radius: 12px; animation: ri-nabiz-y 2.4s ease-out infinite; }
+.radyo-ikon:hover, .radyo-ikon:focus-visible { background: rgba(255,255,255,.1) !important; }
+.radyo-ikon svg { width: 2.55rem; height: 2.35rem; overflow: visible; stroke-width: 1.3; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.radyo-ikon .ri-kasa { fill: #9a5524; stroke: #4a230c; }
+.radyo-ikon .ri-izgara { fill: #f0dcae; stroke: #4a230c; }
+.radyo-ikon .ri-cubuk { stroke: #9a5524; stroke-width: 1.6; }
+.radyo-ikon .ri-kadran { fill: #2bd46a; stroke: #4a230c; animation: ri-kadran 1.8s ease-in-out infinite; }
+.radyo-ikon .ri-ibre { stroke: #0f3d1f; stroke-width: 1.4; animation: ri-ibre 6s ease-in-out infinite; }
+.radyo-ikon .ri-dugme { fill: #f0dcae; stroke: #4a230c; }
+.radyo-ikon .ri-isik { fill: #3cff86; stroke: none; animation: ri-isik 1.2s ease-in-out infinite; }
+.radyo-ikon .ri-ayak { stroke: #4a230c; stroke-width: 1.8; }
+.radyo-ikon .ri-dalga { stroke: #3cff86; stroke-width: 2.2; fill: none; }
+@keyframes ri-kadran { 0%, 100% { fill: #22b85a; } 50% { fill: #5dff9a; } }
+@keyframes ri-ibre { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) { .radyo-ikon .ri-kadran { animation: ri-kadran 1.8s ease-in-out infinite !important; } }
+@media (max-width: 430px) { .radyo-ikon { width: 2.6rem; } .radyo-ikon svg { width: 2.3rem; height: 2.1rem; } }
+@media (max-width: 370px) { .radyo-ikon { width: 2.3rem; } .radyo-ikon svg { width: 2.05rem; height: 1.9rem; } }
+@media (max-width: 480px) { .rc-bar { max-width: calc(100% - 5.4rem); gap: .35rem; padding-left: .65rem; font-size: .8rem; } .rc-bar-t { display: none; } .rc-bar-b { padding: .32rem .55rem; font-size: .76rem; } }

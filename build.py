@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "144"
+ASSET_V = "146"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -244,7 +244,7 @@ def layout(path, title, body, desc="", cls="", style=""):
 <header class="bar">
   <div class="bar-in">
     <a class="mark" href="/">{MARK_LOGO}<span>ACIPAYAM<em>.com</em></span></a>
-    <a class="radyo-ikon" href="/radyo-calar/" target="acipayam-radyo" data-radyo-popup aria-label="Radyo ACIPAYAM.com ve Mini Sohbet (ayrı pencerede açılır)" title="Radyo ve Mini Sohbet"><svg viewBox="0 0 40 32" aria-hidden="true"><path class="ri-anten" d="M9 9 L22 2"/><circle class="ri-uc" cx="22" cy="2" r="1.6"/><rect x="3" y="9" width="34" height="21" rx="4"/><circle cx="13" cy="19.5" r="6"/><circle class="ri-nokta" cx="11" cy="17.5" r=".9"/><circle class="ri-nokta" cx="15" cy="17.5" r=".9"/><circle class="ri-nokta" cx="11" cy="21.5" r=".9"/><circle class="ri-nokta" cx="15" cy="21.5" r=".9"/><circle class="ri-nokta" cx="13" cy="19.5" r=".9"/><rect x="23" y="13" width="10" height="4" rx="1"/><circle cx="25.5" cy="23.5" r="2"/><circle cx="31" cy="23.5" r="2"/><path class="ri-dalga ri-d1" d="M27 4.5a4 4 0 0 1 4 0"/><path class="ri-dalga ri-d2" d="M25.5 1.5a7 7 0 0 1 7 0"/></svg></a>
+    <a class="radyo-ikon" href="/radyo-calar/" target="acipayam-radyo" data-radyo-popup aria-label="Radyo ACIPAYAM.com ve Mini Sohbet (ayrı pencerede açılır)" title="Radyoyu aç"><svg viewBox="0 0 48 44" aria-hidden="true"><path class="ri-dalga ri-d1" d="M37 7a6 6 0 0 1 4 4"/><path class="ri-dalga ri-d2" d="M38 2a11 11 0 0 1 7.5 8"/><path class="ri-kasa" d="M4 40V19Q4 6 24 6Q44 6 44 19V40Z"/><path class="ri-izgara" d="M9 26V19.5Q9 11 24 11Q39 11 39 19.5V26Z"/><path class="ri-cubuk" d="M14 25V15.5M19 25V12.6M24 25V12M29 25V12.6M34 25V15.5"/><rect class="ri-kadran" x="9" y="28.5" width="30" height="5.5" rx="2"/><path class="ri-ibre" d="M21 29.3V33.2"/><circle class="ri-dugme" cx="12" cy="37.5" r="1.9"/><circle class="ri-dugme" cx="36" cy="37.5" r="1.9"/><circle class="ri-isik" cx="24" cy="37.6" r="1.5"/><path class="ri-ayak" d="M8 40v2.5M40 40v2.5"/></svg></a>
     <a class="tema ara-btn" href="/ara/" aria-label="Sitede ara" title="Sitede ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
     <button type="button" class="tema" id="tema" aria-label="Koyu ya da açık görünüme geç" title="Koyu / açık görünüm">
       <svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -1339,7 +1339,7 @@ def build_radyo_calar():
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}"></head>
-<body class="radyo-popup"><main class="rp-govde">
+<body class="radyo-popup"><a class="rp-don" id="rp-don" href="/" target="acipayam-site"><span aria-hidden="true">‹</span> Siteye dön <small>Radyo çalmaya devam eder</small></a><main class="rp-govde">
 <div class="rp-sahne"><img src="/img/radyo/radyo-guvercin.webp" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304">
 <img class="rp-hareket" src="/img/radyo/radyo-guvercin.gif" alt="" width="553" height="304"></div>
 {radyo_calar(r, pencere=True, otomatik=True)}

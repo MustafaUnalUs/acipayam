@@ -795,6 +795,25 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
     const sahne = kutu.closest(".rp-govde") || kutu;
     ses.addEventListener("play", () => { $$("audio").forEach((a) => a.pause()); sahne.classList.add("caliyor"); });
     ses.addEventListener("pause", () => sahne.classList.remove("caliyor"));
+    // Diğer sekmelere (sitenin sayfalarına) durum bildir; oradan durdur/devam komutu al.
+    const kanal = "BroadcastChannel" in window ? new BroadcastChannel("acipayam-radyo") : null;
+    const bildir = () => kanal && kanal.postMessage({ tur: "durum", caliyor: !ses.paused && !!ses.src, t: $(".rc-t", kutu).textContent, p: $(".rc-p", kutu).textContent, an: Date.now() });
+    ["play", "pause", "ended"].forEach((ev) => ses.addEventListener(ev, bildir));
+    setInterval(bildir, 4000);
+    if (kanal) kanal.onmessage = (e) => {
+      const m = e.data || {};
+      if (m.tur === "dur") $("[data-rc=dur]", kutu)?.click();
+      else if (m.tur === "devam") ac.click();
+      else if (m.tur === "sor") bildir();
+    };
+    // Telefonun kilit ekranında ve bildirim alanında radyo kontrolleri
+    const medya = (t, p) => { try { if ("mediaSession" in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: t, artist: p || "Radyo ACIPAYAM.com", album: "Radyo ACIPAYAM.com · Memleket Kokusu", artwork: [{ src: "/img/radyo/radyo-guvercin.webp", sizes: "553x304", type: "image/webp" }] }); } } catch {} };
+    ses.addEventListener("play", () => medya($(".rc-t", kutu).textContent, $(".rc-p", kutu).textContent));
+    try { if ("mediaSession" in navigator) {
+      navigator.mediaSession.setActionHandler("play", () => ac.click());
+      navigator.mediaSession.setActionHandler("pause", () => $("[data-rc=dur]", kutu)?.click());
+      navigator.mediaSession.setActionHandler("nexttrack", () => sonraki());
+    } } catch {}
     const geri = () => { panel.hidden = true; ac.hidden = false; ac.textContent = "► Dinlemeye başla"; };
     document.addEventListener("play", (e) => { if (e.target !== ses && e.target.tagName === "AUDIO") ses.pause(); }, true);
     kutu.addEventListener("click", (e) => {
@@ -807,6 +826,47 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
       } else if (b.dataset.rc === "dur") { ses.pause(); panel.hidden = true; ac.hidden = false; ac.textContent = "► Kaldığı yerden devam et"; }
       else if (b.dataset.rc === "sonraki") sonraki();
     });
+  });
+})();
+
+/* radyo ayrı sekmede/pencerede çalarken sitede gezinme: sekme adı, "Radyo çalıyor" çubuğu, siteye dönüş */
+(() => {
+  const radyoSayfasi = document.body.classList.contains("radyo-popup");
+  if (!radyoSayfasi) { try { if (!window.name || window.name === "acipayam-radyo") window.name = "acipayam-site"; } catch {} }
+  if (!("BroadcastChannel" in window)) return;
+  const kanal = new BroadcastChannel("acipayam-radyo");
+  if (radyoSayfasi) {
+    // radyo sayfasında: siteye dön düğmesi (radyo bu sekmede çalmaya devam eder)
+    const don = document.getElementById("rp-don"); if (!don) return;
+    don.addEventListener("click", (e) => {
+      e.preventDefault();
+      let adres = "/";
+      try { if (window.opener && !window.opener.closed) { adres = window.opener.location.href; window.opener.focus(); } } catch {}
+      setTimeout(() => { if (document.visibilityState === "visible") window.open(adres, "acipayam-site"); }, 350);
+    });
+    return;
+  }
+  // site sayfalarında: radyo çalıyorsa altta küçük çubuk
+  const bar = document.createElement("div");
+  bar.className = "rc-bar"; bar.hidden = true; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Radyo");
+  bar.innerHTML = '<span class="rc-bar-nok" aria-hidden="true"></span><span class="rc-bar-y"><b>Radyo çalıyor</b><span class="rc-bar-t"></span></span><button type="button" class="rc-bar-b" data-k="dur">Durdur</button><button type="button" class="rc-bar-b rc-bar-git" data-k="git">Radyoya git</button>';
+  document.body.append(bar);
+  let son = 0, caliyor = false;
+  kanal.onmessage = (e) => {
+    const m = e.data || {}; if (m.tur !== "durum") return;
+    son = Date.now(); caliyor = m.caliyor;
+    bar.querySelector(".rc-bar-t").textContent = m.t ? " · " + m.t : "";
+    bar.querySelector("b").textContent = m.caliyor ? "Radyo çalıyor" : "Radyo durdu";
+    bar.querySelector('[data-k="dur"]').textContent = m.caliyor ? "Durdur" : "Devam";
+    bar.classList.toggle("rc-bar-dur", !m.caliyor);
+    bar.hidden = false;
+  };
+  setInterval(() => { if (Date.now() - son > 12000) bar.hidden = true; }, 3000);
+  kanal.postMessage({ tur: "sor" });
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    if (b.dataset.k === "dur") kanal.postMessage({ tur: caliyor ? "dur" : "devam" });
+    else { const w = window.open("", "acipayam-radyo"); try { if (!w || w.location.href === "about:blank") { if (w) w.location.href = "/radyo-calar/"; } } catch {} if (w) w.focus(); }
   });
 })();
 
