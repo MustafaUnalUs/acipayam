@@ -1723,3 +1723,14 @@ body.rp-sitede { overflow: hidden; }
 :root[data-theme="dark"] .afis-alt > p.payda em, :root[data-theme="dark"] .hikaye-yeni em { color: #9cc3e6; }
 /* radyo: siteye dön şeridi */
 .rp-don, .rp-don small, :root[data-theme="dark"] .rp-don, :root[data-theme="dark"] .rp-don small { color: #fff !important; }
+
+/* ===== Dün ve Bugün kaydırıcısı (ana sayfa) ===== */
+.dunbugun { position: relative; max-width: 1600px; margin: 0 auto; overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.dunbugun img { display: block; width: 100%; height: auto; margin: 0; pointer-events: none; -webkit-user-drag: none; }
+.dunbugun .db-dun { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--kes)) 0 0); }
+.db-tutamak { position: absolute; top: 0; bottom: 0; left: var(--kes); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,.45); pointer-events: none; }
+.db-tutamak::after { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: #1f3557; font: 800 1.25rem/2.55rem var(--sans); text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.db-kay { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.db-kay:focus-visible + * , .dunbugun:focus-within .db-tutamak::after { outline: 3px solid #9cc3e6; outline-offset: 2px; }
+.afis-paylas { z-index: 2; }
+@media (max-width: 640px) { .db-tutamak::after { width: 2.2rem; height: 2.2rem; line-height: 2.15rem; font-size: 1.05rem; } }

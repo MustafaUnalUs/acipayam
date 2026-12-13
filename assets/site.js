@@ -934,3 +934,22 @@ document.addEventListener("click", (e) => {
   const p = window.open(a.href, "acipayam-radyo", `width=${w},height=${h},left=${Math.max(0, screen.availWidth - w - 40)},top=60,resizable=yes,scrollbars=yes`);
   if (p) p.focus(); else location.href = a.href;
 });
+
+/* Dün ve Bugün kaydırıcısı: sürükle, dokun veya ok tuşlarıyla */
+(() => {
+  const k = document.querySelector(".dunbugun"); if (!k) return;
+  const r = k.querySelector(".db-kay");
+  const koy = (y) => { y = Math.max(0, Math.min(100, y)); k.style.setProperty("--kes", y + "%"); r.value = Math.round(y); };
+  const yer = (e) => { const b = k.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; };
+  let suruk = false, x0 = 0, y0 = 0, karar = null;
+  k.addEventListener("pointerdown", (e) => { suruk = true; karar = e.pointerType === "mouse" ? "yatay" : null; x0 = e.clientX; y0 = e.clientY; if (karar) { koy(yer(e)); k.setPointerCapture(e.pointerId); } });
+  k.addEventListener("pointermove", (e) => {
+    if (!suruk) return;
+    if (!karar) { const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0); if (dx < 6 && dy < 6) return; karar = dx > dy ? "yatay" : "dikey"; if (karar === "yatay") k.setPointerCapture(e.pointerId); }
+    if (karar === "yatay") koy(yer(e));
+  });
+  const bit = (e) => { if (suruk && !karar && e.type === "pointerup") koy(yer(e)); suruk = false; karar = null; };
+  k.addEventListener("pointerup", bit); k.addEventListener("pointercancel", bit);
+  r.addEventListener("input", () => koy(+r.value));
+  k.tabIndex = -1;
+})();
