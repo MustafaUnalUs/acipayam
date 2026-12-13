@@ -1489,3 +1489,23 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 .mini-sohbet .chat { max-height: 520px; overflow-y: auto; padding-right: .3rem; }
 .chat-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (min-width: 640px) { .chat-row { grid-template-columns: 1fr 1fr; } }
+
+/* Radyo penceresi: Mini Sohbet, yukarı kayan mesajlar */
+.rp-sohbet { padding: 1rem 1.3rem .4rem; border-top: 1px solid rgba(231,196,110,.35); }
+.rp-sohbet h2 { margin: 0 0 .6rem; font: 800 1.1rem var(--sans); color: #e7c46e; }
+.rp-sohbet h2 small { font-weight: 500; color: #cdbfe0; font-size: .85rem; margin-left: .3rem; }
+.rp-sohbet .kayan { height: 230px; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.rp-sohbet .chat { margin: 0; }
+.rp-sohbet .chat li { background: rgba(255,255,255,.07); color: #f3ecf8; }
+.rp-sohbet .chat p { color: #cdbfe0; }
+.rp-sohbet .chat b { color: #e7c46e; }
+.rp-sohbet .chat.akiyor { animation: rp-kay var(--kayma-sure, 40s) linear infinite; }
+.rp-sohbet .kayan:hover .chat.akiyor, .rp-sohbet .kayan:focus-within .chat.akiyor { animation-play-state: paused; }
+@keyframes rp-kay { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .rp-sohbet .kayan { overflow-y: auto; } }
+.rp-yaz { margin: .8rem 0 .4rem; }
+.rp-yaz summary { cursor: pointer; font: 700 .95rem var(--sans); color: #e7c46e; }
+.rp-sohbet .chat-form label { color: #cdbfe0; }
+.rp-sohbet .chat-form input, .rp-sohbet .chat-form textarea { background: #1f0d30; color: #f3ecf8; border-color: #5a3a7a; }
+.rp-sohbet .muted { color: #a996bf; font-size: .85rem; }
+.rp-sohbet #chat-status { margin-left: .6rem; color: #e7c46e; font: 600 .9rem var(--sans); }

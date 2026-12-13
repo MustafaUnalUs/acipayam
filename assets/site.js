@@ -251,6 +251,17 @@
       p.append(b, document.createTextNode([m.hometown, fmt(m.created_at)].filter(Boolean).map((x) => " · " + x).join("")));
       li.append(q, p); list.append(li);
     });
+    kaydir();
+  };
+  // Radyo penceresinde mesajlar yukarı doğru yavaşça kayar (üzerine gelince durur).
+  const kaydir = () => {
+    const kutu = list.closest(".kayan"); if (!kutu) return;
+    list.classList.remove("akiyor"); list.querySelectorAll("[data-kopya-satir]").forEach((x) => x.remove());
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const yuk = list.scrollHeight; if (yuk <= kutu.clientHeight) return;
+    [...list.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.dataset.kopyaSatir = "1"; list.append(c); });
+    list.style.setProperty("--kayma-sure", Math.max(20, Math.round(yuk / 16)) + "s");
+    list.classList.add("akiyor");
   };
   const load = async () => {
     try {
@@ -738,7 +749,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
 document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-radyo-popup]"); if (!a) return;
   e.preventDefault();
-  const w = Math.min(600, screen.availWidth), h = Math.min(600, screen.availHeight);
+  const w = Math.min(600, screen.availWidth), h = Math.min(900, screen.availHeight - 40);
   const p = window.open(a.href, "acipayam-radyo", `width=${w},height=${h},left=${Math.max(0, screen.availWidth - w - 40)},top=60,resizable=yes,scrollbars=yes`);
   if (p) p.focus(); else location.href = a.href;
 });
