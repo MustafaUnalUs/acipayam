@@ -1861,3 +1861,5 @@ body.radyo-popup { display: flex; flex-direction: column; height: 100vh; height:
 .gg-dag { height: 40%; }
 @media (max-width: 640px) { .gece-giris { padding-bottom: 4.4rem; } .gg-dag { height: 26%; } .gg-ay { top: 1rem; width: 1.2rem; height: 1.2rem; box-shadow: inset -.32rem .22rem 0 0 #e8eef5; } }
 @media (min-width: 641px) { .gg-dag { height: 30%; } .gece-giris { padding-bottom: 5.4rem; } }
+/* geniş radyo penceresinde görsel kırpılmasın: tamamı ortada */
+@media (min-width: 481px) { .rp-oynat .rp-sahne { background: #111c2b; } .rp-oynat .rp-sahne img { object-fit: contain; object-position: 50% 50%; } }
