@@ -1737,3 +1737,10 @@ body.rp-sitede { overflow: hidden; }
 
 .dunbugun { aspect-ratio: 2 / 1; max-height: 74vh; width: 100%; }
 .dunbugun img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+/* Telefonda radyo içinde site: dış sayfa kıpırdamasın, iç sayfa yana kaymasın */
+html.rp-sitede, html.rp-sitede body { overflow: hidden !important; height: 100%; overscroll-behavior: none; }
+html.rp-sitede body { position: fixed; inset: 0; width: 100%; }
+.rp-site { width: 1px; min-width: 100%; max-width: 100%; }
+html.cerceve-ici, html.cerceve-ici body { overflow-x: hidden !important; max-width: 100%; overscroll-behavior: none; }
+html.cerceve-ici body { position: relative; }

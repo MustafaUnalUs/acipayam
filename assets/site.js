@@ -842,7 +842,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
     const don = document.getElementById("rp-don"); if (!don) return;
     // Siteye dön: site radyonun içinde açılır (çerçeve); ses bu sayfada kaldığı için radyo kesilmeden çalar.
     let cerceve = null, cubuk = null;
-    const radyoyuGoster = () => { if (cerceve) cerceve.hidden = true; document.body.classList.remove("rp-sitede"); if (cubuk) cubuk.hidden = true; window.scrollTo(0, 0); };
+    const radyoyuGoster = () => { if (cerceve) cerceve.hidden = true; document.body.classList.remove("rp-sitede"); document.documentElement.classList.remove("rp-sitede"); if (cubuk) cubuk.hidden = true; window.scrollTo(0, 0); };
     const siteyiGoster = (adres) => {
       if (!cerceve) {
         cerceve = document.createElement("iframe");
@@ -870,7 +870,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
         // çerçevedeki sayfanın başlığını pencere başlığına yansıt
         cerceve.addEventListener("load", () => { try { document.title = cerceve.contentDocument.title + " · Radyo çalıyor"; } catch {} });
       }
-      cerceve.hidden = false; cubuk.hidden = false; document.body.classList.add("rp-sitede");
+      cerceve.hidden = false; cubuk.hidden = false; document.body.classList.add("rp-sitede"); document.documentElement.classList.add("rp-sitede");
     };
     window.radyoGoster = radyoyuGoster;
     don.addEventListener("click", (e) => {
@@ -897,6 +897,7 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
   let ustRadyo = null;
   try { if (window.top !== window && window.top.document.body.classList.contains("radyo-popup")) ustRadyo = window.top; } catch {}
   if (ustRadyo) {
+    document.documentElement.classList.add("cerceve-ici");
     document.addEventListener("click", (e) => { const a = e.target.closest("[data-radyo-popup]"); if (!a) return; e.preventDefault(); e.stopImmediatePropagation(); ustRadyo.radyoGoster && ustRadyo.radyoGoster(); }, true);
     // dış bağlantılar çerçevede değil yeni sekmede açılsın
     document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a && a.host && a.host !== location.host && !a.target) a.target = "_blank"; }, true);
