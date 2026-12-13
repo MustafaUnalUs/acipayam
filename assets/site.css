@@ -1761,3 +1761,35 @@ html.cerceve-ici body { position: relative; }
 :root[data-theme="dark"] .devam-hap svg { fill: #9cc3e6; }
 :root[data-theme="dark"] .devam-hap .dh-o { color: #9cc3e6; }
 @media (max-width: 520px) { .devam-hap .dh-k { display: none; } }
+
+/* ===== Radyo penceresi: üst kısım en aza, Mini Sohbet ekranın geri kalanı ===== */
+body.radyo-popup { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.radyo-popup .rp-don { flex: none; padding: .5rem .9rem; font-size: .95rem; }
+.radyo-popup .rp-don small { margin-left: auto; font: 500 .75rem var(--sans); opacity: .85; }
+.radyo-popup .rp-govde { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.rp-oynat { flex: none; display: flex; align-items: center; gap: .75rem; padding: .6rem .9rem; background: #1b2a3b; border-bottom: 1px solid rgba(156,195,230,.2); }
+.rp-oynat .rp-sahne { flex: none; width: 88px; max-width: none; margin: 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.radyo-popup .rp-oynat .radyo-canli { flex: 1; min-width: 0; margin: 0; padding: 0; background: none; border: 0; text-align: left; }
+.radyo-popup .rp-oynat .radyo-canli p { text-align: left; }
+.rp-oynat .rc-not { display: none; }
+.rp-oynat .rc-panel:not([hidden]) { display: flex; align-items: center; gap: .5rem; }
+.rp-oynat .rc-durum { flex: 1; min-width: 0; margin: 0 !important; gap: 0 !important; }
+.rp-oynat .rc-k { font-size: .62rem !important; letter-spacing: .12em; }
+.rp-oynat .rc-t { font-size: .98rem !important; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-oynat .rc-p { display: block; font: 500 .75rem var(--sans); color: #a9b8c9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-oynat .rc-dugme { flex: none; display: flex; gap: .35rem; margin: 0; }
+.rp-oynat .rc-dugme .btn { padding: .5rem .7rem; font-size: .82rem; border-radius: 999px; box-shadow: none; }
+.rp-oynat .rc-ac { padding: .6rem 1rem !important; font-size: .95rem !important; }
+.radyo-popup .rp-sohbet { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: .6rem .9rem .3rem; border-top: 0; }
+.radyo-popup .rp-sohbet .ms-ust { flex: none; margin-bottom: .4rem; }
+.radyo-popup .rp-sohbet h2 { font-size: 1rem; margin: 0; }
+.radyo-popup .ms-akis { flex: 1; min-height: 140px; height: auto !important; }
+.radyo-popup .ms-yaz { flex: none; }
+.radyo-popup .ms-dur { padding: .3rem .55rem; font-size: .78rem; }
+.radyo-popup .ms-alt { margin: .3rem 0 0; font-size: .72rem; }
+.radyo-popup .rp-alt { flex: none; margin: 0; padding: .25rem .9rem .5rem; font-size: .78rem; text-align: center; }
+@media (max-width: 380px) { .rp-oynat .rp-sahne { width: 64px; } .rp-oynat .rc-dugme .btn { padding: .45rem .55rem; } }
+
+.rp-oynat .rc-dugme .rc-yuv { width: 2.6rem; height: 2.6rem; padding: 0 !important; display: grid; place-items: center; font-size: .85rem !important; letter-spacing: -.1em; }
+.rp-oynat .rc-dugme .rc-yuv[data-rc="dur"] { background: #1fb85a; border-color: #1fb85a; color: #fff; }
+.rp-oynat .rp-sahne { width: 72px; }

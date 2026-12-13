@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "161"
+ASSET_V = "162"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -1305,10 +1305,12 @@ def radyo_calar(r, pencere=False, otomatik=False):
     """Radyo gibi dinleme: önce cıngıl, sonra kayıtlar karışık sırayla art arda."""
     liste = [{"t": x["title"], "p": x["person"], "f": x["file"]} for x in r["records"]]
     cin = r.get("jingle", {}).get("file", "")
+    dugme = ('<p class="rc-dugme"><button type="button" class="btn rc-yuv" data-rc="dur" aria-label="Durdur" title="Durdur">❚❚</button><button type="button" class="btn btn-line rc-yuv" data-rc="sonraki" aria-label="Sonraki kayıt" title="Sonraki kayıt">►►</button></p></div>' if pencere else
+             '<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ►►</button></p></div>')
     return (f'<div class="radyo-canli"{" data-otomatik" if otomatik else ""} data-cingil="{E(cin)}" data-liste="{E(json.dumps(liste, ensure_ascii=False))}">'
             f'<button type="button" class="btn rc-ac" data-rc="ac">► Radyoyu aç</button>'
             f'<div class="rc-panel" hidden><p class="rc-durum"><span class="rc-k">Şimdi çalıyor</span><b class="rc-t"></b><span class="rc-p"></span></p>'
-            f'<p class="rc-dugme"><button type="button" class="btn" data-rc="dur">❚❚ Durdur</button><button type="button" class="btn btn-line" data-rc="sonraki">Sonraki ►►</button></p></div>'
+            f'{dugme}'
             f'<p class="rc-not">{len(liste)} kayıt, toplam {radyo_sure(r)}; karışık sırayla, art arda çalar.</p>{"" if pencere else radyo_paylas(len(liste))}</div>')
 
 
@@ -1344,10 +1346,10 @@ def build_radyo_calar():
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}"></head>
-<body class="radyo-popup"><a class="rp-don" id="rp-don" href="/" target="acipayam-site"><span aria-hidden="true">‹</span> Siteye dön <small>Radyo çalmaya devam eder</small></a><main class="rp-govde">
-<div class="rp-sahne"><img src="/img/radyo/radyo-guvercin.webp?v=2" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304">
+<body class="radyo-popup"><a class="rp-don" id="rp-don" href="/" target="acipayam-site"><span aria-hidden="true">‹</span> Siteye dön <small>radyo çalmaya devam eder</small></a><main class="rp-govde">
+<div class="rp-oynat"><div class="rp-sahne"><img src="/img/radyo/radyo-guvercin.webp?v=2" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304">
 <img class="rp-hareket" src="/img/radyo/radyo-guvercin.gif?v=2" alt="" width="553" height="304"></div>
-{radyo_calar(r, pencere=True, otomatik=True)}
+{radyo_calar(r, pencere=True, otomatik=True)}</div>
 <section class="rp-sohbet ms" aria-labelledby="rps-b">
 <div class="ms-ust"><h2 id="rps-b">Mini Sohbet <small id="ms-sayi">Dinleyenlerden selamlar</small></h2>
 <button type="button" class="ms-dur" id="ms-dur" aria-pressed="false" title="Kaymayı durdur / başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dur" d="M8 5v14M16 5v14"/><path class="i-oy" d="M8 5l11 7-11 7z"/></svg><span>Durdur</span></button></div>
