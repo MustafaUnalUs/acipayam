@@ -1510,3 +1510,29 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 .rp-sohbet .chat-form input, .rp-sohbet .chat-form textarea { background: #1f0d30; color: #f3ecf8; border-color: #5a3a7a; }
 .rp-sohbet .muted { color: #a996bf; font-size: .85rem; }
 .rp-sohbet #chat-status { margin-left: .6rem; color: #e7c46e; font: 600 .9rem var(--sans); }
+
+/* Üst çubuk: klasik radyo simgesi (radyo + Mini Sohbet penceresini açar) */
+.radyo-ikon { flex: none; display: grid; place-items: center; width: 2.8rem; height: 2.6rem; margin-left: auto; margin-right: -.2rem; border-radius: 10px; color: #e7c46e; }
+.radyo-ikon:hover, .radyo-ikon:focus-visible { background: rgba(255,255,255,.12); }
+.radyo-ikon svg { width: 2.1rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.radyo-ikon .ri-nokta, .radyo-ikon .ri-uc { fill: currentColor; stroke: none; }
+.radyo-ikon .ri-dalga { stroke-width: 1.6; opacity: 0; animation: ri-yay 1.8s ease-in-out infinite; }
+.radyo-ikon .ri-d2 { animation-delay: .45s; }
+.radyo-ikon .ri-uc { animation: ri-isik 1.8s ease-in-out infinite; }
+@keyframes ri-yay { 0%, 100% { opacity: 0; } 35%, 60% { opacity: 1; } }
+@keyframes ri-isik { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .radyo-ikon .ri-dalga { animation: none; opacity: .8; } .radyo-ikon .ri-uc { animation: none; } }
+@media (min-width: 980px) { .bar-in .radyo-ikon { order: 2; } }
+@media (max-width: 420px) { .radyo-ikon { width: 2.4rem; margin-left: auto; } .radyo-ikon svg { width: 1.9rem; } }
+@media (max-width: 430px) {
+  .bar-in { gap: .3rem; }
+  .radyo-ikon { width: 2.1rem; margin-right: 0; }
+  .radyo-ikon svg { width: 1.75rem; height: 1.45rem; }
+  .bar .tema { width: 2.25rem; height: 2.25rem; }
+  .mark { font-size: 1.05rem; gap: .35rem; }
+  .menu summary { padding: .4rem .6rem; }
+}
+
+@media (max-width: 400px) { .bar-in { padding-left: .75rem; padding-right: .75rem; } .mark { font-size: 1rem; } .mark svg { width: 1.6rem; height: 1.6rem; } }
+@media (max-width: 370px) { .bar-in { gap: .2rem; padding-left: .6rem; padding-right: .6rem; } .radyo-ikon { width: 1.95rem; } .bar .tema { width: 2.1rem; height: 2.1rem; } .menu summary { padding: .38rem .5rem; } }
+@media (max-width: 335px) { .mark em { display: none; } }
