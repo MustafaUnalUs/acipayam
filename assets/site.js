@@ -760,12 +760,16 @@ document.querySelectorAll(".mh-bul").forEach((f) => {
   } catch (e) { return; }
   if (!son) return;
   const kitap = son.k || (document.querySelector(`a[href="${son.base}"] .book-title`) || {}).textContent || "";
+  // küçük hatırlatıcı: Kitaplarımız başlığının altında
+  const hedef = document.querySelector("#kitaplar .blok-head");
   const a = document.createElement("a");
-  a.className = "devam devam-ana";
+  a.className = "devam-hap";
   a.href = son.u + "#devam";
-  a.innerHTML = `<span class="devam-k">Okumaya devam edin${son.f ? " · %" + Math.max(1, Math.round(son.f * 100)) : ""}</span><b></b><span class="devam-go">Devam et <span aria-hidden="true">→</span></span>`;
-  a.querySelector("b").textContent = (kitap ? kitap.trim() + " · " : "") + (son.n ? son.n + ". " : "") + (son.t || "");
-  yer.appendChild(a);
+  const yuzde = son.f ? " · %" + Math.max(1, Math.round(son.f * 100)) : "";
+  a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="dh-k">Kaldığınız yer</span><b></b><span class="dh-o" aria-hidden="true">→</span>`;
+  a.querySelector("b").textContent = (kitap ? kitap.trim() : "") + yuzde + (son.n ? " · " + son.n + ". bölüm" : "");
+  a.title = (son.t || "") + " — okumaya devam edin";
+  if (hedef) hedef.appendChild(a); else yer.appendChild(a);
 
 })();
 

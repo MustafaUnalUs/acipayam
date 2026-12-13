@@ -1748,3 +1748,16 @@ html.cerceve-ici body { position: relative; }
 /* Sayfa hiçbir zaman yana kaymasın: harita etiketleri gibi taşan öğeler kırpılır (eski Safari için yedek) */
 @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
 #koyler, .mh-harita, .koy-harita { overflow-x: clip; }
+
+/* Okumaya devam: Kitaplarımız başlığı altında küçük hatırlatıcı */
+.devam-hap { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; margin-top: .9rem; padding: .45rem .9rem .45rem .7rem; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--cizgi); color: var(--murekkep); font: 600 .9rem/1.2 var(--sans); text-decoration: none; }
+.devam-hap svg { flex: none; width: 1rem; height: 1rem; fill: var(--vurgu); }
+.devam-hap .dh-k { flex: none; color: var(--soluk); font-weight: 500; }
+.devam-hap b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.devam-hap .dh-o { flex: none; color: var(--vurgu); font-weight: 800; transition: transform .15s; }
+.devam-hap:hover { box-shadow: inset 0 0 0 1.5px var(--vurgu); }
+.devam-hap:hover .dh-o { transform: translateX(3px); }
+:root[data-theme="dark"] .devam-hap { background: rgba(255,255,255,.06); }
+:root[data-theme="dark"] .devam-hap svg { fill: #9cc3e6; }
+:root[data-theme="dark"] .devam-hap .dh-o { color: #9cc3e6; }
+@media (max-width: 520px) { .devam-hap .dh-k { display: none; } }
