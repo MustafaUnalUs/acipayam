@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "157"
+ASSET_V = "158"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -783,8 +783,8 @@ def build_home():
 <section class="afis-ust">
   <h1 class="sr-only">ACIPAYAM.com · Memleketimin Kokusu · 2004’ten beri</h1>
   <div class="dunbugun" style="--kes:50%">
-    <img class="db-bugun" src="/img/acipayam-bugun-panorama.webp" alt="Bugünkü Acıpayam: karlı çatılar, camiler ve ova" width="1504" height="419" fetchpriority="high">
-    <img class="db-dun" src="{h['banner']}" alt="Eski Acıpayam: okul binası, çınar ağacı ve evlerle ovanın siyah beyaz panoraması" width="1504" height="419" fetchpriority="high">
+    <img class="db-bugun" src="/img/acipayam-bugun-genis.webp" alt="Bugünkü Acıpayam: karlı çatılar, camiler ve ova" width="1600" height="800" fetchpriority="high">
+    <img class="db-dun" src="/img/acipayam-dun-genis.webp" alt="Eski Acıpayam: okul binası, çam ağacı, evler, ova ve karlı dağlar" width="1600" height="800" fetchpriority="high">
     <span class="db-tutamak" aria-hidden="true"></span>
     <input class="db-kay" type="range" min="0" max="100" value="50" aria-label="Dünkü ve bugünkü Acıpayam: sağa sola kaydırarak karşılaştırın">
   </div>
