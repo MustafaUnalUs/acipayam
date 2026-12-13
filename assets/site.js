@@ -234,56 +234,121 @@
   }
 })();
 
-// Canlı Mini Sohbet (acipayam.com/api/mini-sohbet, eski Worker)
+// Canlı Mini Sohbet: Messenger gibi; en yeni mesaj en altta, liste sürekli yukarı kayar.
 (() => {
   const list = document.getElementById("chat-list");
   const form = document.getElementById("chat-form");
   if (!list || !form) return;
+  const akis = document.getElementById("ms-akis") || list.parentElement;
   const status = document.getElementById("chat-status");
-  const fmt = (v) => { try { return new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric" }).format(new Date(v)); } catch { return ""; } };
-  const render = (msgs) => {
+  const durBtn = document.getElementById("ms-dur");
+  const kimlik = document.getElementById("ms-kimlik"), kim = document.getElementById("ms-kim"), kimAd = document.getElementById("ms-kim-ad");
+  const ta = form.querySelector("textarea");
+  const bellek = { al(k) { try { return localStorage.getItem(k); } catch { return null; } }, koy(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  let benim = new Set(JSON.parse(bellek.al("ms-benim") || "[]"));
+  let son = [], durdu = bellek.al("ms-durdu") === "1", elle = false, bekle = 0;
+
+  // kim yazıyor: bir kez sorulur, hatırlanır
+  const kimiGoster = () => {
+    const ad = bellek.al("ms-ad"), yer = bellek.al("ms-yer") || "";
+    if (ad && kim) {
+      form.elements.name.value = ad; form.elements.hometown.value = yer;
+      kimAd.textContent = ad + (yer ? " · " + yer : ""); kim.hidden = false; kimlik.hidden = true;
+    } else if (kim) { kim.hidden = true; kimlik.hidden = false; }
+  };
+  document.getElementById("ms-degis")?.addEventListener("click", () => { kim.hidden = true; kimlik.hidden = false; form.elements.name.focus(); });
+  kimiGoster();
+
+  const zaman = (v) => {
+    const d = new Date(String(v).includes("T") ? v : String(v).replace(" ", "T") + "Z");
+    if (isNaN(d)) return "";
+    const fark = (Date.now() - d) / 6e4;
+    if (fark < 1) return "az önce";
+    if (fark < 60) return Math.round(fark) + " dk önce";
+    if (fark < 1440 && new Date().getDate() === d.getDate()) return "bugün " + d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+  };
+  const balon = (m, yeni) => {
+    const li = document.createElement("li");
+    li.className = "ms-m" + (benim.has(String(m.id)) ? " ms-ben" : "") + (yeni ? " ms-yeni" : "");
+    li.dataset.id = m.id;
+    const kim = document.createElement("span"); kim.className = "ms-ad"; kim.textContent = m.name + (m.hometown ? " · " + m.hometown : "");
+    const q = document.createElement("p"); q.textContent = m.message;
+    const t = document.createElement("time"); t.textContent = zaman(m.created_at);
+    li.append(kim, q, t); return li;
+  };
+  const ciz = (msgs, yeniIdler = new Set()) => {
+    const sira = [...msgs].sort((a, b) => a.id - b.id);   // eski üstte, yeni altta
     list.replaceChildren();
-    if (!msgs.length) { const li = document.createElement("li"); li.textContent = "İlk selamı siz bırakın."; list.append(li); return; }
-    msgs.forEach((m) => {
-      const li = document.createElement("li");
-      const q = document.createElement("blockquote"); q.textContent = m.message;
-      const p = document.createElement("p"); const b = document.createElement("b"); b.textContent = m.name;
-      p.append(b, document.createTextNode([m.hometown, fmt(m.created_at)].filter(Boolean).map((x) => " · " + x).join("")));
-      li.append(q, p); list.append(li);
-    });
-    kaydir();
+    if (!sira.length) { const li = document.createElement("li"); li.className = "ms-bilgi"; li.textContent = "İlk selamı siz bırakın."; list.append(li); return; }
+    sira.forEach((m) => list.append(balon(m, yeniIdler.has(m.id))));
+    const sayi = document.getElementById("ms-sayi"); if (sayi) sayi.textContent = sira.length + " mesaj";
   };
-  // Radyo penceresinde mesajlar yukarı doğru yavaşça kayar (üzerine gelince durur).
-  const kaydir = () => {
-    const kutu = list.closest(".kayan"); if (!kutu) return;
-    list.classList.remove("akiyor"); list.querySelectorAll("[data-kopya-satir]").forEach((x) => x.remove());
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const yuk = list.scrollHeight; if (yuk <= kutu.clientHeight) return;
-    [...list.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.dataset.kopyaSatir = "1"; list.append(c); });
-    list.style.setProperty("--kayma-sure", Math.max(20, Math.round(yuk / 16)) + "s");
-    list.classList.add("akiyor");
+  const enAlta = () => { akis.scrollTop = akis.scrollHeight; };
+
+  // sürekli yukarı kayma (en alttaki en yeni mesaja doğru), sonra baştan
+  let onceki = 0, birikim = 0;
+  const hiz = 22; // piksel/saniye
+  const adim = (t) => {
+    const dt = onceki ? Math.min(0.1, (t - onceki) / 1000) : 0; onceki = t;
+    const max = akis.scrollHeight - akis.clientHeight;
+    if (!durdu && !elle && Date.now() > bekle && max > 4 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      birikim += hiz * dt;
+      if (birikim >= 1) { akis.scrollTop += Math.floor(birikim); birikim -= Math.floor(birikim); }
+      if (akis.scrollTop >= max - 1) {           // sona geldi: en yeniyi biraz göster, sonra başa dön
+        bekle = Date.now() + 3500;
+        setTimeout(() => { if (!durdu && !elle) { akis.classList.add("ms-gecis"); setTimeout(() => { akis.scrollTop = 0; akis.classList.remove("ms-gecis"); }, 350); } }, 3500);
+      }
+    }
+    requestAnimationFrame(adim);
   };
-  const load = async () => {
+  requestAnimationFrame(adim);
+  // kullanıcı elle kaydırırsa ya da üzerine gelirse kısa süre durur
+  const elleDur = () => { elle = true; clearTimeout(elleDur.t); elleDur.t = setTimeout(() => { elle = false; }, 6000); };
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) => akis.addEventListener(e, elleDur, { passive: true }));
+  akis.addEventListener("mouseenter", () => { elle = true; });
+  akis.addEventListener("mouseleave", () => { elle = false; });
+  const durGoster = () => { if (!durBtn) return; durBtn.setAttribute("aria-pressed", durdu); durBtn.querySelector("span").textContent = durdu ? "Kaydır" : "Durdur"; };
+  durBtn?.addEventListener("click", () => { durdu = !durdu; bellek.koy("ms-durdu", durdu ? "1" : "0"); durGoster(); });
+  durGoster();
+
+  const load = async (ilk) => {
     try {
       const r = await fetch("/api/mini-sohbet", { cache: "no-store" });
       if (!r.ok) throw new Error();
-      render(((await r.json()).messages) || []);
-    } catch { list.innerHTML = "<li><p>Mini Sohbet şu an yüklenemedi. Biraz sonra yeniden deneyin.</p></li>"; }
+      const msgs = ((await r.json()).messages) || [];
+      const eski = new Set(son.map((m) => m.id));
+      const yeniler = ilk ? new Set() : new Set(msgs.filter((m) => !eski.has(m.id)).map((m) => m.id));
+      if (ilk || yeniler.size || msgs.length !== son.length) {
+        const konum = akis.scrollTop; son = msgs; ciz(msgs, yeniler);
+        if (yeniler.size) { enAlta(); bekle = Date.now() + 5000; } else if (ilk) { akis.scrollTop = 0; bekle = Date.now() + 2500; } else akis.scrollTop = konum;
+      }
+    } catch { if (ilk) list.innerHTML = '<li class="ms-bilgi">Mini Sohbet şu an yüklenemedi. Biraz sonra yeniden deneyin.</li>'; }
   };
+
+  // yazma kutusu: kendiliğinden büyür; Enter gönderir, Shift+Enter alt satır
+  const boyla = () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 110) + "px"; };
+  ta.addEventListener("input", boyla);
+  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const btn = form.querySelector("button"); btn.disabled = true; status.textContent = "Gönderiliyor…";
+    if (!form.elements.name.value.trim()) { kim.hidden = true; kimlik.hidden = false; form.elements.name.focus(); status.textContent = "Önce adınızı yazın."; return; }
+    const btn = form.querySelector(".ms-gonder") || form.querySelector("button[type=submit]"); btn.disabled = true; status.textContent = "Gönderiliyor…";
     try {
       const r = await fetch("/api/mini-sohbet", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(form))) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "Mesaj gönderilemedi.");
-      form.reset(); status.textContent = "Selamınız eklendi."; await load();
+      bellek.koy("ms-ad", form.elements.name.value.trim()); bellek.koy("ms-yer", form.elements.hometown.value.trim());
+      if (d.message?.id) { benim.add(String(d.message.id)); bellek.koy("ms-benim", JSON.stringify([...benim].slice(-50))); }
+      form.elements.message.value = ""; boyla(); status.textContent = ""; kimiGoster();
+      await load(false); enAlta(); bekle = Date.now() + 5000;
     } catch (err) { status.textContent = err.message || "Mesaj gönderilemedi; yeniden deneyin."; }
-    finally { btn.disabled = false; }
+    finally { btn.disabled = false; ta.focus(); }
   });
-  load();
-  setInterval(load, 60000);
+  load(true);
+  setInterval(() => load(false), 20000);
 })();
 
 /* paylaş: bulunduğu adresi kullan */

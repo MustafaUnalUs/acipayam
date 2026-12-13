@@ -1536,3 +1536,54 @@ body.radyo-popup { margin: 0; background: #2a1240; color: #f3ecf8; min-height: 1
 @media (max-width: 400px) { .bar-in { padding-left: .75rem; padding-right: .75rem; } .mark { font-size: 1rem; } .mark svg { width: 1.6rem; height: 1.6rem; } }
 @media (max-width: 370px) { .bar-in { gap: .2rem; padding-left: .6rem; padding-right: .6rem; } .radyo-ikon { width: 1.95rem; } .bar .tema { width: 2.1rem; height: 2.1rem; } .menu summary { padding: .38rem .5rem; } }
 @media (max-width: 335px) { .mark em { display: none; } }
+
+/* Mini Sohbet: Messenger düzeni (radyo penceresi) */
+.ms { padding: .9rem 1rem .6rem; }
+.ms-ust { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .5rem; }
+.ms-ust h2 { margin: 0; }
+.ms-dur { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; border-radius: 999px; border: 1px solid rgba(231,196,110,.55); background: transparent; color: #e7c46e; font: 700 .82rem var(--sans); cursor: pointer; }
+.ms-dur svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ms-dur .i-oy { display: none; fill: currentColor; stroke: none; }
+.ms-dur[aria-pressed="true"] .i-dur { display: none; }
+.ms-dur[aria-pressed="true"] .i-oy { display: inline; }
+.ms-akis { scroll-behavior: auto; height: 300px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #5a3a7a transparent; padding: .6rem .3rem; border-radius: 14px; background: rgba(0,0,0,.18); -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 100%); mask-image: linear-gradient(transparent, #000 7%, #000 100%); transition: opacity .35s; }
+.ms-akis.ms-gecis { opacity: 0; }
+.ms-akis:focus-visible { outline: 2px solid #e7c46e; }
+.ms-liste { height: auto !important; max-height: none !important; overflow: visible !important; list-style: none; margin: 0; padding: 0 .3rem; display: flex; flex-direction: column; gap: .55rem; }
+.ms-m { flex-shrink: 0; max-width: 82%; align-self: flex-start; padding: .5rem .8rem .4rem; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,.09); color: #f3ecf8; }
+.ms-m p { margin: .1rem 0 .15rem; font: 1rem/1.4 "Newsreader", Georgia, serif; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ms-ad { display: block; font: 700 .78rem var(--sans); color: #e7c46e; }
+.ms-m time { display: block; text-align: right; font: 500 .7rem var(--sans); color: #b9a6cf; }
+.ms-ben { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #e7c46e; color: #2a1240; }
+.ms-ben .ms-ad { color: #6b3d0f; }
+.ms-ben time { color: #6b4f2a; }
+.ms-yeni { animation: ms-gel .6s ease-out; box-shadow: 0 0 0 2px rgba(231,196,110,.7); }
+@keyframes ms-gel { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ms-bilgi { align-self: center; color: #cdbfe0; font: 600 .9rem var(--sans); padding: 1rem; }
+.ms-yaz { margin-top: .6rem; display: grid; gap: .45rem; }
+.ms-kimlik { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.ms-kimlik[hidden], .ms-kim[hidden] { display: none; }
+.ms-yaz input, .ms-yaz textarea { font: inherit; font-size: 1rem; padding: .6rem .85rem; border: 1.5px solid #5a3a7a; border-radius: 999px; background: #1f0d30; color: #f3ecf8; min-width: 0; }
+.ms-yaz input:focus, .ms-yaz textarea:focus { outline: none; border-color: #e7c46e; }
+.ms-kim { display: flex; align-items: center; gap: .5rem; font: 600 .85rem var(--sans); color: #cdbfe0; }
+.ms-kim span::before { content: "Yazan: "; color: #a996bf; font-weight: 500; }
+.ms-kim button { background: none; border: 0; padding: 0; color: #e7c46e; font: 700 .82rem var(--sans); text-decoration: underline; cursor: pointer; }
+.ms-satir { display: flex; align-items: flex-end; gap: .45rem; }
+.ms-satir textarea { flex: 1; resize: none; border-radius: 20px; line-height: 1.35; max-height: 110px; }
+.ms-gonder { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: #e7c46e; color: #2a1240; display: grid; place-items: center; cursor: pointer; }
+.ms-gonder:disabled { opacity: .5; }
+.ms-gonder svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.ms-alt { margin: 0; display: flex; flex-wrap: wrap; gap: .2rem .6rem; font: 500 .78rem var(--sans); color: #a996bf; }
+.ms-alt #chat-status { color: #e7c46e; font-weight: 700; margin: 0; }
+.ms .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 420px) { .ms-kimlik { grid-template-columns: 1fr; } .ms-m { max-width: 90%; } }
+
+/* Radyo simgesi: daha belirgin (altın düğme, nabız halkası, hafif sallanma) */
+.radyo-ikon { position: relative; background: #e7c46e; color: #2a1240; border-radius: 12px; box-shadow: 0 0 0 0 rgba(231,196,110,.75); animation: ri-nabiz 2.2s ease-out infinite; }
+.radyo-ikon:hover, .radyo-ikon:focus-visible { background: #f2d68a; }
+.radyo-ikon svg { stroke-width: 2.2; animation: ri-salla 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.radyo-ikon .ri-dalga { stroke-width: 2; }
+@keyframes ri-nabiz { 0% { box-shadow: 0 0 0 0 rgba(231,196,110,.8); } 70% { box-shadow: 0 0 0 10px rgba(231,196,110,0); } 100% { box-shadow: 0 0 0 0 rgba(231,196,110,0); } }
+@keyframes ri-salla { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-9deg); } 76% { transform: rotate(8deg); } 84% { transform: rotate(-5deg); } 92% { transform: rotate(3deg); } }
+/* telefonda "hareketi azalt" açıksa bile simge hafifçe parlasın (yer değiştirmeden) */
+@media (prefers-reduced-motion: reduce) { .radyo-ikon { animation: ri-nabiz 2.2s ease-out infinite !important; } .radyo-ikon svg { animation: none !important; } }

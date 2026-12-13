@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "141"
+ASSET_V = "143"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -1343,17 +1343,23 @@ def build_radyo_calar():
 <div class="rp-sahne"><img src="/img/radyo/radyo-guvercin.webp" alt="Radyo ACIPAYAM.com · Memleket Kokusu, 2004’ten beri · Nostalji arşivi" width="553" height="304">
 <img class="rp-hareket" src="/img/radyo/radyo-guvercin.gif" alt="" width="553" height="304"></div>
 {radyo_calar(r, pencere=True, otomatik=True)}
-<section class="rp-sohbet" aria-labelledby="rps-b"><h2 id="rps-b">Mini Sohbet <small>Dinleyenlerden selamlar</small></h2>
-<div class="kayan"><ul class="chat" id="chat-list" aria-live="off"><li><p>Mesajlar getiriliyor…</p></li></ul></div>
-<details class="rp-yaz"><summary>Siz de selam yazın</summary>
-<form class="chat-form" id="chat-form" autocomplete="off">
-  <div class="chat-row"><label>Ad veya rumuz<input name="name" maxlength="32" required autocomplete="nickname"></label>
-  <label>Memleket / köy<input name="hometown" maxlength="40"></label></div>
-  <label>Mesajınız<textarea name="message" maxlength="250" required rows="2" placeholder="Selamınızı yazın"></textarea></label>
-  <label class="hp" aria-hidden="true">Web sitesi<input name="website" tabindex="-1" autocomplete="off"></label>
-  <p class="chat-foot"><button class="btn btn-gold" type="submit">Selamı gönder</button><span id="chat-status" role="status"></span></p>
-  <p class="muted">Mesajlar herkese açık görünür. Telefon numarası ve kişisel bilgi paylaşmayın.</p>
-</form></details></section>
+<section class="rp-sohbet ms" aria-labelledby="rps-b">
+<div class="ms-ust"><h2 id="rps-b">Mini Sohbet <small id="ms-sayi">Dinleyenlerden selamlar</small></h2>
+<button type="button" class="ms-dur" id="ms-dur" aria-pressed="false" title="Kaymayı durdur / başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dur" d="M8 5v14M16 5v14"/><path class="i-oy" d="M8 5l11 7-11 7z"/></svg><span>Durdur</span></button></div>
+<div class="ms-akis" id="ms-akis" tabindex="0" aria-label="Mesajlar"><ul class="ms-liste" id="chat-list" aria-live="polite"><li class="ms-bilgi">Mesajlar getiriliyor…</li></ul></div>
+<form class="ms-yaz" id="chat-form" autocomplete="off">
+  <div class="ms-kim" id="ms-kim" hidden><span id="ms-kim-ad"></span><button type="button" id="ms-degis">Değiştir</button></div>
+  <div class="ms-kimlik" id="ms-kimlik">
+    <input name="name" maxlength="32" required autocomplete="nickname" placeholder="Adınız veya rumuz" aria-label="Adınız veya rumuz">
+    <input name="hometown" maxlength="40" placeholder="Köy / memleket (isteğe bağlı)" aria-label="Köy veya memleket">
+  </div>
+  <div class="ms-satir">
+    <textarea name="message" maxlength="250" required rows="1" placeholder="Bir selam yazın…" aria-label="Mesajınız"></textarea>
+    <button class="ms-gonder" type="submit" aria-label="Gönder" title="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></button>
+  </div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="ms-alt"><span id="chat-status" role="status"></span><span class="ms-not">Herkese açık görünür; telefon ve kişisel bilgi yazmayın.</span></p>
+</form></section>
 <p class="rp-alt"><a href="/radyo-arsivi/" target="_blank">Bütün kayıtların listesi</a></p>
 </main><script src="/assets/site.js?v={ASSET_V}" defer></script></body></html>"""
     write("/radyo-calar/", html)
