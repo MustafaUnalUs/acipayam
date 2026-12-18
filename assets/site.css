@@ -1907,3 +1907,13 @@ body.radyo-popup { display: flex; flex-direction: column; height: 100vh; height:
 .site-film-credit a{text-decoration:underline;text-underline-offset:.15em}
 .site-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.4rem;background:#0c1420}
 @media(max-width:650px){.site-film-in{grid-template-columns:minmax(0,1fr);gap:.75rem}}
+
+/* Tanıtım filmi: dar ekranda da kartın içinde kalır. */
+.site-film-player{width:100%;max-width:22rem;min-width:0;justify-self:center}
+.site-film-player video{max-width:100%}
+.site-film-player.film-is-inline video{pointer-events:none}
+.site-film-buttons:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem;align-items:center;margin-top:.4rem}
+.site-film-buttons button{min-height:44px;padding:.35rem .65rem;color:inherit;font:inherit;background:transparent;border:1px solid currentColor;border-radius:.35rem}
+.site-film-buttons button:focus-visible,.site-film-buttons input:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.site-film-buttons input{width:100%;min-width:0;min-height:36px;margin:0}
+.site-film-status{font-size:.85rem}

@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "176"
+ASSET_V = "177"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -802,12 +802,21 @@ def build_home():
       <p>Köy anlatıları, eski fotoğraflar, kitaplar ve radyo kayıtlarıyla Acıpayam’ın dijital arşivine kısa bir bakış.</p>
       <p class="site-film-credit">Müzik: <a href="https://www.scottbuckley.com.au/library/white-dawn/">Scott Buckley, “White Dawn”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
     </div>
-    <video controls preload="none" playsinline width="1280" height="720" aria-labelledby="tanitim-filmi-b" poster="/video/acipayam-tanitim.jpg">
-      <source src="/video/acipayam-tanitim.mp4" type="video/mp4">
-      <p>Tarayıcınız video oynatmayı desteklemiyor. <a href="/video/acipayam-tanitim.mp4">Tanıtım filmini açın</a>.</p>
-    </video>
+    <div class="site-film-player" data-film-player>
+      <video id="site-film-video" controls controlslist="nofullscreen noremoteplayback" preload="none" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" aria-labelledby="tanitim-filmi-b" poster="/video/acipayam-tanitim.jpg">
+        <source src="/video/acipayam-tanitim.mp4" type="video/mp4">
+        <p>Tarayıcınız bu videoyu oynatmayı desteklemiyor.</p>
+      </video>
+      <div class="site-film-buttons" data-film-controls hidden>
+        <button type="button" data-film-toggle aria-controls="site-film-video">Oynat</button>
+        <input type="range" data-film-seek min="0" max="90" value="0" step="0.1" aria-label="Videoda ilerle" disabled>
+        <button type="button" data-film-mute aria-controls="site-film-video" aria-label="Sesi kapat">Ses</button>
+      </div>
+      <p class="site-film-status" data-film-status role="status" hidden></p>
+    </div>
   </div>
 </section>
+<script src="/assets/site-film.js?v={ASSET_V}" defer></script>
 
 <div class="signs-wrap">
   <div class="signs-in">
