@@ -1897,3 +1897,13 @@ body.radyo-popup { display: flex; flex-direction: column; height: 100vh; height:
 .rp-mini { border-top-color: rgba(156,195,230,.45) !important; }
 .radyo-popup .rp-don { color: #9cc3e6 !important; }
 .rp-mini-y b, .rp-sohbet h2, .ms-ad, .ms-kim button, .rp-yaz summary, .radyo-canli .rc-k { color: #9cc3e6 !important; }
+
+/* Ana sayfa: tanıtım filmi */
+.site-film{padding:1.5rem 1rem;scroll-margin-top:5rem}
+.site-film-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);align-items:center;gap:1rem 2rem;max-width:56rem;margin-inline:auto;padding:clamp(1rem,3vw,1.5rem);border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 17%,transparent);border-radius:.7rem}
+.site-film-copy h2{margin:.2rem 0 .45rem;line-height:1.2}
+.site-film-copy p{margin:.35rem 0}
+.site-film-copy .site-film-credit{font-size:.78rem;margin-top:.8rem}
+.site-film-credit a{text-decoration:underline;text-underline-offset:.15em}
+.site-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.4rem;background:#0c1420}
+@media(max-width:650px){.site-film-in{grid-template-columns:minmax(0,1fr);gap:.75rem}}

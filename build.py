@@ -793,6 +793,22 @@ def build_home():
   <svg class="gg-dag" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 118 L60 108 L130 112 L210 92 L280 98 L350 74 L410 80 L470 52 L520 60 L560 38 L600 46 L640 30 L690 44 L740 40 L790 58 L850 54 L910 72 L980 68 L1050 88 L1120 84 L1200 100 L1200 160Z" fill="#1b2c42"/><path d="M520 60 L560 38 L600 46 L640 30 L690 44 L740 40 L760 47 L720 49 L690 52 L655 41 L630 46 L600 54 L570 47 L540 62Z" fill="rgba(232,238,245,.6)"/><path d="M0 160 L0 136 L140 124 L260 132 L380 116 L500 126 L620 112 L760 124 L880 110 L1010 126 L1120 118 L1200 128 L1200 160Z" fill="#14202e"/></svg>
 </section>
 
+
+<section class="site-film" id="tanitim-filmi" aria-labelledby="tanitim-filmi-b">
+  <div class="site-film-in">
+    <div class="site-film-copy">
+      <p class="koy-k">Tanıtım filmi · 90 saniye</p>
+      <h2 id="tanitim-filmi-b">Acıpayam.com’u keşfedin</h2>
+      <p>Köy anlatıları, eski fotoğraflar, kitaplar ve radyo kayıtlarıyla Acıpayam’ın dijital arşivine kısa bir bakış.</p>
+      <p class="site-film-credit">Müzik: <a href="https://www.scottbuckley.com.au/library/white-dawn/">Scott Buckley, “White Dawn”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
+    </div>
+    <video controls preload="none" playsinline width="1280" height="720" aria-labelledby="tanitim-filmi-b" poster="/video/acipayam-tanitim.jpg">
+      <source src="/video/acipayam-tanitim.mp4" type="video/mp4">
+      <p>Tarayıcınız video oynatmayı desteklemiyor. <a href="/video/acipayam-tanitim.mp4">Tanıtım filmini açın</a>.</p>
+    </video>
+  </div>
+</section>
+
 <div class="signs-wrap">
   <div class="signs-in">
     <div class="devam-yer" data-devam-yer></div>
