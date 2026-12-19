@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "180"
+ASSET_V = "181"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -796,8 +796,8 @@ def build_home():
     <section id="tanitim-filmi" aria-labelledby="tanitim-baslik">
       <h2 id="tanitim-baslik">Acıpayam’ı 90 saniyede keşfet</h2>
       <div class="ed-film-stage" data-film-player>
-        <video id="ac-intro-video" lang="tr" preload="none" playsinline webkit-playsinline width="1280" height="720" aria-labelledby="tanitim-baslik" poster="/video/acipayam-tanitim.jpg">
-          <source src="/video/acipayam-tanitim.mp4" type="video/mp4">
+        <video id="ac-intro-video" lang="tr" preload="none" playsinline webkit-playsinline width="1280" height="720" aria-labelledby="tanitim-baslik" poster="/video/acipayam-tanitim.jpg?v={ASSET_V}">
+          <source src="/video/acipayam-tanitim.mp4?v={ASSET_V}" type="video/mp4">
         </video>
         <button type="button" class="ed-film-start" data-film-start aria-controls="ac-intro-video" aria-label="Tanıtım filmini oynat" hidden><span aria-hidden="true">▶</span></button>
       <div class="site-film-buttons" data-film-controls hidden>
@@ -808,7 +808,7 @@ def build_home():
       <button type="button" class="hero-film-full" data-film-full aria-controls="ac-intro-video" aria-label="Tam ekran" title="Tam ekran" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="site-film-status" data-film-status role="status" hidden></p>
       </div>
-      <noscript><p><a href="/video/acipayam-tanitim.mp4">Tanıtım filmini izle</a></p></noscript>
+      <noscript><p><a href="/video/acipayam-tanitim.mp4?v={ASSET_V}">Tanıtım filmini izle</a></p></noscript>
     </section>
 <script src="/assets/site-film.js?v={ASSET_V}" defer></script>
 
