@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "179"
+ASSET_V = "180"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -788,7 +788,6 @@ def build_home():
     <h1 id="giris-b" class="gg-ad">ACIPAYAM<span>.com</span></h1>
     <p class="gg-mk">Memleketimin Kokusu · 2004’ten beri</p>
     <p class="gg-payda">Eskiyi Arşivliyoruz, <em>Yeniyi Eskitiyoruz.</em></p>
-    <div class="gg-paylas">{share_mini()}</div>
   </div>
   <svg class="gg-dag" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 L0 118 L60 108 L130 112 L210 92 L280 98 L350 74 L410 80 L470 52 L520 60 L560 38 L600 46 L640 30 L690 44 L740 40 L790 58 L850 54 L910 72 L980 68 L1050 88 L1120 84 L1200 100 L1200 160Z" fill="#1b2c42"/><path d="M520 60 L560 38 L600 46 L640 30 L690 44 L740 40 L760 47 L720 49 L690 52 L655 41 L630 46 L600 54 L570 47 L540 62Z" fill="rgba(232,238,245,.6)"/><path d="M0 160 L0 136 L140 124 L260 132 L380 116 L500 126 L620 112 L760 124 L880 110 L1010 126 L1120 118 L1200 128 L1200 160Z" fill="#14202e"/></svg>
 </section>
