@@ -21,7 +21,7 @@ CANLI = os.environ.get("SITE_MODE", "test") == "canli"
 # Büyük ses dosyaları eski Worker’dan gelir. MEDIA_BASE ile adresi değiştirilebilir.
 MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://acipayam.com/")
 MEDIA_RE = re.compile(r"https://acipayam\.com/([^\"\s<>]*?(?:\.mp3|/bolumler/))")
-ASSET_V = "178"
+ASSET_V = "179"
 
 
 MARK_LOGO = ('<svg class="mark-badem" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(0 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(72 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(144 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(216 12 12)" fill="#fff"/><ellipse cx="12" cy="6.2" rx="4.3" ry="5.4" transform="rotate(288 12 12)" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#cd5f8c"/><circle cx="15.95" cy="13.44" r=".7" fill="#e7c46e"/><circle cx="13.77" cy="15.81" r=".7" fill="#e7c46e"/><circle cx="10.56" cy="15.95" r=".7" fill="#e7c46e"/><circle cx="8.19" cy="13.77" r=".7" fill="#e7c46e"/><circle cx="8.05" cy="10.56" r=".7" fill="#e7c46e"/><circle cx="10.23" cy="8.19" r=".7" fill="#e7c46e"/><circle cx="13.44" cy="8.05" r=".7" fill="#e7c46e"/><circle cx="15.81" cy="10.23" r=".7" fill="#e7c46e"/></svg>')
@@ -794,27 +794,23 @@ def build_home():
 </section>
 
 
-<section class="site-film" id="tanitim-filmi" aria-labelledby="tanitim-filmi-b">
-  <div class="site-film-in">
-    <header class="site-film-head"><h2 id="tanitim-filmi-b">Tanıtım filmi</h2><span>90 saniye</span></header>
-    <div class="site-film-player" data-film-player>
-      <div class="site-film-screen">
-        <video id="site-film-video" controls controlslist="nofullscreen noremoteplayback" preload="none" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" aria-labelledby="tanitim-filmi-b" poster="/video/acipayam-tanitim.jpg">
-        <source src="/video/acipayam-tanitim.mp4" type="video/mp4">
-        <p>Tarayıcınız bu videoyu oynatmayı desteklemiyor.</p>
-      </video>
-        <button type="button" class="site-film-start" data-film-start aria-controls="site-film-video" aria-label="Tanıtım filmini oynat" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-      </div>
+    <section id="tanitim-filmi" aria-labelledby="tanitim-baslik">
+      <h2 id="tanitim-baslik">Acıpayam’ı 90 saniyede keşfet</h2>
+      <div class="ed-film-stage" data-film-player>
+        <video id="ac-intro-video" lang="tr" preload="none" playsinline webkit-playsinline width="1280" height="720" aria-labelledby="tanitim-baslik" poster="/video/acipayam-tanitim.jpg">
+          <source src="/video/acipayam-tanitim.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="ed-film-start" data-film-start aria-controls="ac-intro-video" aria-label="Tanıtım filmini oynat" hidden><span aria-hidden="true">▶</span></button>
       <div class="site-film-buttons" data-film-controls hidden>
-        <button type="button" data-film-toggle aria-controls="site-film-video" aria-label="Oynat"><span data-film-play-icon><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span><span data-film-pause-icon hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></span></button>
+        <button type="button" data-film-toggle aria-controls="ac-intro-video" aria-label="Oynat"><span data-film-play-icon><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span><span data-film-pause-icon hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></span></button>
         <input type="range" data-film-seek min="0" max="90" value="0" step="0.1" aria-label="Videoda ilerle" disabled>
-        <button type="button" data-film-mute aria-controls="site-film-video" aria-label="Sesi kapat"><span data-film-sound-icon><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm11-1a4 4 0 010 8v-2a2 2 0 000-4zm2-4a8 8 0 010 16v-2a6 6 0 000-12z"/></svg></span><span data-film-muted-icon hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm12 .3 2 2 2-2 1.4 1.4-2 2 2 2L19 16l-2-2-2 2-1.4-1.3 2-2-2-2z"/></svg></span></button>
+        <button type="button" data-film-mute aria-controls="ac-intro-video" aria-label="Sesi kapat"><span data-film-sound-icon><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm11-1a4 4 0 010 8v-2a2 2 0 000-4zm2-4a8 8 0 010 16v-2a6 6 0 000-12z"/></svg></span><span data-film-muted-icon hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3zm12 .3 2 2 2-2 1.4 1.4-2 2 2 2L19 16l-2-2-2 2-1.4-1.3 2-2-2-2z"/></svg></span></button>
       </div>
+      <button type="button" class="hero-film-full" data-film-full aria-controls="ac-intro-video" aria-label="Tam ekran" title="Tam ekran" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="site-film-status" data-film-status role="status" hidden></p>
-    </div>
-    <p class="site-film-credit">Müzik: <a href="https://www.scottbuckley.com.au/library/white-dawn/">Scott Buckley, “White Dawn”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
-  </div>
-</section>
+      </div>
+      <noscript><p><a href="/video/acipayam-tanitim.mp4">Tanıtım filmini izle</a></p></noscript>
+    </section>
 <script src="/assets/site-film.js?v={ASSET_V}" defer></script>
 
 <div class="signs-wrap">
@@ -944,6 +940,7 @@ def build_home():
   </a>
   <a class="rs-liste" href="/radyo-arsivi/">Kayıt listesi</a>
 </section>
+<p class="ac-film-credit">Tanıtım filmi Müzik: <a href="https://www.scottbuckley.com.au/library/white-dawn/">Scott Buckley, “White Dawn”</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; film için kısaltıldı ve ses düzeyi ayarlandı).</p>
 """
     write("/", layout("/", "ACIPAYAM.com — Memleket Kokusu", body, cls="page-home"))
 
