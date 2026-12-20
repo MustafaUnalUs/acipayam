@@ -844,11 +844,11 @@ def build_home():
 </section>
 
 <section class="blok ed-kitap" aria-labelledby="edk-b">
-  <div class="edk-kutu" data-zoom-group><button type="button" class="zoom edk-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası kitabının kapağı" width="579" height="819" loading="lazy"><span hidden>Ön kapak</span></button><button type="button" class="zoom edk-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></div>
+  <div class="edk-kutu" data-zoom-group><button type="button" class="zoom edk-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası albümünün kapağı" width="579" height="819" loading="lazy"><span hidden>Ön kapak</span></button><button type="button" class="zoom edk-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></div>
   <div><p class="koy-k">Kardeş sitemiz Eski Denizli’den · Hazırlanıyor</p><h2 id="edk-b">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
     <p class="koy-yazar"><span>Derleyen</span><b>Mustafa Ünal</b></p>
     <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, Acıpayam ve öteki ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
-    <p class="blok-links"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Kitap hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div>
+    <p class="blok-links"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Albüm hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div>
 </section>
 
 <section class="hikaye hikaye-tek" id="hikaye">
