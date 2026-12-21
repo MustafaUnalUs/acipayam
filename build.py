@@ -1472,9 +1472,29 @@ def build_foto():
                 f'<p class="eski-acik">{acik}</p><p class="ed-git"><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener">eskidenizli.com’da aç →</a></p></li>')
     ed_html = ""
     if ed:
+        member_captions = {
+            1978: "Acıpayam’da bir ilkokul sınıfı",
+            1979: "Çamların önünde okul fotoğrafı",
+            1980: "Çayın üstündeki ahşap köprü",
+            1981: "Salleri Köyü İlkokulu, 4. sınıf · 1985",
+            1982: "Salleri Köyü İlkokulu · 1965",
+            1983: "Açık havada yer sofrası",
+            1984: "Kerpiç evin önünde toplu fotoğraf",
+            1985: "Açık alanda toplanan kalabalık",
+            1986: "Köy meydanında ağacın gölgesinde",
+        }
+        member_rows = [dict(x, a=member_captions[int(x["no"])]) for x in ed["album"]
+                       if int(x["no"]) in member_captions]
+        album_rows = [x for x in ed["album"] if int(x["no"]) not in member_captions]
+        member_html = (
+            f'<h3 class="ed-alt" id="uye-arsivi">Acıpayam.com üye arşivinden ({len(member_rows)})</h3>'
+            '<p class="eski-lead">Eski Acıpayam.com üyelerinin gönderdiği ve Eski Denizli’de yayımlanan fotoğraflar. Ayrıntılar için her karenin kaynak kaydına bakabilirsiniz.</p>'
+            f'<ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in member_rows)}</ol>'
+        ) if member_rows else ""
         ed_html = (f'<section class="eski-album ed-album" id="eski-denizli" aria-labelledby="ed-b"><h2 id="ed-b">Eski Denizli arşivinden Acıpayam <small>({len(ed["album"]) + len(ed["ote"])})</small></h2>'
                    f'<p class="eski-lead">Kardeş sitemiz <a href="{ED_URL}/" rel="noopener">eskidenizli.com</a> arşivindeki “Acıpayam ve Çameli” albümü ve arşivin öteki albümlerinde Acıpayam’ın geçtiği fotoğraflar. Bir fotoğrafa dokunun, büyüsün; tanıdığınız bir şey varsa eskidenizli.com’daki sayfasına yazın.</p>'
-                   f'<h3 class="ed-alt">Acıpayam ve Çameli albümü</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in ed["album"])}</ol>'
+                   f'{member_html}'
+                   f'<h3 class="ed-alt">Acıpayam ve Çameli albümü</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in album_rows)}</ol>'
                    f'<h3 class="ed-alt">Arşivin öteki albümlerinden</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in ed["ote"])}</ol>'
                    f'<h3 class="ed-alt">Devlet arşivinden Acıpayam belgeleri</h3><ul class="ed-belge">{"".join(f"""<li><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener"><img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="" loading="lazy"><span>{E(x["a"])}</span></a></li>""" for x in ed["belge"])}</ul></section>')
     body = page_hero(f["kicker"], f["title"], f["lead"]) + f"""<div class="page-body">
