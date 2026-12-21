@@ -1479,6 +1479,22 @@ def build_foto():
                    f'<h3 class="ed-alt">Devlet arşivinden Acıpayam belgeleri</h3><ul class="ed-belge">{"".join(f"""<li><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener"><img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="" loading="lazy"><span>{E(x["a"])}</span></a></li>""" for x in ed["belge"])}</ul></section>')
     body = page_hero(f["kicker"], f["title"], f["lead"]) + f"""<div class="page-body">
   {eski_html}
+  <section class="eski-album" id="mustafa-unal-arsivi" aria-labelledby="mustafa-unal-arsivi-b">
+    <h2 id="mustafa-unal-arsivi-b">Mustafa Ünal’ın arşivinden Acıpayam</h2>
+    <p class="eski-lead">Köylerden, pazardan, yaylalardan ve Acıpayam.com buluşmalarından kareler. Her bağlantı Mustafa Ünal’ın arşivindeki albümün tamamını açar.</p>
+    <ul class="ed-belge">
+      <li><a href="https://mustafaunal.tr/objektifimden/#acipayam-ve-cevresinden-fotograflar" rel="noopener"><span>Acıpayam ve çevresinden fotoğraflar · 530 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#sanaldan-gercege-bulusmasi-2007" rel="noopener"><span>Sanaldan Gerçeğe Buluşması · 2007 · 384 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#sanaldan-gercege-bulusmasi-2010" rel="noopener"><span>Sanaldan Gerçeğe Buluşması · 2010 · 90 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#31-mart-etkinligi-dodurga-acipayam" rel="noopener"><span>31 Mart etkinliği · Dodurga · 84 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#anadolu-direniyor-acipayam-sali-pazari" rel="noopener"><span>Acıpayam Salı Pazarı · 35 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#kelekci-deki-yagmur-duasindan-05-05-2013" rel="noopener"><span>Kelekçi’de yağmur duası · 2013 · 75 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#kelekci-yagmur-ve-sukur-duasi-05-05-2019" rel="noopener"><span>Kelekçi’de yağmur ve şükür duası · 2019 · 44 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#guney-koyu-ve-sogut-yaylasi-2018" rel="noopener"><span>Güney Köyü ve Söğüt Yaylası · 2018 · 130 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#acipayam-benlik-te-dugun" rel="noopener"><span>Benlik’te düğün · 1 fotoğraf →</span></a></li>
+      <li><a href="https://mustafaunal.tr/objektifimden/#dalaman-cayinin-izinde" rel="noopener"><span>Dalaman Çayı’nın İzinde · 153 fotoğraf →</span></a></li>
+    </ul>
+  </section>
   {ed_html}
   <h2 class="foto-alt-b">Bugünün Acıpayam’ı</h2>
   <ul class="foto-grid" data-zoom-group>{items}</ul>
