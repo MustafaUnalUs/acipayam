@@ -1943,7 +1943,9 @@ body.radyo-popup { display: flex; flex-direction: column; height: 100vh; height:
 .uye-secim button:disabled { opacity: .55; cursor: default; pointer-events: none; }
 .uye-fotolar.uye-duzenleme-acik li { background: var(--kagit-2); border: 2px solid transparent; border-radius: .45rem; overflow: hidden; }
 .uye-fotolar.uye-duzenleme-acik li.uye-secili { border-color: var(--vurgu); }
-.uye-foto-sec { display: block; min-height: 44px; width: 100%; padding: .28rem .35rem; text-align: center; cursor: pointer; border: 0; border-top: 1px solid var(--cizgi); background: var(--kagit); color: var(--murekkep); font: inherit; font-size: .84rem; }
-.uye-foto-sec[aria-pressed=true] { background: var(--vurgu); color: white; }
+.uye-fotolar.uye-duzenleme-acik button.zoom { position: relative; width: 100%; cursor: pointer; touch-action: manipulation; }
+.uye-fotolar.uye-duzenleme-acik button.zoom:focus-visible { outline: 2px solid var(--vurgu); outline-offset: -3px; }
+.uye-fotolar.uye-duzenleme-acik .uye-secim-isaret { position: absolute; z-index: 2; top: .4rem; right: .4rem; display: grid; place-items: center; width: 1.55rem; height: 1.55rem; box-sizing: border-box; border: 2px solid white; border-radius: 50%; background: rgba(20,36,60,.72); color: transparent; font: 700 .95rem/1 system-ui; pointer-events: none; }
+.uye-fotolar.uye-duzenleme-acik button[aria-pressed=true] .uye-secim-isaret { background: #2f6b4f; color: white; }
 .uye-onay { width: min(29rem, calc(100vw - 1.5rem)); border: 1px solid var(--cizgi); border-radius: .75rem; background: var(--kagit); color: var(--murekkep); padding: 1rem; }
 .uye-onay::backdrop { background: rgb(16 23 28 / .56); }

@@ -42,20 +42,31 @@
       const on = selected.has(id);
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
       button.setAttribute('aria-label', `Fotoğraf ${format(id)}: ${on ? 'seçimi kaldır' : 'yayından kaldırmak için seç'}`);
-      button.textContent = on ? '✓ Seçili' : 'Seç';
       button.parentElement.classList.toggle('uye-secili', on);
     }
   }
   for (const item of ids) {
     const id = Number(item.dataset.uyeId);
-    if (!Number.isSafeInteger(id) || id < 1) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'uye-foto-sec';
-    item.append(button);
+    const button = item.querySelector('button.zoom');
+    if (!Number.isSafeInteger(id) || id < 1 || !button) continue;
+    const badge = document.createElement('span');
+    badge.className = 'uye-secim-isaret';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = '✓';
+    button.append(badge);
     toggles.set(id, button);
-    button.addEventListener('click', () => { selected.has(id) ? selected.delete(id) : selected.add(id); refresh(); });
   }
+  // Capture the original photo button before its normal lightbox click handler.
+  editing.addEventListener('click', event => {
+    const button = event.target.closest('button.zoom');
+    const item = button?.closest('[data-uye-id]');
+    const id = Number(item?.dataset.uyeId);
+    if (!item || toggles.get(id) !== button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    selected.has(id) ? selected.delete(id) : selected.add(id);
+    refresh();
+  }, {capture: true});
   selectAll.addEventListener('click', () => { for (const id of toggles.keys()) selected.add(id); refresh(); });
   clear.addEventListener('click', () => { selected.clear(); refresh(); });
   submit.addEventListener('click', () => {
