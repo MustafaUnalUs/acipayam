@@ -1498,6 +1498,11 @@ def build_foto():
                    f'<h3 class="ed-alt">Arşivin öteki albümlerinden</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in ed["ote"])}</ol>'
                    f'<h3 class="ed-alt">Devlet arşivinden Acıpayam belgeleri</h3><ul class="ed-belge">{"".join(f"""<li><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener"><img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="" loading="lazy"><span>{E(x["a"])}</span></a></li>""" for x in ed["belge"])}</ul></section>')
     body = page_hero(f["kicker"], f["title"], f["lead"]) + f"""<div class="page-body">
+  <section class="eski-album" id="uye-fotograf-arsivi" aria-labelledby="uye-fotograflari-b">
+    <h2 id="uye-fotograflari-b">Acıpayam.com Üye Fotoğraf Arşivi</h2>
+    <p class="eski-lead">2004–2014 döneminde okurların siteye gönderdiği fotoğraflar, dört arşiv bölümü halinde.</p>
+    <p class="blok-links"><a class="btn" href="/fotograflar/uye-arsivi/">Üye fotoğraflarını aç →</a></p>
+  </section>
   {eski_html}
   <section class="eski-album" id="mustafa-unal-arsivi" aria-labelledby="mustafa-unal-arsivi-b">
     <h2 id="mustafa-unal-arsivi-b">Mustafa Ünal’ın arşivinden Acıpayam</h2>
@@ -1523,6 +1528,56 @@ def build_foto():
     <p class="actions">{wa_btn("WhatsApp’tan gönderin", "Fotoğraf albümü")}</p></div>
 </div>"""
     write("/fotograflar/", layout("/fotograflar/", f["title"], body, desc=f["lead"], style="--book:#1f3557"))
+
+
+def build_uye_arsivi():
+    if not (DATA / "uye-arsivi.json").is_file():
+        return
+    archive = J("uye-arsivi.json")
+    base = "/fotograflar/uye-arsivi/"
+    media = "/img/uye-arsivi/"
+    part_counts = {k: len(v) for k, v in archive.items()}
+    per_page = 48
+
+    def url(k, page=1):
+        return f"{base}{k}/" if page == 1 else f"{base}{k}/sayfa-{page}/"
+
+    def card(photo):
+        n, full, thumb, w, h = photo
+        name = f"Üye arşivi · {n:04d}"
+        return (f'<li><button type="button" class="zoom" data-full="{media}buyuk/{E(full)}" data-label="{E(name)}" aria-label="{E(name)}: büyüt">'
+                f'<img src="{media}onizleme/{E(thumb)}" alt="{E(name)}" width="{w}" height="{h}" loading="lazy">'
+                f'<span class="eski-no">{n:04d}</span></button></li>')
+
+    def part_links(active=None):
+        return '<nav class="blok-links" aria-label="Albüm bölümleri">' + "".join(
+            f'<a class="btn {"btn-line" if k != active else ""}" href="{url(k)}"'
+            + (' aria-current="true"' if k == active else '')
+            + f'>Bölüm {E(k)} · {part_counts[k]} fotoğraf</a>' for k in archive) + '</nav>'
+
+    total = sum(part_counts.values())
+    title = "Acıpayam.com Üye Fotoğraf Arşivi"
+    lead = "2004–2014 döneminde Acıpayam.com’a üyelerin gönderdiği fotoğraflardan günümüze ulaşan arşiv."
+    body = page_hero("Memleketten kareler", title, f"{lead} {total:,} fotoğraf.".replace(",", ".")) + '<div class="page-body">'
+    body += part_links() + '<ul class="eski-grid" data-zoom-group>' + "".join(card(rows[0]) for rows in archive.values() if rows) + '</ul>'
+    body += '<p class="eski-lead">Numaralar bu katalog için verildi; süre, yer ve çeken bilgisi doğrulanmayan karelere tahminî künye yazılmadı.</p>'
+    body += '<p class="blok-links"><a class="btn btn-line" href="/fotograflar/">Tüm fotoğraf albümlerine dön</a></p></div>'
+    write(base, layout(base, title, body, desc=lead, style="--book:#1f3557"))
+    for k, rows in archive.items():
+        np = math.ceil(len(rows) / per_page)
+        for pg in range(1, np + 1):
+            path = url(k, pg)
+            section_title = f"Üye Fotoğraf Arşivi · Bölüm {k}"
+            paging = '<nav class="blok-links" aria-label="Sayfa seçimi"><a class="btn btn-line" href="' + base + '">Arşiv ana sayfası</a>'
+            if pg > 1:
+                paging += f'<a class="btn btn-line" rel="prev" href="{url(k, pg - 1)}">← Önceki</a>'
+            if pg < np:
+                paging += f'<a class="btn btn-line" rel="next" href="{url(k, pg + 1)}">Sonraki →</a>'
+            paging += '</nav>'
+            block = page_hero("Acıpayam.com · 2004–2014", section_title, f"Sayfa {pg} / {np} · {len(rows)} fotoğraf") + '<div class="page-body">'
+            block += paging + '<ul class="eski-grid" data-zoom-group>' + "".join(card(x) for x in rows[(pg-1)*per_page:pg*per_page]) + '</ul>'
+            block += paging + part_links(k) + '</div>'
+            write(path, layout(path, section_title, block, desc=lead, style="--book:#1f3557"))
 
 
 def build_sehit():
@@ -1702,6 +1757,7 @@ def main():
     build_radyo()
     build_radyo_calar()
     build_foto()
+    build_uye_arsivi()
     build_sehit()
     redirects()
     not_found()
