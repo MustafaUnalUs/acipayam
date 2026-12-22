@@ -1441,21 +1441,103 @@ def build_radyo():
 
 
 def build_foto():
+    """Four archive families; only album covers at each catalog level."""
+    base = "/fotograflar/"
     f = J("fotograflar.json")
-    items = "".join(
-        f'<li><button type="button" class="zoom" data-full="{x["src"]}" data-label="{E(x["title"])} · {E(x["place"])}" '
-        f'aria-label="{E(x["title"])}: büyüt"><img src="{x["src"]}" alt="{E(x["title"])}, {E(x["place"])}" width="{x["w"]}" height="{x["h"]}" loading="lazy">'
-        f'<span>{E(x["title"])}</span></button>'
-        f'<p class="foto-meta">{E(x["place"])}{" · " + E(x["note"]) if x.get("note") else ""}{" · Fotoğraf: " + E(x["by"]) if x.get("by") else ""}</p></li>'
-        for x in f["photos"])
     ed = J("eskidenizli-acipayam.json") if (DATA / "eskidenizli-acipayam.json").exists() else None
     ED_URL = "https://eskidenizli.com"
+    MU_URL = "https://mustafaunal.tr/objektifimden/"
+    personal = [['acipayam-ve-cevresinden-fotograflar', 'Acıpayam ve çevresinden fotoğraflar', 530, 'https://mustafaunal.tr/objektifimden/buyuk/105005839558267.webp'], ['sanaldan-gercege-bulusmasi-2007', 'Sanaldan Gerçeğe Buluşması · 2007', 384, 'https://mustafaunal.tr/objektifimden/buyuk/845477412177769.jpg'], ['sanaldan-gercege-bulusmasi-2010', 'Sanaldan Gerçeğe Buluşması · 2010', 90, 'https://mustafaunal.tr/objektifimden/buyuk/104714069587444.webp'], ['31-mart-etkinligi-dodurga-acipayam', '31 Mart etkinliği Dodurga / Acıpayam', 84, 'https://mustafaunal.tr/objektifimden/buyuk/510342592357921.webp'], ['anadolu-direniyor-acipayam-sali-pazari', 'Anadolu Direniyor: Acıpayam Salı Pazarı', 35, 'https://mustafaunal.tr/objektifimden/buyuk/2256017037790459.jpg'], ['kelekci-deki-yagmur-duasindan-05-05-2013', "Kelekçi'deki yağmur duasından- 05.05.2013", 75, 'https://mustafaunal.tr/objektifimden/buyuk/524977597561087.webp'], ['kelekci-yagmur-ve-sukur-duasi-05-05-2019', 'Kelekçi yağmur ve şükür duası 05.05.2019', 44, 'https://mustafaunal.tr/objektifimden/buyuk/2326655090726653.jpg'], ['guney-koyu-ve-sogut-yaylasi-2018', 'Güney Köyü ve Söğüt Yaylası · 2018', 130, 'https://mustafaunal.tr/objektifimden/buyuk/1818670878191746.jpg'], ['acipayam-benlik-te-dugun', 'Acıpayam Benlik’te Düğün', 1, 'https://mustafaunal.tr/objektifimden/buyuk/955199341205575.webp'], ['dalaman-cayinin-izinde', 'Dalaman Çayı’nın İzinde', 153, 'https://mustafaunal.tr/objektifimden/buyuk/3325149144210571.jpg']]
+    personal_path = base + "mustafa-unal/"
+    ed_path = base + "eski-denizli/"
+    today_path = base + "bugunun-acipayami/"
+    member_path = base + "uye-arsivi/"
+
+    # Scoped catalog styles reuse the website's existing theme variables and album card system.
+    catalog_css = """<style>
+    .arsiv-katalog .uye-kartlar{align-items:stretch}
+    .arsiv-katalog .uye-kartlar>li{min-width:0;display:flex;scroll-margin-top:6rem}
+    .arsiv-katalog .uye-kart{width:100%;display:flex;flex-direction:column}
+    .arsiv-katalog .uye-kart-yazi{display:grid;gap:.35rem;flex:1;padding:.85rem}
+    .arsiv-katalog .uye-kart-yazi strong{font-size:1.04rem;line-height:1.35}
+    .arsiv-katalog .uye-kart-yazi>span{font-size:.86rem;white-space:normal}
+    .arsiv-katalog .arsiv-ac{font-weight:700;color:var(--vurgu)}
+    .arsiv-katalog .arsiv-sayi{font-weight:700;color:var(--murekkep)}
+    .arsiv-katalog .arsiv-ust{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:0 0 1.1rem}
+    .arsiv-katalog .arsiv-ust a{text-decoration:underline;text-underline-offset:.2em}
+    .arsiv-katalog .arsiv-kapaklar{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media(max-width:900px){.arsiv-katalog .arsiv-kapaklar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:420px){.arsiv-katalog .uye-kart-yazi{padding:.65rem}.arsiv-katalog .uye-kart-yazi strong{font-size:.92rem}}
+    </style>"""
+
+    def number(n):
+        return f"{n:,}".replace(",", ".")
+
+    def card(title, href, cover, count, note="", key=""):
+        idattr = f' id="{E(key)}"' if key else ""
+        pic = f'<img src="{E(cover)}" alt="" loading="lazy" decoding="async">' if cover else ""
+        return (f'<li{idattr}><a class="uye-kart" href="{E(href)}" rel="noopener">'
+                f'<span class="uye-kapak">{pic}</span><span class="uye-kart-yazi">'
+                f'<strong>{E(title)}</strong><span class="arsiv-sayi">{E(count)}</span>'
+                + (f'<span>{E(note)}</span>' if note else "") +
+                '<span class="arsiv-ac">Aç →</span></span></a></li>')
+
+    def nav(parent=None):
+        links = f'<a href="{base}">Tüm arşivler</a>'
+        if parent:
+            links += f'<span aria-hidden="true">›</span><a href="{E(parent[0])}">{E(parent[1])}</a>'
+        return f'<nav class="arsiv-ust" aria-label="Arşiv gezinme">{links}</nav>'
+
+    def page(path, kicker, title, lead, inner, parent=None):
+        body = page_hero(kicker, title, lead) + catalog_css + '<div class="page-body arsiv-katalog">' + nav(parent) + inner + '</div>'
+        write(path, layout(path, title, body, desc=lead, style="--book:#1f3557"))
+
+    def grid(cards, root=False):
+        return '<ul class="uye-kartlar' + (' arsiv-kapaklar' if root else '') + '">' + "".join(cards) + '</ul>'
+
+    categories = []
+    total_albums = 0
+
+    # One catalog for the old member submissions, using the current visibility settings.
+    if (DATA / "uye-arsivi.json").is_file():
+        archive = J("uye-arsivi.json")
+        _, _, hidden = read_selection(DATA, archive)
+        active = [(g, n, [r for r in rows if r[0] not in hidden]) for g,n,rows in sections(archive)]
+        active = [(g,n,rows) for g,n,rows in active if rows]
+        member_count = sum(len(rows) for _,_,rows in active)
+        if active:
+            first = active[0][2]
+            cover = next((row for row in first if row[0] == 310), first[0])
+            cover = "/img/uye-arsivi/onizleme/" + cover[2]
+        else:
+            cover = ""
+        categories.append(card("Acıpayam.com Üye Fotoğraf Arşivi", member_path, cover,
+                               f"{len(active)} albüm · {number(member_count)} fotoğraf",
+                               "2004–2014 · Üye gönderileri", "uye-fotograf-arsivi"))
+        total_albums += len(active)
+
+    # The personal album links and cover photos come from Mustafa Ünal’s public album index.
+    personal_cards = []
+    for key,name,count,cover in personal:
+        personal_cards.append(card(name, MU_URL+"#"+key, cover, f"{number(count)} fotoğraf", "mustafaunal.tr"))
+    personal_count = sum(x[2] for x in personal)
+    categories.append(card("Mustafa Ünal’ın Fotoğraf Arşivi", personal_path, personal[0][3],
+                           f"{len(personal)} albüm · {number(personal_count)} fotoğraf",
+                           "Köyler, doğa, insanlar ve etkinlikler", "mustafa-unal-arsivi"))
+    total_albums += len(personal)
+    page(personal_path, "Fotoğraf arşivleri", "Mustafa Ünal’ın arşivinden Acıpayam",
+         f"{len(personal)} albüm · {number(personal_count)} fotoğraf · Albümler mustafaunal.tr’de açılır.",
+         grid(personal_cards))
+
+    def edcover(x):
+        return f'{ED_URL}/medya/k/{x["id"]}.webp'
+
     def edli(x):
         acik = E(" ".join(x["a"].split())) if x["a"] else "<i>Açıklama bekleniyor</i>"
         return (f'<li><button type="button" class="zoom" data-full="{ED_URL}/medya/b/{x["id"]}.jpg" data-label="Eski Denizli No. {x["no"]}{(" · " + E(x["a"][:140])) if x["a"] else ""}" aria-label="Fotoğraf {x["no"]}: büyüt">'
-                f'<img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="{E(x["a"][:140]) or "Eski Acıpayam fotoğrafı"}" loading="lazy"><span class="eski-no">No. {x["no"]}</span></button>'
+                f'<img src="{edcover(x)}" alt="{E(x["a"][:140]) or "Eski Acıpayam fotoğrafı"}" loading="lazy"><span class="eski-no">No. {x["no"]}</span></button>'
                 f'<p class="eski-acik">{acik}</p><p class="ed-git"><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener">eskidenizli.com’da aç →</a></p></li>')
-    ed_html = ""
+
     if ed:
         member_captions = {
             1978: "Acıpayam’da bir ilkokul sınıfı",
@@ -1468,50 +1550,57 @@ def build_foto():
             1985: "Açık alanda toplanan kalabalık",
             1986: "Köy meydanında ağacın gölgesinde",
         }
-        member_rows = [dict(x, a=member_captions[int(x["no"])]) for x in ed["album"]
-                       if int(x["no"]) in member_captions]
+        member_rows = [dict(x,a=member_captions[int(x["no"])]) for x in ed["album"] if int(x["no"]) in member_captions]
         album_rows = [x for x in ed["album"] if int(x["no"]) not in member_captions]
-        member_html = (
-            f'<h3 class="ed-alt" id="uye-arsivi">Acıpayam.com üye arşivinden ({len(member_rows)})</h3>'
-            '<p class="eski-lead">Eski Acıpayam.com üyelerinin gönderdiği ve Eski Denizli’de yayımlanan fotoğraflar. Ayrıntılar için her karenin kaynak kaydına bakabilirsiniz.</p>'
-            f'<ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in member_rows)}</ol>'
-        ) if member_rows else ""
-        ed_html = (f'<section class="eski-album ed-album" id="eski-denizli" aria-labelledby="ed-b"><h2 id="ed-b">Eski Denizli arşivinden Acıpayam <small>({len(ed["album"]) + len(ed["ote"])})</small></h2>'
-                   f'<p class="eski-lead">Kardeş sitemiz <a href="{ED_URL}/" rel="noopener">eskidenizli.com</a> arşivindeki “Acıpayam ve Çameli” albümü ve arşivin öteki albümlerinde Acıpayam’ın geçtiği fotoğraflar. Bir fotoğrafa dokunun, büyüsün; tanıdığınız bir şey varsa eskidenizli.com’daki sayfasına yazın.</p>'
-                   f'{member_html}'
-                   f'<h3 class="ed-alt">Acıpayam ve Çameli albümü</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in album_rows)}</ol>'
-                   f'<h3 class="ed-alt">Arşivin öteki albümlerinden</h3><ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in ed["ote"])}</ol>'
-                   f'<h3 class="ed-alt">Devlet arşivinden Acıpayam belgeleri</h3><ul class="ed-belge">{"".join(f"""<li><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener"><img src="{ED_URL}/medya/k/{x["id"]}.webp" alt="" loading="lazy"><span>{E(x["a"])}</span></a></li>""" for x in ed["belge"])}</ul></section>')
-    body = page_hero(f["kicker"], f["title"], f["lead"]) + f"""<div class="page-body">
-  <section class="eski-album" id="uye-fotograf-arsivi" aria-labelledby="uye-fotograflari-b">
-    <h2 id="uye-fotograflari-b">Acıpayam.com Üye Fotoğraf Arşivi</h2>
-    <p class="eski-lead">2004–2014 döneminde okurların siteye gönderdiği fotoğraflar, kapaklı albümler halinde.</p>
-    <p class="blok-links"><a class="btn" href="/fotograflar/uye-arsivi/">Üye fotoğraflarını aç →</a></p>
-  </section>
-  <section class="eski-album" id="mustafa-unal-arsivi" aria-labelledby="mustafa-unal-arsivi-b">
-    <h2 id="mustafa-unal-arsivi-b">Mustafa Ünal’ın arşivinden Acıpayam</h2>
-    <p class="eski-lead">Köylerden, pazardan, yaylalardan ve Acıpayam.com buluşmalarından kareler. Her bağlantı Mustafa Ünal’ın arşivindeki albümün tamamını açar.</p>
-    <ul class="ed-belge">
-      <li><a href="https://mustafaunal.tr/objektifimden/#acipayam-ve-cevresinden-fotograflar" rel="noopener"><span>Acıpayam ve çevresinden fotoğraflar · 530 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#sanaldan-gercege-bulusmasi-2007" rel="noopener"><span>Sanaldan Gerçeğe Buluşması · 2007 · 384 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#sanaldan-gercege-bulusmasi-2010" rel="noopener"><span>Sanaldan Gerçeğe Buluşması · 2010 · 90 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#31-mart-etkinligi-dodurga-acipayam" rel="noopener"><span>31 Mart etkinliği · Dodurga · 84 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#anadolu-direniyor-acipayam-sali-pazari" rel="noopener"><span>Acıpayam Salı Pazarı · 35 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#kelekci-deki-yagmur-duasindan-05-05-2013" rel="noopener"><span>Kelekçi’de yağmur duası · 2013 · 75 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#kelekci-yagmur-ve-sukur-duasi-05-05-2019" rel="noopener"><span>Kelekçi’de yağmur ve şükür duası · 2019 · 44 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#guney-koyu-ve-sogut-yaylasi-2018" rel="noopener"><span>Güney Köyü ve Söğüt Yaylası · 2018 · 130 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#acipayam-benlik-te-dugun" rel="noopener"><span>Benlik’te düğün · 1 fotoğraf →</span></a></li>
-      <li><a href="https://mustafaunal.tr/objektifimden/#dalaman-cayinin-izinde" rel="noopener"><span>Dalaman Çayı’nın İzinde · 153 fotoğraf →</span></a></li>
-    </ul>
-  </section>
-  {ed_html}
-  <h2 class="foto-alt-b">Bugünün Acıpayam’ı</h2>
-  <ul class="foto-grid" data-zoom-group>{items}</ul>
-  <div class="foto-cta"><h2>Albüme fotoğraf ekleyin</h2>
-    <p>Elinizde Acıpayam’a dair eski ya da yeni bir fotoğraf varsa gönderin. Nerede, hangi yıl ve kimin çektiğini de yazarsanız altına ekleriz.</p>
-    <p class="actions">{wa_btn("WhatsApp’tan gönderin", "Fotoğraf albümü")}</p></div>
-</div>"""
-    write("/fotograflar/", layout("/fotograflar/", f["title"], body, desc=f["lead"], style="--book:#1f3557"))
+        subalbums = [
+            ("acipayam-cameli","Acıpayam ve Çameli",album_rows,"fotoğraf"),
+            ("uye-arsivi","Acıpayam.com üye arşivinden",member_rows,"fotoğraf"),
+            ("diger-albumler","Diğer albümlerden Acıpayam",ed["ote"],"fotoğraf"),
+            ("devlet-arsivi","Devlet arşivinden Acıpayam",ed["belge"],"belge")
+        ]
+        ed_cards = []
+        for slug,title,rows,kind in subalbums:
+            if not rows:
+                continue
+            path = ed_path + slug + "/"
+            ed_cards.append(card(title,path,edcover(rows[0]),f"{len(rows)} {kind}"))
+            if kind == "belge":
+                content = '<ul class="ed-belge">' + "".join(
+                    f'<li><a href="{ED_URL}/foto/{x["no"]}/" rel="noopener"><img src="{edcover(x)}" alt="" loading="lazy"><span>{E(x["a"])}</span></a></li>' for x in rows) + '</ul>'
+            else:
+                content = f'<ol class="eski-grid" data-zoom-group>{"".join(edli(x) for x in rows)}</ol>'
+            page(path, "Eski Denizli arşivinden Acıpayam", title, f"{len(rows)} {kind} · Kaynak: eskidenizli.com",
+                 content, (ed_path,"Eski Denizli arşivi"))
+        ed_count = len(ed["album"])+len(ed["ote"])
+        ed_docs = len(ed["belge"])
+        ed_details = f"{number(ed_count)} fotoğraf · {ed_docs} belge"
+        categories.append(card("Eski Denizli Arşivinden Acıpayam",ed_path,edcover(ed["album"][0]),
+                               f"{len(ed_cards)} alt albüm",
+                               ed_details, "eski-denizli"))
+        total_albums += len(ed_cards)
+        page(ed_path,"Fotoğraf arşivleri","Eski Denizli arşivinden Acıpayam",
+             f"{len(ed_cards)} alt albüm · {ed_details} · Kaynak: eskidenizli.com",
+             grid(ed_cards))
+
+    # Contemporary gallery, retained as its own album.
+    photos = f["photos"]
+    items = "".join(
+        f'<li><button type="button" class="zoom" data-full="{x["src"]}" data-label="{E(x["title"])} · {E(x["place"])}" '
+        f'aria-label="{E(x["title"])}: büyüt"><img src="{x["src"]}" alt="{E(x["title"])}, {E(x["place"])}" width="{x["w"]}" height="{x["h"]}" loading="lazy">'
+        f'<span>{E(x["title"])}</span></button>'
+        f'<p class="foto-meta">{E(x["place"])}{" · " + E(x["note"]) if x.get("note") else ""}{" · Fotoğraf: " + E(x["by"]) if x.get("by") else ""}</p></li>'
+        for x in photos)
+    if photos:
+        categories.append(card("Bugünün Acıpayam’ı",today_path,photos[0]["src"],
+                               f"1 albüm · {len(photos)} fotoğraf","Gelenekler ve günümüz", "bugunun-acipayami"))
+        total_albums += 1
+        page(today_path, "Fotoğraf arşivleri", "Bugünün Acıpayam’ı", f"{len(photos)} fotoğraf",
+             f'<ul class="foto-grid" data-zoom-group>{items}</ul>')
+
+    cta = f'<div class="foto-cta"><h2>Albüme fotoğraf ekleyin</h2><p>Fotoğrafın nerede, hangi yıl ve kim tarafından çekildiğini de yazın.</p><p class="actions">{wa_btn("WhatsApp’tan gönderin", "Fotoğraf albümü")}</p></div>'
+    body = (page_hero("Memleketten kareler","Fotoğraf Arşivleri",f"{len(categories)} arşiv türü · {total_albums} albüm ve koleksiyon")
+            + catalog_css + '<div class="page-body arsiv-katalog">' + grid(categories, root=True) + cta + '</div>')
+    write(base, layout(base, "Fotoğraf Arşivleri", body, desc=f["lead"], style="--book:#1f3557"))
 
 
 def build_uye_arsivi():
@@ -1574,7 +1663,7 @@ def build_uye_arsivi():
     jump = '<nav class="uye-gez blok-links" aria-label="Arşiv bölümleri">' + "".join(
         f'<a class="btn btn-line" href="#bolum-{E(group)}">Bölüm {E(group)}</a>' for group, _ in headings) + '</nav>'
     body = page_hero("2004–2014", title, f"{visible_album_count} albüm · {total:,} fotoğraf".replace(",", "."))
-    body += '<div class="page-body uye-arşiv" data-uye-catalog>' + jump
+    body += '<div class="page-body uye-arşiv" data-uye-catalog><p class="blok-links"><a class="btn btn-line" href="/fotograflar/">← Tüm fotoğraf arşivleri</a></p>' + jump
     if enabled:
         body += f'<p class="uye-secim" data-uye-catalog-note hidden>Düzenlemek istediğin albümü aç.</p><script defer src="/assets/uye-duzenle.js?v={ASSET_V}"></script>'
     for group, section in headings:
