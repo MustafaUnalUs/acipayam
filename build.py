@@ -837,12 +837,7 @@ def build_home():
   <p class="blok-links"><a class="btn" href="/sabit/">Bana Köyünü Anlat</a><a class="btn btn-line" href="/sabit/kizilhan/">Bütün görüşmeler</a><a class="btn btn-line" href="/sabit/sozluk/">Yerel ağız sözlüğü</a></p>
 </section>
 
-<section class="blok eski-ana" id="eski-fotograflar" aria-labelledby="eski-ana-b">
-  <header class="blok-head"><p class="koy-k">Fotoğraf albümü</p><h2 id="eski-ana-b">Eski Acıpayam</h2>
-    <p>Okurlarımızın gönderdiği eski fotoğraflar. Tanıdığınız bir yüz, bir ev, bir yer varsa yazın.</p></header>
-  <ol class="eski-serit">{"".join(f'<li><a href="/fotograflar/#eski-{x["no"]:02d}"><img src="{x["src"]}" alt="Eski Acıpayam fotoğrafı {x["no"]:02d}{(": " + E(x["aciklama"])) if x["aciklama"] else ""}" width="{x["w"]}" height="{x["h"]}" loading="lazy"><span>No. {x["no"]:02d}</span></a><p class="es-acik">{E(x["aciklama"]) if x["aciklama"] else "<i>Tanıyor musunuz?</i>"}</p></li>' for x in J("eski-fotograflar.json")["photos"])}</ol>
-  <p class="blok-links"><a class="btn" href="/fotograflar/">Bütün fotoğraflar</a><a class="btn btn-line" href="/fotograflar/#eski-denizli">Eski Denizli arşivinden {sum(len(J("eskidenizli-acipayam.json")[k]) for k in ("album", "ote"))} fotoğraf</a>{wa_btn("Fotoğraf gönderin", "Eski fotoğraf", "btn btn-line btn-wa")}</p>
-</section>
+
 
 <section class="blok ed-kitap" aria-labelledby="edk-b">
   <div class="edk-kutu" data-zoom-group><button type="button" class="zoom edk-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası albümünün kapağı" width="579" height="819" loading="lazy"><span hidden>Ön kapak</span></button><button type="button" class="zoom edk-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></div>
@@ -1453,17 +1448,6 @@ def build_foto():
         f'<span>{E(x["title"])}</span></button>'
         f'<p class="foto-meta">{E(x["place"])}{" · " + E(x["note"]) if x.get("note") else ""}{" · Fotoğraf: " + E(x["by"]) if x.get("by") else ""}</p></li>'
         for x in f["photos"])
-    ek = J("eski-fotograflar.json")
-    def eski(x):
-        no = f'{x["no"]:02d}'
-        acik = E(x["aciklama"]) if x["aciklama"] else '<i>Açıklama bekleniyor</i>'
-        etiket = f'Eski Acıpayam · No. {no}' + (f' · {x["aciklama"]}' if x["aciklama"] else "")
-        return (f'<li id="eski-{no}"><button type="button" class="zoom" data-full="{x["src"]}" data-label="{E(etiket)}" aria-label="Fotoğraf {no}: büyüt">'
-                f'<img src="{x["src"]}" alt="{E(etiket)}" width="{x["w"]}" height="{x["h"]}" loading="lazy"><span class="eski-no">No. {no}</span></button>'
-                f'<p class="eski-acik">{acik}</p>'
-                f'<p class="eski-tani"><button type="button" data-foto="{no}">{"Bu fotoğrafı tanıyor musunuz?" if not x["aciklama"] else "Ekleyeceğiniz bir bilgi var mı?"}</button></p></li>')
-    eski_html = (f'<section class="eski-album" aria-labelledby="eski-b"><h2 id="eski-b">{E(ek["title"])}</h2><p class="eski-lead">{E(ek["lead"])}</p>'
-                 f'<ol class="eski-grid" data-zoom-group>{"".join(eski(x) for x in ek["photos"])}</ol></section>')
     ed = J("eskidenizli-acipayam.json") if (DATA / "eskidenizli-acipayam.json").exists() else None
     ED_URL = "https://eskidenizli.com"
     def edli(x):
@@ -1504,7 +1488,6 @@ def build_foto():
     <p class="eski-lead">2004–2014 döneminde okurların siteye gönderdiği fotoğraflar, kapaklı albümler halinde.</p>
     <p class="blok-links"><a class="btn" href="/fotograflar/uye-arsivi/">Üye fotoğraflarını aç →</a></p>
   </section>
-  {eski_html}
   <section class="eski-album" id="mustafa-unal-arsivi" aria-labelledby="mustafa-unal-arsivi-b">
     <h2 id="mustafa-unal-arsivi-b">Mustafa Ünal’ın arşivinden Acıpayam</h2>
     <p class="eski-lead">Köylerden, pazardan, yaylalardan ve Acıpayam.com buluşmalarından kareler. Her bağlantı Mustafa Ünal’ın arşivindeki albümün tamamını açar.</p>
