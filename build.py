@@ -779,8 +779,9 @@ def build_home():
         b = allb[slug]
         tag = b.get("tag") or b.get("seri_ad") or ("Sözlü tarih" if slug == "bana-koyunu-anlat" else "Bağımsız eser" if slug == "gonul-dostu" else "Hatıra kitabı")
         soon = b.get("soon")
+        badge = '<span class="bk-ribbon">Hazırlanıyor</span>' if soon else '<span class="bk-ribbon is-live">Yayında</span>'
         cards += (f'<li class="bk{" is-soon" if soon else ""}"><a href="{b["base"]}">'
-                  f'<span class="bk-cover">{cover(b)}{"<span class=bk-ribbon>Hazırlanıyor</span>" if soon else ""}</span>'
+                  f'<span class="bk-cover">{cover(b)}{badge}</span>'
                   f'<span class="bk-tag">{E(tag)}</span><span class="bk-t">{E(b["title"])}</span>'
                   f'<span class="bk-a">{E(b["author"])}</span></a></li>')
     videos = "".join(f"<li>{yt(v['id'], v['title'])}</li>" for v in h["videos"])
@@ -851,6 +852,7 @@ def build_home():
 <section class="blok" id="kitaplar" aria-labelledby="kitaplar-b">
   <header class="blok-head"><h2 id="kitaplar-b">Kitaplarımız <small class="blok-alt-b">Acıpayam Kültür Yayınları</small></h2>
     <p>Acıpayam Kültür Yayınları ve Eski Denizli’nin eserleri. Yayındaki kitaplar bölüm bölüm okunur, PDF olarak indirilir, kimi sesli dinlenir.</p></header>
+  <style>#kitaplar .bk-ribbon.is-live {{ background:#e2f2db; color:#205d31 !important; }}</style>
   <ul class="bks">{cards}</ul>
 </section>
 
