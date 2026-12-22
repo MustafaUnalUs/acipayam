@@ -728,13 +728,40 @@ def sign(href, icon, title, sub):
             f'<span class="sign-arrow" aria-hidden="true">→</span></a></li>')
 
 
+ED_BOOKS = [
+    {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "author": "Mustafa Ünal",
+     "cover": "https://mustafaunal.tr/img/kapak/hatirla-ey-denizli.webp",
+     "base": "/hatirla-ey-denizli/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
+     "summary": "Eski Denizli araştırma dosyaları; fotoğraflar, belgeler ve tanıklıklarla.",
+     "external": "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli",
+     "detail": "https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/"},
+    {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
+     "cover": "https://mustafaunal.tr/img/kapak/eski-denizli-ortak-hafiza.webp",
+     "base": "/eski-denizli-ortak-hafiza/", "tag": "Fotoğraf albümü · Eski Denizli", "soon": True,
+     "summary": "Denizli’nin meydanları, çarşıları, okulları, Pamukkale ve ilçelerinden eski fotoğraf ve belgeler. Ücretsiz dağıtılacak; satılmayacak.",
+     "external": "https://eskidenizli.com/kitaplik/#kitabimiz",
+     "detail": "https://mustafaunal.tr/kitaplar/eski-denizli-ortak-hafiza/"},
+]
+
+def build_ed_books():
+    for b in ED_BOOKS:
+        body = (page_hero("Eski Denizli · Hazırlanıyor", b["title"], b["summary"])
+                + f'<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında">'
+                f'<div>{cover(b)}</div><div><p class="koy-yazar"><span>Yayına hazırlayan</span><b>{E(b["author"])}</b></p>'
+                '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
+                f'<p class="blok-links"><a class="btn" href="{E(b["external"])}" rel="noopener">Eski Denizli’deki yayın bilgisi →</a>'
+                f'<a class="btn btn-line" href="{E(b["detail"])}" rel="noopener">Kitabın sayfası</a></p>'
+                f'<p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
+        write(b["base"], layout(b["base"], b["title"], body, desc=b["summary"], style="--book:#1f3557"))
+
+
 def build_home():
     h = HOME
     dunu = J("acipayam-dunu-bugunu.json")
     radyo = J("radyo.json")
     mem = h["memorial"]
     signs = "".join([
-        sign("#kitaplar", "kitap", "Kitaplarımız", f"Acıpayam Kültür Yayınları, {len(BOOKS)} kitap"),
+        sign("#kitaplar", "kitap", "Kitaplarımız", f"{len(BOOKS)+len(SOONS)+len(ED_BOOKS)} kitap · {len(BOOKS)} yayında"),
         sign("#koyler", "koy", "Köyler", f"56 mahalle, {len(SABIT['interviews'])} görüşme, harita"),
         sign("/acipayam-dunu-bugunu/", "soylesi", "Söyleşiler", f"Acıpayam Dünü Bugünü, {len(dunu['episodes'])} bölüm"),
         sign("/sehit-bilgi-kapisi/", "sehit", "Şehitler", f"{mem['stat']} kayıt, {ACP_SEHIT}'i Acıpayam'dan"),
@@ -742,17 +769,18 @@ def build_home():
         sign("#videolar", "video", "Videolar", "Eski videolar ve etkinlikler"),
     ])
     pins = map_pins()
-    # kitaplar: 8 kitap, 4'lü dengeli ızgara
+    # Eight Acıpayam titles plus two sister-site research publications.
     order = ["bana-koyunu-anlat", "kelekcide-yasamak", "icimde-kalan-cocuk", "karanlik-odada-yedi-ay",
-             "uslu-dusler", "adi-konmamis-islere-don-bicen-adam", "gonul-dostu", "uslu-dimag"]
-    allb = {b["slug"]: b for b in BOOKS + SOONS}
+             "uslu-dusler", "adi-konmamis-islere-don-bicen-adam", "gonul-dostu", "uslu-dimag",
+             "hatirla-ey-denizli", "eski-denizli-ortak-hafiza"]
+    allb = {b["slug"]: b for b in BOOKS + SOONS + ED_BOOKS}
     cards = ""
     for slug in order:
         b = allb[slug]
-        tag = b.get("seri_ad") or ("Sözlü tarih" if slug == "bana-koyunu-anlat" else "Bağımsız eser" if slug == "gonul-dostu" else "Hatıra kitabı")
+        tag = b.get("tag") or b.get("seri_ad") or ("Sözlü tarih" if slug == "bana-koyunu-anlat" else "Bağımsız eser" if slug == "gonul-dostu" else "Hatıra kitabı")
         soon = b.get("soon")
         cards += (f'<li class="bk{" is-soon" if soon else ""}"><a href="{b["base"]}">'
-                  f'<span class="bk-cover">{cover(b)}{"<span class=bk-ribbon>Yakında</span>" if soon else ""}</span>'
+                  f'<span class="bk-cover">{cover(b)}{"<span class=bk-ribbon>Hazırlanıyor</span>" if soon else ""}</span>'
                   f'<span class="bk-tag">{E(tag)}</span><span class="bk-t">{E(b["title"])}</span>'
                   f'<span class="bk-a">{E(b["author"])}</span></a></li>')
     videos = "".join(f"<li>{yt(v['id'], v['title'])}</li>" for v in h["videos"])
@@ -822,7 +850,7 @@ def build_home():
 
 <section class="blok" id="kitaplar" aria-labelledby="kitaplar-b">
   <header class="blok-head"><h2 id="kitaplar-b">Kitaplarımız <small class="blok-alt-b">Acıpayam Kültür Yayınları</small></h2>
-    <p>İnternette bölüm bölüm okunur, PDF olarak indirilir, kimi sesli dinlenir. US’lu Anlatılar altı kitaplık bir seridir.</p></header>
+    <p>Acıpayam Kültür Yayınları ve Eski Denizli’nin eserleri. Yayındaki kitaplar bölüm bölüm okunur, PDF olarak indirilir, kimi sesli dinlenir.</p></header>
   <ul class="bks">{cards}</ul>
 </section>
 
@@ -839,13 +867,7 @@ def build_home():
 
 
 
-<section class="blok ed-kitap" aria-labelledby="edk-b">
-  <div class="edk-kutu" data-zoom-group><button type="button" class="zoom edk-kapak" data-full="/img/kitap-eski-denizli-buyuk.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · ön kapak" aria-label="Ön kapağı büyütün"><img src="/img/kitap-eski-denizli.jpg?v=1" alt="Eski Denizli: Denizli’nin Ortak Hafızası albümünün kapağı" width="579" height="819" loading="lazy"><span hidden>Ön kapak</span></button><button type="button" class="zoom edk-arka" data-full="/img/kitap-eski-denizli-arka.jpg?v=1" data-label="Eski Denizli: Denizli’nin Ortak Hafızası · arka kapak"><span>Arka kapak</span></button></div>
-  <div><p class="koy-k">Kardeş sitemiz Eski Denizli’den · Hazırlanıyor</p><h2 id="edk-b">Eski Denizli: Denizli’nin Ortak Hafızası</h2>
-    <p class="koy-yazar"><span>Derleyen</span><b>Mustafa Ünal</b></p>
-    <p>Eski Denizli arşivinden seçilmiş 237 fotoğraf ve belgeyle Denizli’nin albümü: meydanlar, çarşılar, okullar, Pamukkale, Acıpayam ve öteki ilçeler, kaybolan yapılar ve devlet arşivinden belgeler. Ücretsiz dağıtılacak; satılmayacak.</p>
-    <p class="blok-links"><a class="btn" href="https://eskidenizli.com/kitaplik/#kitabimiz" rel="noopener">Albüm hakkında</a><a class="btn btn-line" href="https://eskidenizli.com/" rel="noopener">eskidenizli.com</a></p></div>
-</section>
+
 
 <section class="hikaye hikaye-tek" id="hikaye">
   <div class="hikaye-in">
@@ -1892,6 +1914,7 @@ def main():
     build_kunye()
     build_pasif_mahalleler()
     build_soon()
+    build_ed_books()
     build_dunu()
     build_radyo()
     build_radyo_calar()
