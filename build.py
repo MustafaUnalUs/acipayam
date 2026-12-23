@@ -339,7 +339,7 @@ def footer():
       <li><a href="/sabit/">Köy haritası</a></li><li><a href="/sabit/kizilhan/">Görüşme dizini</a></li>
       <li><a href="/sabit/sozluk/">Yerel ağız sözlüğü</a></li><li><a href="/acipayam-dunu-bugunu/">Acıpayam Dünü Bugünü</a></li>
       <li><a href="/sehit-bilgi-kapisi/">Şehit Bilgi Kapısı</a></li><li><a href="/radyo-arsivi/">Radyo arşivi</a></li><li><a href="/kunye/">Künye ve kaynaklar</a></li><li><a href="https://eskidenizli.com/" rel="noopener">Eski Denizli fotoğraf arşivi</a></li></ul></div>
-    <div><h3>İletişim</h3><ul>{contacts}</ul></div>
+    <div id="iletisim" style="scroll-margin-top:6rem"><h3>İletişim</h3><ul>{contacts}</ul></div>
   </div>
   <details class="foot-sisters"><summary>Kardeş bağlantılar</summary><div class="sisters">{sisters}</div></details>
   {"" if CANLI else TEST_NOTE}
@@ -711,6 +711,8 @@ SIGN_ICONS = {
     "radyo": '<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8" cy="14" r="3"/><path d="M14 12h4M14 16h4M7 8l9-5"/>',
     "sohbet": '<path d="M4 5h16v10H9l-5 4z"/>',
     "video": '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+    "foto": '<path d="M4 7h4l2-3h4l2 3h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7z"/><circle cx="12" cy="13" r="3.5"/>',
+    "iletisim": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
 }
 
 
@@ -766,7 +768,9 @@ def build_home():
         sign("/acipayam-dunu-bugunu/", "soylesi", "Söyleşiler", f"Acıpayam Dünü Bugünü, {len(dunu['episodes'])} bölüm"),
         sign("/sehit-bilgi-kapisi/", "sehit", "Şehitler", f"{mem['stat']} kayıt, {ACP_SEHIT}'i Acıpayam'dan"),
         sign("/radyo-arsivi/", "radyo", "Radyo", f"{len(radyo['records'])} kayıt, {radyo_sure(radyo)}"),
+        sign("/fotograflar/", "foto", "Fotoğraflar", "Fotoğraf arşivleri ve albümler"),
         sign("#videolar", "video", "Videolar", "Eski videolar ve etkinlikler"),
+        sign("#iletisim", "iletisim", "İletişim", "WhatsApp, e-posta ve sosyal medya"),
     ])
     pins = map_pins()
     # Eight Acıpayam titles plus two sister-site research publications.
@@ -842,6 +846,17 @@ def build_home():
     </section>
 <script src="/assets/site-film.js?v={ASSET_V}" defer></script>
 
+<style>
+.signs-wrap .signs-in .signs {{ grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }}
+@media (max-width: 899px) {{
+  .signs-wrap .signs-in .sign {{ display: flex !important; flex-direction: column; align-items: center; justify-content: center; min-height: 0; text-align: center; padding: .65rem .2rem !important; gap: .35rem; }}
+  .signs-wrap .signs-in .sign .sign-t {{ font-size: clamp(.71rem, 3.1vw, .88rem) !important; line-height: 1.15; }}
+  .signs-wrap .signs-in .sign .sign-s, .signs-wrap .sign-arrow {{ display: none !important; }}
+}}
+@media (max-width: 359px) {{
+  .signs-wrap .signs-in .signs {{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}
+}}
+</style>
 <div class="signs-wrap">
   <div class="signs-in">
     <div class="devam-yer" data-devam-yer></div>
