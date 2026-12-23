@@ -172,6 +172,7 @@ NAV = [
     ("/acipayam-dunu-bugunu/", "Söyleşiler"),
     ("/sehit-bilgi-kapisi/", "Şehitler"),
     ("/fotograflar/", "Fotoğraflar"),
+    ("/videolar/", "Videolar"),
     ("/#hikaye", "Hikâyemiz"),
 ]
 
@@ -338,7 +339,7 @@ def footer():
     <div><h3>Arşivler</h3><ul>
       <li><a href="/sabit/">Köy haritası</a></li><li><a href="/sabit/kizilhan/">Görüşme dizini</a></li>
       <li><a href="/sabit/sozluk/">Yerel ağız sözlüğü</a></li><li><a href="/acipayam-dunu-bugunu/">Acıpayam Dünü Bugünü</a></li>
-      <li><a href="/sehit-bilgi-kapisi/">Şehit Bilgi Kapısı</a></li><li><a href="/radyo-arsivi/">Radyo arşivi</a></li><li><a href="/kunye/">Künye ve kaynaklar</a></li><li><a href="https://eskidenizli.com/" rel="noopener">Eski Denizli fotoğraf arşivi</a></li></ul></div>
+      <li><a href="/sehit-bilgi-kapisi/">Şehit Bilgi Kapısı</a></li><li><a href="/radyo-arsivi/">Radyo arşivi</a></li><li><a href="/videolar/">Videolar</a></li><li><a href="/kunye/">Künye ve kaynaklar</a></li><li><a href="https://eskidenizli.com/" rel="noopener">Eski Denizli fotoğraf arşivi</a></li></ul></div>
     <div id="iletisim" style="scroll-margin-top:6rem"><h3>İletişim</h3><ul>{contacts}</ul></div>
   </div>
   <details class="foot-sisters"><summary>Kardeş bağlantılar</summary><div class="sisters">{sisters}</div></details>
@@ -769,7 +770,7 @@ def build_home():
         sign("/sehit-bilgi-kapisi/", "sehit", "Şehitler", f"{mem['stat']} kayıt, {ACP_SEHIT}'i Acıpayam'dan"),
         sign("/radyo-arsivi/", "radyo", "Radyo", f"{len(radyo['records'])} kayıt, {radyo_sure(radyo)}"),
         sign("/fotograflar/", "foto", "Fotoğraflar", "Fotoğraf arşivleri ve albümler"),
-        sign("#videolar", "video", "Videolar", "Eski videolar ve etkinlikler"),
+        sign("/videolar/", "video", "Videolar", f"{len(h['videos'])} video · eski videolar ve etkinlikler"),
         sign("#iletisim", "iletisim", "İletişim", "WhatsApp, e-posta ve sosyal medya"),
     ])
     pins = map_pins()
@@ -788,7 +789,6 @@ def build_home():
                   f'<span class="bk-cover">{cover(b)}{badge}</span>'
                   f'<span class="bk-tag">{E(tag)}</span><span class="bk-t">{E(b["title"])}</span>'
                   f'<span class="bk-a">{E(b["author"])}</span></a></li>')
-    videos = "".join(f"<li>{yt(v['id'], v['title'])}</li>" for v in h["videos"])
     story = h["story"]
     def _rec(x):
         return (f'<li><div class="r-head"><b>{E(x["title"])}</b><time>{E(x["duration"])}</time></div>'
@@ -943,12 +943,8 @@ def build_home():
   </div>
 </section>
 
-<section class="blok" id="videolar" aria-labelledby="video-b">
-  <header class="blok-head"><h2 id="video-b">Eski videolar ve etkinlikler</h2><p>ACIPAYAM.com arşivinden görüntüler.</p></header>
-  <ul class="videos">{"".join(f"<li>{yt(v['id'], v['title'])}</li>" for v in h["videos"][:8])}</ul>
-  {f'<details class="acil vid-daha"><summary><span class="acil-b">Diğer videolar</span><span class="acil-s">{len(h["videos"]) - 8} video daha</span></summary><ul class="videos">' + "".join(f"<li>{yt(v['id'], v['title'])}</li>" for v in h["videos"][8:]) + '</ul></details>' if len(h["videos"]) > 8 else ""}
-  <p class="blok-links"><a class="btn btn-line" href="https://www.youtube.com/@memleketkokusu" rel="noopener">Memleket Kokusu YouTube kanalı</a></p>
-</section>
+<script>if(location.hash==="#videolar")location.replace("/videolar/");</script>
+<noscript><p class="blok-links" id="videolar"><a class="btn btn-line" href="/videolar/">Video arşivi →</a></p></noscript>
 
 <section class="blok tek" aria-label="Acıpayam Dünü Bugünü söyleşileri">
   <a class="kart" href="/acipayam-dunu-bugunu/">
@@ -1435,6 +1431,21 @@ def radyo_paylas(n):
             f'<a href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener">Facebook</a>'
             f'<a href="https://x.com/intent/post?text={t}&url={u}" target="_blank" rel="noopener">X</a>'
             f'<button type="button" data-kopya="{url}">Bağlantıyı kopyala</button></p>')
+
+
+def build_videolar():
+    """Ana sayfadaki video arşivinin tamamını tek sayfada göster."""
+    videos = HOME["videos"]
+    items = "".join(f'<li id="video-{E(v["id"])}">{yt(v["id"], v["title"])}</li>' for v in videos)
+    body = (page_hero(f"Görüntü arşivi · {len(videos)} video", "Videolar",
+                      "ACIPAYAM.com arşivinden eski videolar, etkinlikler, müzik ve memleket görüntüleri.")
+            + '<div class="page-body video-arsivi"><label class="search"><span>Videolarda ara</span>'
+              '<input type="search" data-filter-list="#video-listesi" placeholder="Video başlığı, yer, yıl…"></label>'
+            + f'<ul class="videos" id="video-listesi">{items}</ul>'
+              '<p class="blok-links"><a class="btn btn-line" href="https://www.youtube.com/@memleketkokusu" rel="noopener">Memleket Kokusu YouTube kanalı</a></p>'
+              '</div>')
+    write("/videolar/", layout("/videolar/", "Videolar", body,
+                              desc=f"ACIPAYAM.com görüntü arşivinden {len(videos)} video bir arada.", style="--book:#1f3557"))
 
 
 def build_radyo():
@@ -1935,6 +1946,7 @@ def main():
     build_dunu()
     build_radyo()
     build_radyo_calar()
+    build_videolar()
     build_foto()
     build_uye_arsivi()
     build_sehit()
