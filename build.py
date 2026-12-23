@@ -12,6 +12,7 @@ import os
 import shutil
 from pathlib import Path
 from uye_archive import read_selection, sections
+from album_admin import get_state as album_state, write_panel as write_album_panel, local_photo_id
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -1551,9 +1552,8 @@ def build_foto():
     # One catalog for the old member submissions, using the current visibility settings.
     if (DATA / "uye-arsivi.json").is_file():
         archive = J("uye-arsivi.json")
-        _, _, hidden = read_selection(DATA, archive)
-        active = [(g, n, [r for r in rows if r[0] not in hidden]) for g,n,rows in sections(archive)]
-        active = [(g,n,rows) for g,n,rows in active if rows]
+        state, source, _, _, _ = album_state(DATA, archive)
+        active = [(a["group"], a["id"], [source[i] for i in a["ids"]]) for a in state if a["ids"] and not a.get("deleted") and a["id"]!=0]
         member_count = sum(len(rows) for _,_,rows in active)
         if active:
             first = active[0][2]
@@ -1634,6 +1634,11 @@ def build_foto():
 
     # Contemporary gallery, retained as its own album.
     photos = f["photos"]
+    today_name="Bugünün Acıpayam’ı"
+    if (DATA / "uye-arsivi.json").is_file():
+        today=next(a for a in state if a["id"]==0)
+        today_name=today["name"]
+        photos=[x for x in photos if local_photo_id(x["src"]) in today["ids"] and not today.get("deleted")]
     items = "".join(
         f'<li><button type="button" class="zoom" data-full="{x["src"]}" data-label="{E(x["title"])} · {E(x["place"])}" '
         f'aria-label="{E(x["title"])}: büyüt"><img src="{x["src"]}" alt="{E(x["title"])}, {E(x["place"])}" width="{x["w"]}" height="{x["h"]}" loading="lazy">'
@@ -1641,10 +1646,10 @@ def build_foto():
         f'<p class="foto-meta">{E(x["place"])}{" · " + E(x["note"]) if x.get("note") else ""}{" · Fotoğraf: " + E(x["by"]) if x.get("by") else ""}</p></li>'
         for x in photos)
     if photos:
-        categories.append(card("Bugünün Acıpayam’ı",today_path,photos[0]["src"],
+        categories.append(card(today_name,today_path,photos[0]["src"],
                                f"1 albüm · {len(photos)} fotoğraf","Gelenekler ve günümüz", "bugunun-acipayami"))
         total_albums += 1
-        page(today_path, "Fotoğraf arşivleri", "Bugünün Acıpayam’ı", f"{len(photos)} fotoğraf",
+        page(today_path, "Fotoğraf arşivleri", today_name, f"{len(photos)} fotoğraf",
              f'<ul class="foto-grid" data-zoom-group>{items}</ul>')
 
     cta = f'<div class="foto-cta"><h2>Albüme fotoğraf ekleyin</h2><p>Fotoğrafın nerede, hangi yıl ve kim tarafından çekildiğini de yazın.</p><p class="actions">{wa_btn("WhatsApp’tan gönderin", "Fotoğraf albümü")}</p></div>'
@@ -1667,22 +1672,28 @@ def build_uye_arsivi():
         124, 490, 819, 1199, 1749, 1981, 2361, 2534,
         199, 548, 1187, 1390, 1611, 1965, 2598, 2712,
     )
-    enabled, generation, hidden = read_selection(DATA, archive)
+    state, source, hidden, _, _ = album_state(DATA, archive)
+    write_album_panel(OUT, DATA, archive)
     albums, groups = [], {}
-    for group, no, original in sections(archive):
-        entries = [r for r in original if r[0] not in hidden]
-        for n, full, small, _, _ in original:
-            if n in hidden:
-                (OUT / "img/uye-arsivi/buyuk" / full).unlink(missing_ok=True)
-                (OUT / "img/uye-arsivi/onizleme" / small).unlink(missing_ok=True)
-        cover = next((r for r in entries if no <= len(covers) and r[0] == covers[no - 1]), entries[0] if entries else None)
-        a = dict(no=no, label=f"Albüm {no:02d}", path=f"{base}album-{no:02d}/", rows=entries, original=original, cover=cover)
+    for n in hidden:
+        if n<0:continue
+        _, full, small, _, _ = source[n]
+        (OUT / "img/uye-arsivi/buyuk" / full).unlink(missing_ok=True)
+        (OUT / "img/uye-arsivi/onizleme" / small).unlink(missing_ok=True)
+    for entry in state:
+        no, group = entry["id"], entry["group"]
+        entries=[source[i] for i in entry["ids"]]
+        if entry.get("deleted") or no==0:
+            continue
+        cover = next((r for r in entries if no <= len(covers) and r[0] == covers[no-1]), entries[0] if entries else None)
+        a = dict(no=no, label=entry["name"], path=f"{base}album-{no:02d}/", rows=entries, cover=cover)
         assert len(entries) <= 100
         albums.append(a)
         groups.setdefault(group, []).append(a)
-    parts = [(group, rows, groups[group]) for group, rows in archive.items() if group in groups]
-    headings = [(group, [a for a in section if a["rows"]]) for group, _, section in parts]
+    headings = [(group, [a for a in section if a["rows"]]) for group,section in groups.items()]
     headings = [(group, section) for group, section in headings if section]
+    def group_anchor(group):
+        return re.sub(r"[\s]+", "-", str(group))
 
     def thumb(r, *, cover=False, eager=False):
         no, _, small, w, h = r
@@ -1711,14 +1722,13 @@ def build_uye_arsivi():
     total = sum(len(a["rows"]) for a in albums)
     visible_album_count = sum(len(section) for _, section in headings)
     jump = '<nav class="uye-gez blok-links" aria-label="Arşiv bölümleri">' + "".join(
-        f'<a class="btn btn-line" href="#bolum-{E(group)}">Bölüm {E(group)}</a>' for group, _ in headings) + '</nav>'
+        f'<a class="btn btn-line" href="#bolum-{E(group_anchor(group))}">Bölüm {E(group)}</a>' for group, _ in headings) + '</nav>'
     body = page_hero("2004–2014", title, f"{visible_album_count} albüm · {total:,} fotoğraf".replace(",", "."))
     body += '<div class="page-body uye-arşiv" data-uye-catalog><p class="blok-links"><a class="btn btn-line" href="/fotograflar/">← Tüm fotoğraf arşivleri</a></p>' + jump
-    if enabled:
-        body += f'<p class="uye-secim" data-uye-catalog-note hidden>Düzenlemek istediğin albümü aç.</p><script defer src="/assets/uye-duzenle.js?v={ASSET_V}"></script>'
+    body += '<script>if(new URLSearchParams(location.search).get("duzenle")==="1")location.replace("/album-yonetimi/");</script>'
     for group, section in headings:
-        body += (f'<section class="uye-bolum" id="bolum-{E(group)}" aria-labelledby="uye-bolum-{E(group)}">'
-                 f'<h2 id="uye-bolum-{E(group)}">Bölüm {E(group)} <small>{len(section)} albüm</small></h2>'
+        body += (f'<section class="uye-bolum" id="bolum-{E(group_anchor(group))}" aria-labelledby="uye-bolum-{E(group_anchor(group))}">'
+                 f'<h2 id="uye-bolum-{E(group_anchor(group))}">Bölüm {E(group)} <small>{len(section)} albüm</small></h2>'
                  f'<ul class="uye-kartlar">{"".join(album_card(a) for a in section)}</ul></section>')
     body += '<p class="eski-lead">Albüm ve fotoğraf numaraları arşivde gezinmek içindir; çekim sırasını veya tarihini göstermez.</p>'
     body += '<p class="blok-links"><a class="btn btn-line" href="/fotograflar/">Fotoğraf arşivine dön</a></p></div>'
@@ -1727,41 +1737,29 @@ def build_uye_arsivi():
     for i, a in enumerate(albums):
         path = a["path"]
         grid = ''.join(photo(r) for r in a["rows"])
-        edit = ""
-        if enabled and a["rows"]:
-            edit = f'''<section class="uye-secim" data-uye-editor data-uye-album="{a["no"]}" data-uye-generation="{generation}" hidden>
-              <h2>Albüm düzenleme</h2>
-              <p>Seçmek veya seçimden çıkarmak için fotoğrafa dokun.</p>
-              <p aria-live="polite" data-uye-count></p>
-              <div class="uye-gez blok-links">
-                <button class="btn btn-line" type="button" data-uye-all>Tümünü seç</button>
-                <button class="btn btn-line" type="button" data-uye-clear>Seçimi temizle</button>
-                <button class="btn" type="button" data-uye-submit>Seçilenleri yayından kaldır</button>
-                <a class="btn btn-line" href="{path}" data-uye-quit>Seçimden çık</a>
-              </div>
-              <dialog class="uye-onay" aria-label="Yayından kaldırmayı onayla">
-                <h2>Yayından kaldır</h2>
-                <p><strong data-uye-confirm-count></strong> fotoğrafı yayından kaldırmak için GitHub’da kaydet. Asıl dosyalar silinmez.</p>
-                <div class="uye-gez blok-links">
-                  <a class="btn" href="#" data-uye-github>GitHub’da kaydet</a>
-                  <button class="btn btn-line" type="button" data-uye-cancel>Vazgeç</button>
-                </div>
-              </dialog>
-            </section><script defer src="/assets/uye-duzenle.js?v={ASSET_V}"></script>'''
+        edit = f'<script>if(new URLSearchParams(location.search).get("duzenle")==="1")location.replace("/album-yonetimi/?album={a["no"]}");</script>'
         empty = '<p class="eski-lead">Bu albümde yayında fotoğraf bulunmuyor.</p>' if not a["rows"] else ''
         block = (page_hero("Acıpayam.com Üye Arşivi · 2004–2014", a["label"], f'{len(a["rows"])} fotoğraf')
                  + '<div class="page-body uye-arşiv">' + navigation(i) + edit + empty
                  + f'<ul class="eski-grid uye-fotolar" data-zoom-group>{grid}</ul>{navigation(i)}</div>')
         write(path, layout(path, f'{a["label"]} · Üye Fotoğraf Arşivi', block, desc=lead, style="--book:#1f3557"))
 
+    for gone in state:
+        if not gone.get("deleted") or gone["id"]==0:
+            continue
+        path=f'{base}album-{gone["id"]:02d}/'
+        dest=OUT/path.lstrip("/")/"index.html"
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_text(f'<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={base}"><title>Albüm yayından kaldırıldı</title><p><a href="{base}">Albüm arşivine dön</a></p>',encoding="utf-8")
+
     # The original four paginated entry points continue opening the appropriate part of the archive.
-    for group, rows, section in parts:
+    indexed = {r[0]: a["path"] for a in albums for r in a["rows"]}
+    for group, rows in archive.items():
         old_pages = math.ceil(len(rows) / 48)
-        indexed = {r[0]: a["path"] for a in section for r in a["original"]}
         for pg in range(1, old_pages + 1):
             old = f"{base}{group}/" + (f"sayfa-{pg}/" if pg > 1 else "")
             n = rows[(pg - 1) * 48][0]
-            target = f"{indexed[n]}#uye-foto-{n:04d}"
+            target = f"{indexed[n]}#uye-foto-{n:04d}" if n in indexed else base
             dest = OUT / old.lstrip("/") / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(f'<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="robots" content="noindex">'
@@ -1845,7 +1843,7 @@ def write_search_index():
         rel = "/" + str(f.parent.relative_to(OUT)).replace("\\", "/")
         rel = "/" if rel == "/." else rel + "/"
         t = f.read_text(encoding="utf-8")
-        if 'http-equiv="refresh"' in t or rel.endswith("/pdf/") or rel == "/ara/":
+        if 'http-equiv="refresh"' in t or rel.endswith("/pdf/") or rel in ("/ara/", "/album-yonetimi/"):
             continue
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)
         title = _strip(h1.group(1)) if h1 else ""
