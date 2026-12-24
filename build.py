@@ -739,7 +739,7 @@ ED_BOOKS = [
      "base": "/hatirla-ey-denizli/", "tag": "Araştırma kitabı · Eski Denizli", "soon": False,
      "summary": "25 bölüm, 721 sayfa. Eski Denizli’nin ortak hafızası, 24 Aralık 2026’da ücretsiz dijital kitap olarak yayımlandı.",
      "external": "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli",
-     "detail": "https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/"},
+     "detail": "/hatirla-ey-denizli/"},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "cover": "https://mustafaunal.tr/img/kapak/eski-denizli-ortak-hafiza.webp",
      "base": "/eski-denizli-ortak-hafiza/", "tag": "Fotoğraf albümü · Eski Denizli", "soon": True,
@@ -753,6 +753,12 @@ def build_ed_books():
         live = not b.get("soon")
         state = "Yayında" if live else "Hazırlanıyor"
         status = '<p class="status-box"><b style="color:#237a42">Yayında</b> · Ücretsiz dijital sürüm · 721 sayfa.</p>' if live else '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
+        if live:
+            body = (page_hero("Eski Denizli · Yayında", b["title"], b["summary"])
+                + f'<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div>{cover(b)}<img src="https://eskidenizli.com/img/hatirla-ey-denizli-arka.webp?v=20261224" alt="Hatırla Ey Denizli arka kapağı" style="display:block;max-width:100%;height:auto;margin-top:.7rem" loading="lazy"></div><div><p class="koy-yazar"><span>Yayına hazırlayan</span><b>{E(b["author"])}</b></p>'
+                + status + '<p>Denizli’nin mahalleleri, sokakları, okulları, fabrikaları ve ulaşım tarihi. Fotoğraflar, belgeler ve araştırmalarla hazırlanan 25 bölümlük ücretsiz dijital kitap.</p><p class="blok-links"><a class="btn" href="/api/kitap-hatirla">Çevrimiçi oku</a> <a class="btn btn-line" href="/api/kitap-hatirla?download=web">Web PDF indir (88 MB)</a> <a class="btn btn-line" href="/api/kitap-hatirla?download=full">Tam kalite PDF indir (120 MB)</a></p><p>Kapak: Lise Caddesi, 1965–1966. Türkay Arkadaş arşivi.</p><p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
+            write(b["base"], layout(b["base"], b["title"], body, desc=b["summary"], style="--book:#1f3557"))
+            continue
         body = (page_hero("Eski Denizli · " + state, b["title"], b["summary"])
                 + f'<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında">'
                 f'<div>{cover(b)}</div><div><p class="koy-yazar"><span>Yayına hazırlayan</span><b>{E(b["author"])}</b></p>'
@@ -877,7 +883,7 @@ def build_home():
     <p style="color:#27834e;font-weight:700;margin:0 0 .4rem">YAYINDA · 25 bölüm · 721 sayfa</p>
     <h3 id="hatirla-film-baslik" style="margin:0 0 .65rem">Hatırla Ey Denizli · Kitap tanıtımı</h3>
     <video controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto;background:#171b1c;border-radius:.4rem" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" aria-label="Hatırla Ey Denizli sesli tanıtım videosu"><source src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video>
-    <p style="margin:.65rem 0"><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p>
+    <p style="margin:.65rem 0"><a href="/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p>
   </section>
   <ul class="bks">{cards}</ul>
 </section>
