@@ -873,6 +873,12 @@ def build_home():
   <header class="blok-head"><h2 id="kitaplar-b">Kitaplarımız <small class="blok-alt-b">Acıpayam Kültür Yayınları</small></h2>
     <p>Acıpayam Kültür Yayınları ve Eski Denizli’nin eserleri. Yayındaki kitaplar bölüm bölüm okunur, PDF olarak indirilir, kimi sesli dinlenir.</p></header>
   <style>#kitaplar .bk-ribbon.is-live {{ background:#e2f2db; color:#205d31 !important; }}</style>
+  <section class="ed-kitap" id="hatirla-ey-denizli-tanitim" aria-labelledby="hatirla-film-baslik" style="max-width:740px;margin:1.2rem 0 1.8rem;padding:1rem 0">
+    <p style="color:#27834e;font-weight:700;margin:0 0 .4rem">YAYINDA · 25 bölüm · 721 sayfa</p>
+    <h3 id="hatirla-film-baslik" style="margin:0 0 .65rem">Hatırla Ey Denizli · Kitap tanıtımı</h3>
+    <video controls playsinline preload="metadata" width="1280" height="720" style="display:block;width:100%;height:auto;background:#171b1c;border-radius:.4rem" poster="https://eskidenizli.com/img/hatirla-ey-denizli-3b.webp?v=20261224" aria-label="Hatırla Ey Denizli sesli tanıtım videosu"><source src="https://eskidenizli.com/filmler/hatirla-ey-denizli-tanitim.mp4" type="video/mp4"></video>
+    <p style="margin:.65rem 0"><a href="https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/">Kitabı oku ve indir →</a></p>
+  </section>
   <ul class="bks">{cards}</ul>
 </section>
 
