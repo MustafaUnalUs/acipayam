@@ -366,7 +366,8 @@ def audio(src, label):
 
 
 def cover(book, cls="", lazy=True):
-    return (f'<img class="cover-img {cls}" src="{book["cover"]}?v=6" alt="{E(book["title"])} kapağı" width="400" height="620"'
+    url = book["cover"] if "?" in book["cover"] else book["cover"] + "?v=6"
+    return (f'<img class="cover-img {cls}" src="{url}" alt="{E(book["title"])} kapağı" width="400" height="620"'
             f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>')
 
 
@@ -734,9 +735,9 @@ def sign(href, icon, title, sub):
 
 ED_BOOKS = [
     {"slug": "hatirla-ey-denizli", "title": "Hatırla Ey Denizli", "author": "Mustafa Ünal",
-     "cover": "https://mustafaunal.tr/img/kapak/hatirla-ey-denizli.webp",
-     "base": "/hatirla-ey-denizli/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
-     "summary": "Eski Denizli araştırma dosyaları; fotoğraflar, belgeler ve tanıklıklarla.",
+     "cover": "https://eskidenizli.com/img/hatirla-ey-denizli-on.webp?v=20261224",
+     "base": "/hatirla-ey-denizli/", "tag": "Araştırma kitabı · Eski Denizli", "soon": False,
+     "summary": "25 bölüm, 721 sayfa. Eski Denizli’nin ortak hafızası, 24 Aralık 2026’da ücretsiz dijital kitap olarak yayımlandı.",
      "external": "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli",
      "detail": "https://mustafaunal.tr/kitaplar/hatirla-ey-denizli/"},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
@@ -749,12 +750,14 @@ ED_BOOKS = [
 
 def build_ed_books():
     for b in ED_BOOKS:
-        body = (page_hero("Eski Denizli · Hazırlanıyor", b["title"], b["summary"])
+        live = not b.get("soon")
+        state = "Yayında" if live else "Hazırlanıyor"
+        status = '<p class="status-box"><b style="color:#237a42">Yayında</b> · Ücretsiz dijital sürüm · 721 sayfa.</p>' if live else '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
+        body = (page_hero("Eski Denizli · " + state, b["title"], b["summary"])
                 + f'<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında">'
                 f'<div>{cover(b)}</div><div><p class="koy-yazar"><span>Yayına hazırlayan</span><b>{E(b["author"])}</b></p>'
-                '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
-                f'<p class="blok-links"><a class="btn" href="{E(b["external"])}" rel="noopener">Eski Denizli’deki yayın bilgisi →</a>'
-                f'<a class="btn btn-line" href="{E(b["detail"])}" rel="noopener">Kitabın sayfası</a></p>'
+                + status + f'<p class="blok-links"><a class="btn" href="{E(b["detail"])}" rel="noopener">{"Kitabı oku ve indir →" if live else "Kitabın sayfası"}</a>'
+                f'<a class="btn btn-line" href="{E(b["external"])}" rel="noopener">Eski Denizli’deki yayın bilgisi</a></p>'
                 f'<p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
         write(b["base"], layout(b["base"], b["title"], body, desc=b["summary"], style="--book:#1f3557"))
 
@@ -765,7 +768,7 @@ def build_home():
     radyo = J("radyo.json")
     mem = h["memorial"]
     signs = "".join([
-        sign("#kitaplar", "kitap", "Kitaplarımız", f"{len(BOOKS)+len(SOONS)+len(ED_BOOKS)} kitap · {len(BOOKS)} yayında"),
+        sign("#kitaplar", "kitap", "Kitaplarımız", f"{len(BOOKS)+len(SOONS)+len(ED_BOOKS)} kitap · {len(BOOKS)+sum(not b.get("soon") for b in ED_BOOKS)} yayında"),
         sign("#koyler", "koy", "Köyler", f"56 mahalle, {len(SABIT['interviews'])} görüşme, harita"),
         sign("/acipayam-dunu-bugunu/", "soylesi", "Söyleşiler", f"Acıpayam Dünü Bugünü, {len(dunu['episodes'])} bölüm"),
         sign("/sehit-bilgi-kapisi/", "sehit", "Şehitler", f"{mem['stat']} kayıt, {ACP_SEHIT}'i Acıpayam'dan"),
@@ -786,7 +789,8 @@ def build_home():
         tag = b.get("tag") or b.get("seri_ad") or ("Sözlü tarih" if slug == "bana-koyunu-anlat" else "Bağımsız eser" if slug == "gonul-dostu" else "Hatıra kitabı")
         soon = b.get("soon")
         badge = '<span class="bk-ribbon">Hazırlanıyor</span>' if soon else '<span class="bk-ribbon is-live">Yayında</span>'
-        cards += (f'<li class="bk{" is-soon" if soon else ""}"><a href="{b["base"]}">'
+        target = b["detail"] if slug == "hatirla-ey-denizli" else b["base"]
+        cards += (f'<li class="bk{" is-soon" if soon else ""}"><a href="{target}">'
                   f'<span class="bk-cover">{cover(b)}{badge}</span>'
                   f'<span class="bk-tag">{E(tag)}</span><span class="bk-t">{E(b["title"])}</span>'
                   f'<span class="bk-a">{E(b["author"])}</span></a></li>')
