@@ -52,6 +52,8 @@ def minutes(words):
 def tr_title(s):
     """TAMAMI BÜYÜK başlıkları okunur hâle getirir (Türkçe i/ı kuralıyla)."""
     s = plain(s)
+    if s in ("OPPSS! REPAIR", "NUH_BACKUP.ZIP"):
+        return s
     if s.upper() != s:
         return s
     small = {"VE", "İLE", "DE", "DA", "Mİ", "MI", "MU", "MÜ", "Kİ", "YA"}
@@ -528,7 +530,7 @@ def listen_section(book):
         tracks = f'<h3 class="toc-part">Bölüm bölüm dinle</h3><ol class="toc tracks">{items}</ol>'
     label = "Kitabın tamamı" + (" · " + book["audio_len"] if book.get("audio_len") else "")
     return (f'<section class="panel" id="dinle"><h2>Sesli kitap</h2>'
-            f'<p class="muted">Ses kaydı kitabın ilk yayımlanan sürümünden hazırlandı; metinde sonradan yapılan düzeltmeler kayda yansımamış olabilir.</p>'
+            f'<p class="muted">{"Bu ses kaydı önceki sürüme aittir (48:01). PDF ve çevrimiçi okuma metni 25 Aralık 2026 tarihinde güncellendi. Yeni ses kaydı hazırlanacak." if book["slug"] == "uslu-dusler" else "Ses kaydı kitabın ilk yayımlanan sürümünden hazırlandı; metinde sonradan yapılan düzeltmeler kayda yansımamış olabilir."}</p>'
             f'{audio(book["audio"], label)}{tracks}</section>')
 
 
@@ -606,7 +608,7 @@ def listen_box(book, title):
     src, sec = t
     return (f'<figure class="dinle-kutu"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/>'
             f'<rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>'
-            f'<span>Bu bölümü dinleyin</span><small>{sec // 60}:{sec % 60:02d} · sesli kitap</small></figcaption>'
+            f'<span>{"Önceki sürümün ses kaydı" if book["slug"] == "uslu-dusler" else "Bu bölümü dinleyin"}</span><small>{sec // 60}:{sec % 60:02d} · {"önceki sürüm" if book["slug"] == "uslu-dusler" else "sesli kitap"}</small></figcaption>'
             f'<audio controls preload="none" src="{html.escape(src)}"{extra}></audio></figure>')
 
 
