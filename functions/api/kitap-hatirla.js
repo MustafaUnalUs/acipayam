@@ -1,5 +1,5 @@
 // Stream the same immutable release from this site's own domain; supports range requests.
-const BASE = 'https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-24/';
+const BASE = 'https://github.com/MustafaUnalUs/eskidenizli/releases/download/hatirla-ey-denizli-2026-12-25/';
 export async function onRequest(context) {
   const req = context.request;
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', {status:405, headers:{Allow:'GET, HEAD'}});
@@ -15,7 +15,7 @@ export async function onRequest(context) {
   for (const h of ['Content-Length','Content-Range','Accept-Ranges','ETag','Last-Modified']) if(upstream.headers.has(h)) out.set(h,upstream.headers.get(h));
   out.set('Content-Type','application/pdf');
   out.set('Content-Disposition',(mode === 'full' || mode === 'web' ? 'attachment' : 'inline') + '; filename="' + name + '"');
-  out.set('Cache-Control','public, max-age=3600');
+  out.set('Cache-Control','public, max-age=300');
   out.set('Accept-Ranges','bytes');
   out.set('X-Content-Type-Options','nosniff');
   return new Response(req.method === 'HEAD' ? null : upstream.body,{status:upstream.status,headers:out});
