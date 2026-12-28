@@ -192,6 +192,8 @@ def og_slug(path):
     """Paylaşım kartı: sayfa bir kitaba aitse o kitabın kartı; radyo sayfalarında radyo kartı."""
     if path.startswith(("/radyo-arsivi/", "/radyo-calar/")):
         return "radyo"
+    if path.startswith("/denizlinin-iz-birakan-sahsiyetleri/"):
+        return "denizlinin-iz-birakan-sahsiyetleri"
     for b in BOOKS + SOONS:
         if path.startswith(b["base"]):
             return b["slug"]
@@ -742,6 +744,9 @@ ED_BOOKS = [
      "summary": "29 bölüm, 713 sayfa. Eski Denizli’nin ortak hafızası, 24 Aralık 2026’da ücretsiz dijital kitap olarak yayımlandı; 27 Aralık 2026’da güncellendi.",
      "external": "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli",
      "detail": "/hatirla-ey-denizli/"},
+    {"slug": "denizlinin-iz-birakan-sahsiyetleri", "title": "Denizli’nin İz Bırakan Şahsiyetleri", "author": "Mustafa Ünal",
+     "cover": "https://eskidenizli.com/img/sahsiyetler-on-20261229.webp", "base": "/denizlinin-iz-birakan-sahsiyetleri/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
+     "summary": "Antik çağdan günümüze Denizli’ye iz bırakmış insanların yaşam öyküleri; arşiv fotoğrafları, belgeler, yazılı kaynaklar ve yerel tanıklıklarla. Hatırla Ey Denizli’nin tamamlayıcı eseri.", "external": "https://eskidenizli.com/kitaplik/#denizlinin-iz-birakan-sahsiyetleri", "detail": "/denizlinin-iz-birakan-sahsiyetleri/", "sahsiyet_project": True},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "cover": "https://mustafaunal.tr/img/kapak/eski-denizli-ortak-hafiza.webp",
      "base": "/eski-denizli-ortak-hafiza/", "tag": "Fotoğraf albümü · Eski Denizli", "soon": True,
@@ -755,6 +760,11 @@ def build_ed_books():
         live = not b.get("soon")
         state = "Yayında" if live else "Hazırlanıyor"
         status = '<p class="status-box"><b style="color:#237a42">Yayında</b> · Ücretsiz dijital sürüm · 29 bölüm · 713 sayfa · 17 × 24 cm · 27 Aralık 2026.</p>' if live else '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
+        if b.get("sahsiyet_project"):
+            body = (page_hero("Eski Denizli · Hazırlanıyor", b["title"], b["summary"])
+                + '<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start"><figure style="margin:0"><a href="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp"><img src="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp" alt="Denizli’nin İz Bırakan Şahsiyetleri ön kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Ön kapak</figcaption></figure><figure style="margin:0"><a href="https://eskidenizli.com/img/sahsiyetler-arka-20261229.webp"><img src="https://eskidenizli.com/img/sahsiyetler-arka-20261229.webp" alt="Denizli’nin İz Bırakan Şahsiyetleri arka kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Arka kapak</figcaption></figure></div></div><div><p class="koy-yazar"><span>Yazar</span><b>Mustafa Ünal</b></p><p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p><p>İlk basılı baskıya kadar canlı dijital kitap olarak geliştirilecek; güncel seçki yeni doğrulanmış isimlerle genişleyecek. Güncel seçki: 259 şahsiyet.</p><p>Şimdilik yalnızca kapaklar ve tanıtım yayımlanıyor.</p><p><a href="https://eskidenizli.com/kitaplik/#denizlinin-iz-birakan-sahsiyetleri">Eski Denizli’deki yayın bilgisi</a></p><section aria-label="30 saniyelik sesli tanıtım" style="margin:1.2rem auto;max-width:440px"><h3 style="margin:0 0 .65rem;font-size:1.1rem">30 saniyelik sesli tanıtım</h3><video controls playsinline preload="none" width="1080" height="1920" poster="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#101a20;border-radius:.35rem" aria-label="Denizli’nin İz Bırakan Şahsiyetleri tanıtım videosu"><source src="https://eskidenizli.com/filmler/denizli-sahsiyetleri-tanitim-20261229.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video></section><p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
+            write(b["base"], layout(b["base"], b["title"], body, desc=b["summary"], style="--book:#1f3557"))
+            continue
         if live:
             body = (page_hero("Eski Denizli · Yayında", b["title"], b["summary"])
                 + f'<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div>{cover(b)}<img src="https://eskidenizli.com/img/hatirla-ey-denizli-arka-20261227-713.png" alt="Hatırla Ey Denizli arka kapağı" style="display:block;max-width:100%;height:auto;margin-top:.7rem" loading="lazy"></div><div><p class="koy-yazar"><span>Yayına hazırlayan</span><b>{E(b["author"])}</b></p>'
@@ -789,7 +799,7 @@ def build_home():
     # Eight Acıpayam titles plus two sister-site research publications.
     order = ["bana-koyunu-anlat", "kelekcide-yasamak", "icimde-kalan-cocuk", "karanlik-odada-yedi-ay",
              "uslu-dusler", "adi-konmamis-islere-don-bicen-adam", "gonul-dostu", "uslu-dimag",
-             "hatirla-ey-denizli", "eski-denizli-ortak-hafiza"]
+             "hatirla-ey-denizli", "denizlinin-iz-birakan-sahsiyetleri", "eski-denizli-ortak-hafiza"]
     allb = {b["slug"]: b for b in BOOKS + SOONS + ED_BOOKS}
     cards = ""
     for slug in order:
