@@ -192,8 +192,8 @@ def og_slug(path):
     """Paylaşım kartı: sayfa bir kitaba aitse o kitabın kartı; radyo sayfalarında radyo kartı."""
     if path.startswith(("/radyo-arsivi/", "/radyo-calar/")):
         return "radyo"
-    if path.startswith("/denizlinin-iz-birakan-sahsiyetleri/"):
-        return "denizlinin-iz-birakan-sahsiyetleri"
+    if path.startswith("/denizlinin-insan-hafizasi/"):
+        return "denizlinin-insan-hafizasi"
     for b in BOOKS + SOONS:
         if path.startswith(b["base"]):
             return b["slug"]
@@ -214,6 +214,8 @@ def wa_btn(label="WhatsApp’tan yazın", konu="", cls="btn btn-wa"):
 
 def layout(path, title, body, desc="", cls="", style=""):
     full = title if "ACIPAYAM" in title else f"{title} · ACIPAYAM.com"
+    new_book_og = path.startswith("/denizlinin-insan-hafizasi/")
+    og_image = "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261230.webp" if new_book_og else f"{ORIGIN}/img/paylas/{og_slug(path) or 'acipayam'}-v4.jpg"
     nav = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) and not h.startswith("/#") else ""}>{t}</a>'
         for h, t in NAV)
@@ -231,9 +233,9 @@ def layout(path, title, body, desc="", cls="", style=""):
 <meta property="og:site_name" content="ACIPAYAM.com">
 <meta property="og:url" content="{ORIGIN}{path}">
 <meta property="og:description" content="{E(desc or 'Eskiyi arşivliyoruz, yeniyi eskitiyoruz. Acıpayam’ın ortak hafızası: kitaplar, köyler, sözlü tarih, radyo. Hepsi ücretsiz.')}">
-<meta property="og:image" content="{ORIGIN}/img/paylas/{og_slug(path) or 'acipayam'}-v4.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="{og_image}">
+{"" if new_book_og else '<meta property="og:image:width" content="1200">'}
+{"" if new_book_og else '<meta property="og:image:height" content="630">'}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1924">
 <script>(function(){{var t;try{{t=localStorage.getItem("tema")}}catch(e){{}}if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}})()</script>
@@ -744,9 +746,9 @@ ED_BOOKS = [
      "summary": "29 bölüm, 713 sayfa. Eski Denizli’nin ortak hafızası, 24 Aralık 2026’da ücretsiz dijital kitap olarak yayımlandı; 27 Aralık 2026’da güncellendi.",
      "external": "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli",
      "detail": "/hatirla-ey-denizli/"},
-    {"slug": "denizlinin-iz-birakan-sahsiyetleri", "title": "Denizli’nin İz Bırakan Şahsiyetleri", "author": "Mustafa Ünal",
-     "cover": "https://eskidenizli.com/img/sahsiyetler-on-20261229.webp", "base": "/denizlinin-iz-birakan-sahsiyetleri/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
-     "summary": "Antik çağdan günümüze Denizli’ye iz bırakmış insanların yaşam öyküleri; arşiv fotoğrafları, belgeler, yazılı kaynaklar ve yerel tanıklıklarla. Hatırla Ey Denizli’nin tamamlayıcı eseri.", "external": "https://eskidenizli.com/kitaplik/#denizlinin-iz-birakan-sahsiyetleri", "detail": "/denizlinin-iz-birakan-sahsiyetleri/", "sahsiyet_project": True},
+    {"slug": "denizlinin-insan-hafizasi", "title": "Denizli’nin İnsan Hafızası", "author": "Mustafa Ünal",
+     "cover": "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261230.webp", "base": "/denizlinin-insan-hafizasi/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
+     "summary": "Yapay zekâ çağında son organik Denizlililer.", "external": "https://eskidenizli.com/kitaplik/#denizlinin-insan-hafizasi", "detail": "/denizlinin-insan-hafizasi/", "sahsiyet_project": True},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "cover": "https://mustafaunal.tr/img/kapak/eski-denizli-ortak-hafiza.webp",
      "base": "/eski-denizli-ortak-hafiza/", "tag": "Fotoğraf albümü · Eski Denizli", "soon": True,
@@ -762,7 +764,7 @@ def build_ed_books():
         status = '<p class="status-box"><b style="color:#237a42">Yayında</b> · Ücretsiz dijital sürüm · 29 bölüm · 713 sayfa · 17 × 24 cm · 27 Aralık 2026.</p>' if live else '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
         if b.get("sahsiyet_project"):
             body = (page_hero("Eski Denizli · Hazırlanıyor", b["title"], b["summary"])
-                + '<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start"><figure style="margin:0"><a href="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp"><img src="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp" alt="Denizli’nin İz Bırakan Şahsiyetleri ön kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Ön kapak</figcaption></figure><figure style="margin:0"><a href="https://eskidenizli.com/img/sahsiyetler-arka-20261229.webp"><img src="https://eskidenizli.com/img/sahsiyetler-arka-20261229.webp" alt="Denizli’nin İz Bırakan Şahsiyetleri arka kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Arka kapak</figcaption></figure></div></div><div><p class="koy-yazar"><span>Yazar</span><b>Mustafa Ünal</b></p><p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p><p>İlk basılı baskıya kadar canlı dijital kitap olarak geliştirilecek; güncel seçki yeni doğrulanmış isimlerle genişleyecek. Güncel seçki: 259 şahsiyet.</p><p>Şimdilik yalnızca kapaklar ve tanıtım yayımlanıyor.</p><p><a href="https://eskidenizli.com/kitaplik/#denizlinin-iz-birakan-sahsiyetleri">Eski Denizli’deki yayın bilgisi</a></p><section aria-label="30 saniyelik sesli tanıtım" style="margin:1.2rem auto;max-width:440px"><h3 style="margin:0 0 .65rem;font-size:1.1rem">30 saniyelik sesli tanıtım</h3><video controls playsinline preload="none" width="1080" height="1920" poster="https://eskidenizli.com/img/sahsiyetler-on-20261229.webp" style="display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#101a20;border-radius:.35rem" aria-label="Denizli’nin İz Bırakan Şahsiyetleri tanıtım videosu"><source src="https://eskidenizli.com/filmler/denizli-sahsiyetleri-tanitim-20261229.mp4" type="video/mp4">Tarayıcınız video oynatmayı desteklemiyor.</video></section><p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
+                + '<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start"><figure style="margin:0"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261230.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261230.webp" alt="Denizli’nin İnsan Hafızası ön kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Ön kapak</figcaption></figure><figure style="margin:0"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261230.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261230.webp" alt="Denizli’nin İnsan Hafızası arka kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Arka kapak</figcaption></figure></div></div><div><p class="koy-yazar"><span>Yazar</span><b>Mustafa Ünal</b></p><p class="status-box"><b>Hazırlanıyor</b> · 1 Ocak 2027.</p><p>Şimdilik yalnızca ön ve arka kapaklar yayımlanıyor.</p><p><a href="https://eskidenizli.com/kitaplik/#denizlinin-insan-hafizasi">Eski Denizli’deki yayın bilgisi</a></p><p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
             write(b["base"], layout(b["base"], b["title"], body, desc=b["summary"], style="--book:#1f3557"))
             continue
         if live:
@@ -799,14 +801,14 @@ def build_home():
     # Eight Acıpayam titles plus two sister-site research publications.
     order = ["bana-koyunu-anlat", "kelekcide-yasamak", "icimde-kalan-cocuk", "karanlik-odada-yedi-ay",
              "uslu-dusler", "adi-konmamis-islere-don-bicen-adam", "gonul-dostu", "uslu-dimag",
-             "hatirla-ey-denizli", "denizlinin-iz-birakan-sahsiyetleri", "eski-denizli-ortak-hafiza"]
+             "hatirla-ey-denizli", "denizlinin-insan-hafizasi", "eski-denizli-ortak-hafiza"]
     allb = {b["slug"]: b for b in BOOKS + SOONS + ED_BOOKS}
     cards = ""
     for slug in order:
         b = allb[slug]
         tag = b.get("tag") or b.get("seri_ad") or ("Sözlü tarih" if slug == "bana-koyunu-anlat" else "Bağımsız eser" if slug == "gonul-dostu" else "Hatıra kitabı")
         soon = b.get("soon")
-        badge = '<span class="bk-ribbon">Hazırlanıyor</span>' if soon else '<span class="bk-ribbon is-live">Yayında</span>'
+        badge = '<span class="bk-ribbon">Hazırlanıyor · 1 Ocak 2027</span>' if b.get("sahsiyet_project") else ('<span class="bk-ribbon">Hazırlanıyor</span>' if soon else '<span class="bk-ribbon is-live">Yayında</span>')
         target = b["detail"] if slug == "hatirla-ey-denizli" else b["base"]
         cards += (f'<li class="bk{" is-soon" if soon else ""}"><a href="{target}">'
                   f'<span class="bk-cover">{cover(b)}{badge}</span>'
@@ -1845,7 +1847,7 @@ def build_soon_one(b):
 
 def redirects():
     uslu = next(b for b in BOOKS if b["slug"] == "uslu-dusler")
-    for src, dst in {"/uslu-dusler/dinle/": "/uslu-dusler/#dinle", "/uslu-dusler/giris/": first_url(uslu)}.items():
+    for src, dst in {"/uslu-dusler/dinle/": "/uslu-dusler/#dinle", "/uslu-dusler/giris/": first_url(uslu), "/denizlinin-iz-birakan-sahsiyetleri/": "/denizlinin-insan-hafizasi/"}.items():
         write(src, f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={dst}">'
                    f'<link rel="canonical" href="{dst}"><title>Yönlendiriliyor</title><a href="{dst}">Devam etmek için tıklayın</a>')
 
