@@ -219,7 +219,7 @@ HAFIZA_YILBASI_2027 = '<style>\n.hafiza-yilbasi-2027{box-sizing:border-box;max-w
 def layout(path, title, body, desc="", cls="", style=""):
     full = title if "ACIPAYAM" in title else f"{title} · ACIPAYAM.com"
     new_book_og = path.startswith("/denizlinin-insan-hafizasi/")
-    og_image = "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp" if new_book_og else f"{ORIGIN}/img/paylas/{og_slug(path) or 'acipayam'}-v4.jpg"
+    og_image = "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp" if new_book_og else f"{ORIGIN}/img/paylas/{og_slug(path) or 'acipayam'}-v4.jpg"
     nav = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) and not h.startswith("/#") else ""}>{t}</a>'
         for h, t in NAV)
@@ -752,7 +752,7 @@ ED_BOOKS = [
      "external": "https://eskidenizli.com/kitaplik/#hatirla-ey-denizli",
      "detail": "/hatirla-ey-denizli/"},
     {"slug": "denizlinin-insan-hafizasi", "title": "Denizli’nin İnsan Hafızası", "author": "Mustafa Ünal",
-     "cover": "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp", "base": "/denizlinin-insan-hafizasi/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
+     "cover": "https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp", "base": "/denizlinin-insan-hafizasi/", "tag": "Araştırma kitabı · Eski Denizli", "soon": True,
      "summary": "Yapay zekâ çağında son organik Denizlililer.", "external": "https://eskidenizli.com/kitaplik/#denizlinin-insan-hafizasi", "detail": "/denizlinin-insan-hafizasi/", "sahsiyet_project": True},
     {"slug": "eski-denizli-ortak-hafiza", "title": "Eski Denizli: Denizli’nin Ortak Hafızası", "author": "Mustafa Ünal",
      "cover": "https://mustafaunal.tr/img/kapak/eski-denizli-ortak-hafiza.webp",
@@ -769,7 +769,7 @@ def build_ed_books():
         status = '<p class="status-box"><b style="color:#237a42">Yayında</b> · Ücretsiz dijital sürüm · 29 bölüm · 713 sayfa · 17 × 24 cm · 27 Aralık 2026.</p>' if live else '<p class="status-box"><b>Hazırlanıyor</b> · Henüz yayımlanmadı.</p>'
         if b.get("sahsiyet_project"):
             body = (page_hero("Eski Denizli · Hazırlanıyor", b["title"], b["summary"])
-                + '<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start"><figure style="margin:0"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v2.webp" alt="Denizli’nin İnsan Hafızası ön kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Ön kapak</figcaption></figure><figure style="margin:0"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp" alt="Denizli’nin İnsan Hafızası arka kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Arka kapak</figcaption></figure></div></div><div><p class="koy-yazar"><span>Yazar</span><b>Mustafa Ünal</b></p><p class="status-box"><b>Hazırlanıyor</b> · 1 Ocak 2027.</p><p>Şimdilik yalnızca ön ve arka kapaklar yayımlanıyor.</p><p><a href="https://eskidenizli.com/kitaplik/#denizlinin-insan-hafizasi">Eski Denizli’deki yayın bilgisi</a></p><p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
+                + '<div class="page-body narrow"><section class="ed-kitap" aria-label="Kitap hakkında"><div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:start"><figure style="margin:0"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-on-20261231-v3.webp" alt="Denizli’nin İnsan Hafızası ön kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Ön kapak</figcaption></figure><figure style="margin:0"><a href="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp"><img src="https://eskidenizli.com/img/denizlinin-insan-hafizasi-arka-20261231.webp" alt="Denizli’nin İnsan Hafızası arka kapak" width="1085" height="1531" loading="lazy" style="display:block;width:100%;height:auto;border-radius:.3rem"></a><figcaption>Arka kapak</figcaption></figure></div></div><div><p class="koy-yazar"><span>Yazar</span><b>Mustafa Ünal</b></p><p class="status-box"><b>Hazırlanıyor</b> · 1 Ocak 2027.</p><p>Şimdilik yalnızca ön ve arka kapaklar yayımlanıyor.</p><p><a href="https://eskidenizli.com/kitaplik/#denizlinin-insan-hafizasi">Eski Denizli’deki yayın bilgisi</a></p><p><a href="/#kitaplar">← Kitaplarımız</a></p></div></section></div>')
             write(b["base"], layout(b["base"], b["title"], body, desc=b["summary"], style="--book:#1f3557"))
             continue
         if live:
