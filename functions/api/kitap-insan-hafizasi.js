@@ -1,5 +1,5 @@
 // Stream the same immutable release from this site's own domain; supports range requests.
-const BASE = 'https://github.com/MustafaUnalUs/eskidenizli/releases/download/denizlinin-insan-hafizasi-2027-01-01-368/';
+const BASE = 'https://github.com/MustafaUnalUs/eskidenizli/releases/download/denizlinin-insan-hafizasi-2027-01-01-378/';
 export async function onRequest(context) {
   const req = context.request;
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', {status:405, headers:{Allow:'GET, HEAD'}});
